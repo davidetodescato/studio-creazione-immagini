@@ -144,6 +144,7 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rend
 .ov{position:absolute;inset:0;pointer-events:none}
 .zl{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;background:rgba(37,33,29,.86);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:11.5px;line-height:1.3;white-space:nowrap;color:var(--ink)}
 .zl:hover{border-color:var(--ink)}
+.zs{position:absolute;transform:translate(0,-50%);pointer-events:none;font-family:var(--f-display);font-size:11px;line-height:1;letter-spacing:.04em;text-transform:uppercase;color:#1b1510;background:var(--c);padding:3px 6px;box-shadow:2px 2px 0 #0f0d0b;white-space:nowrap;opacity:.95}
 .zl i{font-style:normal;display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px;background:var(--c)}
 .mtag{position:absolute;transform:translate(-50%,-100%);font-family:var(--f-mono);font-size:15px;line-height:1;padding:2px 5px;border-radius:3px;white-space:nowrap}
 .mtag.on{background:var(--disegnare);color:#1b1407}
@@ -195,7 +196,10 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rend
 .side .back:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0 4px;border-radius:3px;word-break:break-word}
 
-.ops{display:flex;flex-wrap:wrap;gap:6px}
+.ops{display:flex;flex-wrap:wrap;gap:10px 18px}
+.opg{display:flex;flex-direction:column;gap:4px}
+.opgh{font-family:var(--f-display);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.opgr{display:flex;flex-wrap:wrap;gap:6px}
 .op{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 8px;font-size:13px}
 .op i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
 
@@ -402,12 +406,12 @@ const ROBOTS = [
 ];
 const PEOPLE = {
   regia:   { nome:"Regia", ruolo:"orchestratore", col:"#e88fb4", home:[8.2,6.15], shirt:"#e88fb4", hair:"#2b2233", skin:"#f1c7a1", acc:"headset" },
-  ascolto: { nome:"Ascolto del mercato", ruolo:"Sonnet", col:"#e8c15a", home:[3.1,4.25], shirt:"#e8c15a", hair:"#7a4a2a", skin:"#e0ac86", acc:"headphones", obj:"cuffie" },
-  scout:   { nome:"Scout", ruolo:"Opus", col:"#b892e6", home:[3.1,9.25], shirt:"#b892e6", hair:"#1f1a1a", skin:"#c99472", acc:"cap", obj:"scatola" },
-  stratega:{ nome:"Stratega", ruolo:"Fable", col:"#9b7fd8", home:[6.1,11.25], shirt:"#8f78d0", hair:"#cfc8bb", skin:"#f0c9a8", acc:"tie", obj:"lavagna" },
-  copy:    { nome:"Copywriter", ruolo:"Opus", col:"#7cc79c", home:[9.1,11.25], shirt:"#7cc79c", hair:"#d58a3a", skin:"#f3cfb0", acc:"pencil", obj:"macchina" },
-  italiano:{ nome:"Controllo italiano", ruolo:"Sonnet", col:"#a5d6b8", home:[11.4,11.25], shirt:"#a5d6b8", hair:"#5a3a24", skin:"#b98262", acc:"glasses", obj:"vocabolario" },
-  ad:      { nome:"Art director", ruolo:"Opus", col:"#f0953f", home:[11.1,4.25], shirt:"#f0953f", hair:"#2a1d18", skin:"#ecbd98", acc:"beret", obj:"tavolo" },
+  ascolto: { nome:"Ascolto del mercato", ruolo:"Sonnet", col:"#e8c15a", home:[2.6,4.6], shirt:"#e8c15a", hair:"#7a4a2a", skin:"#e0ac86", acc:"headphones", obj:"cuffie" },
+  scout:   { nome:"Scout", ruolo:"Opus", col:"#b892e6", home:[1.9,9.6], shirt:"#b892e6", hair:"#1f1a1a", skin:"#c99472", acc:"cap", obj:"scatola" },
+  stratega:{ nome:"Stratega", ruolo:"Fable", col:"#9b7fd8", home:[5.3,11.15], shirt:"#8f78d0", hair:"#cfc8bb", skin:"#f0c9a8", acc:"tie", obj:"lavagna" },
+  copy:    { nome:"Copywriter", ruolo:"Opus", col:"#7cc79c", home:[8.2,11.25], shirt:"#7cc79c", hair:"#d58a3a", skin:"#f3cfb0", acc:"pencil", obj:"macchina" },
+  italiano:{ nome:"Controllo italiano", ruolo:"Sonnet", col:"#a5d6b8", home:[11.3,3.0], shirt:"#a5d6b8", hair:"#5a3a24", skin:"#b98262", acc:"glasses", obj:"vocabolario" },
+  ad:      { nome:"Art director", ruolo:"Opus", col:"#f0953f", home:[10.5,11.25], shirt:"#f0953f", hair:"#2a1d18", skin:"#ecbd98", acc:"beret", obj:"tavolo" },
   davide:  { nome:"Davide", ruolo:"decide", col:"#f07470", home:[15.85,10.2], shirt:"#f07470", hair:"#3a2a20", skin:"#eec29c", acc:"hood" },
 };
 const CARDS = {
@@ -426,13 +430,13 @@ const CARDS = {
   copy: { eyebrow:"Passo 7", c:"var(--scrivere)", nome:"Copywriter", role:"Senior copywriter italiano a risposta diretta",
     rows:[["Modello","Claude Opus"],["Quando","Una volta per set, in una sola passata."],["Riceve","La griglia e l'abbinamento creativa e riferimento."],["Consegna","2-copy.md: 3 testi per creativa, primary e headline Meta, la riga IL TESTO DICE."],["Mai","Scegliere concept, font, colori o posizioni."],["Memoria","Anti AI-slop 🔒 · errori frequenti del cliente"]],
     improve:"Un set di ottobre: testi più lunghi di quanto il riferimento regga. In un set di novembre una fake story rifatta 3 volte." },
-  italiano: { eyebrow:"Passo 9", c:"var(--scrivere)", nome:"Controllo dell'italiano", role:"Editor di lingua italiana",
+  italiano: { eyebrow:"Passo 9 · 🚨 Polizia dei controlli", c:"#e8c94a", nome:"Controllo dell'italiano", role:"Editor di lingua italiana",
     rows:[["Modello","Claude Sonnet"],["Quando","Su ogni testo, prima che Davide lo veda."],["Riceve","Le stringhe che vanno sull'immagine e nel post."],["Consegna","Un verdetto per riga: OK oppure SBAGLIATA, col motivo e la riscrittura."],["Mai","Giudicare il marketing."],["Memoria","🔒 controllo italiano · 🔒 ordine piano · skill anti-slop"]],
     improve:"Una ripetizione di suono («novità… novità») in un testo di Davide è passata senza segnalazione (set di novembre)." },
   ad: { eyebrow:"Passo 11", c:"var(--disegnare)", nome:"Art director", role:"Senior art director social",
     rows:[["Modello","Claude Opus"],["Quando","Solo dopo che Davide ha validato i testi."],["Riceve","Griglia, abbinamento, testi validati, riferimenti, scheda cliente. La strategia resta fuori: stanze isolate."],["Consegna","concept-doc.md: concept S1-S7, brief immagine, prompt JSON."],["Mai","Toccare le parole validate. Scegliere i riferimenti."],["Memoria","Tecniche: creativa a livelli, 🔒 solo sans · logo PNG reale"]],
     improve:"Troppi elementi e livelli in una colonna stretta. Colori cupi e testo bianco su fondo scuro." },
-  officina: { eyebrow:"Senza AI", c:"var(--scrivere)", nome:"Officina degli script", role:"Controlli a macchina: misurano in pochi secondi, a costo zero",
+  officina: { eyebrow:"🚨 Polizia dei controlli", c:"#e8c94a", nome:"Officina degli script", role:"La polizia dei controlli: script senza AI che misurano in pochi secondi, a costo zero. Quando uno lavora, si accende il lampeggiante.",
     rows:[["Chi","37 script Python e Node"],["Passi","2, 6, 9, 12, 14"],["Consegna","OK, AVVISO o NON PASSA, con i numeri."],["Mai","Giudicare il gusto: resta a Davide."]],
     list: ROBOTS.map(r => `<code>${r.nome}</code> ${r.cosa}`),
     improve:"Con «cut out» nel prompt il motore ha restituito PNG trasparenti e l'OCR non leggeva il testo (set di fine novembre). Regola: un errore misurabile diventa uno script già alla prima volta." },
@@ -472,7 +476,7 @@ const euro = v => v.toFixed(2).replace(".", ",") + " €";
 /* ---------- mondo ---------- */
 const people = {};
 for (const [id, p] of Object.entries(PEOPLE)) people[id] = Object.assign({ id, x:p.home[0], y:p.home[1], path:[], carry:false, working:false, bubble:null, arr:null }, p);
-const deskOf = id => { const [hx,hy] = PEOPLE[id].home; return { x:hx-0.55, y:hy+0.2, w:1.3, d:0.8, h:13 }; };
+const deskOf = id => { const [hx,hy] = PEOPLE[id].home; return id === "stratega" ? { x:hx-1.0, y:hy+0.2, w:2.2, d:1.05, h:15 } : { x:hx-0.55, y:hy+0.2, w:1.3, d:0.8, h:13 }; };
 const visitOf = id => { const [hx,hy] = PEOPLE[id].home; return [hx+1.0, hy-0.1]; };
 const robots = ROBOTS.map((r,k) => Object.assign({ x:9.25+k*0.45, y:0.85, state:"idle", bubble:null }, r));
 const robotById = Object.fromEntries(robots.map(r => [r.id, r]));
@@ -658,7 +662,7 @@ const STEPS = [
       log("Regia copia le risposte alla lettera in headlines.md");
       await robot("esiti", "esiti in 0-esiti.md", "esiti del cliente a macchina in _studio/0-esiti.md");
     } },
-  { n:"3", f:"capire", t:"Voce dei clienti finali", chi:"Ascolto del mercato", cosa:"Non è il tono del cliente: è come parlano i SUOI clienti. Raccoglie online le loro frasi vere (problemi, parole del settore, obiezioni), ognuna con la fonte. Una volta per campagna, poi ogni due mesi circa.", entra:"brief · landing · documenti del cliente", esce:"voce-dei-clienti.md",
+  { n:"3", f:"capire", t:"Problemi e desideri dei clienti finali", chi:"Ascolto del mercato", cosa:"Raccoglie online, con le loro parole esatte, i problemi e i desideri dei clienti finali: frasi vere da recensioni, forum e commenti, ognuna con la fonte, più le parole del settore e le obiezioni. Il copywriter scrive partendo da queste parole. Una volta per campagna, poi ogni due mesi circa.", entra:"brief · landing · documenti del cliente", esce:"voce-dei-clienti.md",
     run: async () => {
       await convoca("ascolto");
       await read("ascolto", [[3,"Il mondo del decisore"]]);
@@ -875,20 +879,39 @@ function openCard(id){
 }
 
 /* operatori (anche per tastiera e telefono) */
-const OPS = [["regia","Regia","#e88fb4"],["ascolto","Ascolto","#e8c15a"],["scout","Scout","#b892e6"],["stratega","Stratega","#9b7fd8"],["copy","Copywriter","#7cc79c"],["italiano","Controllo italiano","#a5d6b8"],["ad","Art director","#f0953f"],["officina","Officina script","#7cc79c"],["motore","Sala render","#f0953f"],["davide","Davide","#f07470"],["brain","Second brain","#b892e6"],["archivio","Cassetto del cliente","#f07470"],["foreplay","Foreplay","#f4efe6"]];
+const OPS = [
+  ["🎬 Direzione", [["regia","Regia","#e88fb4"],["davide","Davide","#f07470"]]],
+  ["🧠 Strategia", [["ascolto","Ascolto del mercato","#e8c15a"],["scout","Scout","#b892e6"],["foreplay","Foreplay","#f4efe6"],["stratega","Stratega","#9b7fd8"]]],
+  ["✏️ Squadra creativa", [["copy","Copywriter","#7cc79c"],["ad","Art director","#f0953f"]]],
+  ["🚨 Polizia dei controlli", [["italiano","Controllo italiano","#a5d6b8"],["officina","Officina script","#e8c94a"]]],
+  ["🏭 Produzione", [["motore","Sala render","#e9f23a"]]],
+  ["📚 Memoria", [["brain","Second brain","#b892e6"],["archivio","Cassetto del cliente","#f07470"]]],
+];
 const opsEl = $("ops");
-OPS.forEach(([id,n,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "op"; b.style.setProperty("--c", c); b.innerHTML = `<i></i>${n}`; b.addEventListener("click", () => openCard(id)); opsEl.appendChild(b); });
+OPS.forEach(([nome, items]) => {
+  const grp = document.createElement("div"); grp.className = "opg";
+  grp.innerHTML = `<div class="opgh">${nome}</div>`;
+  const row = document.createElement("div"); row.className = "opgr";
+  items.forEach(([id,n,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "op"; b.style.setProperty("--c", c); b.innerHTML = `<i></i>${n}`; b.addEventListener("click", () => openCard(id)); row.appendChild(b); });
+  grp.appendChild(row); opsEl.appendChild(grp);
+});
 
 /* etichette sul pavimento */
 const ov = $("ov");
 const pct = (p) => `left:${(p.x/W*100).toFixed(2)}%;top:${(p.y/H*100).toFixed(2)}%`;
 const LABELS = [
-  ["brain","Second brain",P(4.2,0.3,60),"#b892e6"],["archivio","Archivio clienti",P(8.1,0.4,46),"#f07470"],["officina","Officina script",P(10.9,1.7,24),"#7cc79c"],
+  ["brain","Second brain",P(4.2,0.3,60),"#b892e6"],["archivio","Archivio clienti",P(8.1,0.4,46),"#f07470"],["officina","Officina script",P(10.0,2.6,26),"#e8c94a"],
   ["motore","Sala render",P(15.6,1.0,62),"#f0953f"],["davide","Davide",P(15.9,10.6,42),"#f07470"],["foreplay","Foreplay #validate",P(0,9.8,50),"#f4efe6"],
   ["regia","Regia",P(8.3,6.9,36),"#e88fb4"],
   ...["ascolto","scout","stratega","copy","italiano","ad"].map(id => [id, PEOPLE[id].nome, P(PEOPLE[id].home[0]+0.1, PEOPLE[id].home[1]+0.7, 30), PEOPLE[id].col]),
 ];
 LABELS.forEach(([id,t,p,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "zl"; b.style.cssText = pct(p); b.style.setProperty("--c", c); b.innerHTML = `<i></i>${t}`; b.addEventListener("click", () => openCard(id)); ov.appendChild(b); });
+const SETTORI = [
+  ["🧠 Strategia", P(0.4,6.9,0), "#b892e6"], ["✏️ Squadra creativa", P(6.4,13.6,0), "#7cc79c"],
+  ["🚨 Polizia dei controlli", P(8.6,4.6,0), "#e8c94a"], ["🏭 Produzione", P(13.3,4.5,0), "#e9f23a"],
+  ["🎬 Regia", P(6.8,8.0,0), "#e88fb4"], ["✋ Ufficio di Davide", P(13.3,13.7,0), "#f07470"],
+];
+SETTORI.forEach(([t,p,c]) => { const d = document.createElement("span"); d.className = "zs"; d.style.cssText = pct(p); d.style.setProperty("--c", c); d.textContent = t; ov.appendChild(d); });
 const mtagO = document.createElement("span"), mtagH = document.createElement("span");
 mtagO.className = "mtag"; mtagH.className = "mtag";
 mtagO.style.cssText = pct(P(14.35,1.25,44)); mtagH.style.cssText = pct(P(16.75,1.25,44));
@@ -961,6 +984,9 @@ document.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", 
 /* ---------- disegno ---------- */
 function zone(i,j){
   if (i >= 13 && j < 5) return (i+j)%2 ? "#504943" : "#4a443e";
+  if (i >= 9 && i <= 12 && j <= 4) return (i+j)%2 ? "#47433f" : "#423e3a";      // polizia dei controlli
+  if (i <= 5 && j >= 3) return (i+j)%2 ? "#54444f" : "#4f3f4a";                 // strategia
+  if (i >= 6 && i <= 12 && j >= 10) return (i+j)%2 ? "#46503d" : "#414b38";     // squadra creativa
   if (i >= 13 && j >= 8) return (i+j)%2 ? "#4a3040" : "#452c3b";
   if (i >= 6 && i <= 10 && j >= 5 && j <= 8) return (i+j)%2 ? "#5c5046" : "#574b41";
   return (i+j)%2 ? "#5b4636" : "#554131";
@@ -989,6 +1015,9 @@ function drawFloorWalls(){
   }
   // pavimento
   for (let i=0;i<18;i++) for (let j=0;j<14;j++) poly([P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1)], zone(i,j));
+  // nastro giallo e nero attorno alla polizia dei controlli
+  const tape = (x0,y0,x1,y1) => { const n = Math.round(Math.hypot(x1-x0,y1-y0)/0.25); for (let k=0;k<n;k++){ const a=k/n, b=(k+1)/n, ax=x0+(x1-x0)*a, ay=y0+(y1-y0)*a, bx=x0+(x1-x0)*b, by=y0+(y1-y0)*b, ox = y1===y0 ? 0 : 0.09, oy = y1===y0 ? 0.09 : 0; poly([P(ax-ox,ay-oy),P(bx-ox,by-oy),P(bx+ox,by+oy),P(ax+ox,ay+oy)], k%2 ? "#1f1b18" : "#e8c94a"); } };
+  tape(9,0.05,9,5); tape(9,5,13,5);
   // orologio
   const ck = P(11.2,0,44); g.fillStyle="#e8e2d2"; g.fillRect(Math.round(ck.x)-3,Math.round(ck.y)-3,7,7); g.fillStyle="#332e29"; g.fillRect(Math.round(ck.x),Math.round(ck.y)-2,1,3); g.fillRect(Math.round(ck.x),Math.round(ck.y),2,1);
 }
@@ -1090,6 +1119,8 @@ function render(){
   add(8.1+0.5, () => { box(7.6,0.1,1.0,0.7,36,"#7d7268"); for (let r=0;r<3;r++) faceY(7.7,8.5,0.8,6+r*10,13+r*10,"#94877c"); if (world.archOpen){ box(7.7,0.8,0.8,0.45,7,"#f07470",17); } });
   add(10.75+1.6+0.6, () => { box(9.0,1.2,3.6,0.8,12,"#8b827a"); faceY(9.1,12.5,2.0,2,10,"#706760"); });
   robots.forEach(r => add(r.x+r.y, () => drawRobot(r)));
+  add(0.6, () => { const on = robots.some(r => r.state === "run"); const a = Math.floor(NOW/180)%2; box(10.6,0.02,0.5,0.2,6, on ? (a ? "#ff5a4f" : "#ffd04a") : "#7a3a36", 44); box(10.75,0.02,0.2,0.2,3,"#2b2622",50); });
+  for (let j=0;j<5;j++) add(15.7+j+0.5-0.2, () => faceX(15.7,j,j+1,0,30,"rgba(232,226,210,.22)"));
   // sala render: pareti di vetro a segmenti
   for (let j=0;j<5;j++) add(13+j+0.5-0.2, () => faceX(13,j,j+1,0,26,"rgba(203,189,177,.16)"));
   for (const [a,b] of [[13,14.5],[15.7,18]]) for (let i=a;i<b;i+=1){ const e = Math.min(b,i+1); add(i+5+(e-i)/2+0.1, () => faceY(i,e,5,0,26,"rgba(203,189,177,.16)")); }
@@ -1106,7 +1137,7 @@ function render(){
     for (let k=0;k<3;k++){ box(7.35+k*0.72,6.4,0.55,0.14,12,"#3d3833",15); faceY(7.39+k*0.72,7.86+k*0.72,6.54,17,26, ["#e88fb4","#b892e6","#f0953f"][k]); }
   });
   ["ascolto","scout","stratega","copy","italiano","ad"].forEach(id => { const d = deskOf(id); add(d.x+d.w/2+d.y+d.d/2, () => drawDesk(id)); });
-  add(4.7+11.6+0.4, () => { box(4.7,11.5,0.12,0.9,30,"#e8e2d2"); faceY(4.72,4.8,12.4,14,28,"#f8f6f0"); });
+  add(3.95+11.9+0.4, () => { box(3.95,11.2,0.12,1.3,32,"#e8e2d2"); faceX(4.08,11.3,12.4,16,30,"#f8f6f0"); faceX(4.081,11.45,12.0,24,25,"#9b7fd8"); faceX(4.081,11.45,11.85,20,21,"#7cc79c"); });
   add(0.8+13.0, () => plant(0.6,12.9)); add(12.3+7.1, () => plant(12.2,6.9)); add(17.4+13.4, () => plant(17.3,13.3));
   Object.values(people).forEach(p => add(p.x+p.y, () => drawPerson(p)));
   items.sort((a,b) => a.d - b.d).forEach(it => it.fn());
