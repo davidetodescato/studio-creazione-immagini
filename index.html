@@ -126,6 +126,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0}
 
 .timeline{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.tlg{flex:0 0 auto;display:flex;flex-direction:column;gap:5px}
+.tlh{font-size:11px;color:var(--muted);white-space:nowrap;padding:0 2px 4px;border-bottom:3px solid var(--c)}
+.tlh b{font-family:var(--f-display);font-weight:500;color:var(--c);margin-right:4px}
+.tlc{display:flex;gap:6px}
+.timeline{gap:14px !important}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 8px 5px;min-width:64px;text-align:left;border-top:3px solid var(--c,var(--line))}
 .chip .cn{font-family:var(--f-display);font-size:14px}
 .chip .ct{font-size:11px;color:var(--muted);display:block;white-space:nowrap}
@@ -821,6 +826,8 @@ function jumpTo(i){ paused = false; syncPlay(); play(i); }
 
 /* ---------- interfaccia ---------- */
 const tl = $("timeline");
+const chips = [];
+const LINEE = { capire:["Linea 1","Capire il cliente"], decidere:["Linea 2","Decidere il set"], scrivere:["Linea 3","Scrivere i testi"], disegnare:["Linea 4","Creare le immagini"], consegnare:["Linea 5","Controllare e consegnare"] };
 STEPS.forEach((s,i) => {
   const b = document.createElement("button");
   b.type = "button"; b.className = "chip" + (s.dav ? " dav" : "");
@@ -828,12 +835,18 @@ STEPS.forEach((s,i) => {
   b.innerHTML = `<span class="cn">${s.n === "9b" ? "9-bis" : s.n}</span><span class="ct">${s.t}</span>`;
   b.setAttribute("aria-label", `Vai al passo ${s.n}: ${s.t}`);
   b.addEventListener("click", () => jumpTo(i));
-  tl.appendChild(b);
+  let grp = tl.lastElementChild;
+  if (!grp || grp.dataset.f !== s.f){
+    grp = document.createElement("div"); grp.className = "tlg"; grp.dataset.f = s.f; grp.style.setProperty("--c", FASE[s.f]);
+    grp.innerHTML = `<div class="tlh"><b>${LINEE[s.f][0]}</b> ${LINEE[s.f][1]}</div><div class="tlc"></div>`;
+    tl.appendChild(grp);
+  }
+  grp.querySelector(".tlc").appendChild(b); chips.push(b);
 });
 let sideMode = "step";
 function setStep(i){
   curStep = i; todoDone = 0;
-  [...tl.children].forEach((c,k) => { c.classList.toggle("on", k === i); c.classList.toggle("done", k < i); if (k === i) tl.scrollLeft = c.offsetLeft - tl.offsetLeft - tl.clientWidth/2 + c.clientWidth/2; });
+  chips.forEach((c,k) => { c.classList.toggle("on", k === i); c.classList.toggle("done", k < i); if (k === i) tl.scrollLeft = c.offsetLeft - tl.offsetLeft - tl.clientWidth/2 + c.clientWidth/2; });
   const s = STEPS[i];
   $("b-step").textContent = s.n === "9b" ? "9-bis" : s.n; $("b-stepn").textContent = s.t;
   log(`── Passo ${s.n === "9b" ? "9-bis" : s.n} · ${s.t} · ${s.chi}`, "s");
