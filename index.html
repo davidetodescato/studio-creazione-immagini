@@ -408,10 +408,10 @@ const PEOPLE = {
   regia:   { nome:"Regia", ruolo:"orchestratore", col:"#e88fb4", home:[8.2,6.15], shirt:"#e88fb4", hair:"#2b2233", skin:"#f1c7a1", acc:"headset" },
   ascolto: { nome:"Ascolto del mercato", ruolo:"Sonnet", col:"#e8c15a", home:[2.6,4.6], shirt:"#e8c15a", hair:"#7a4a2a", skin:"#e0ac86", acc:"headphones", obj:"cuffie" },
   scout:   { nome:"Scout", ruolo:"Opus", col:"#b892e6", home:[1.9,9.6], shirt:"#b892e6", hair:"#1f1a1a", skin:"#c99472", acc:"cap", obj:"scatola" },
-  stratega:{ nome:"Stratega", ruolo:"Fable", col:"#9b7fd8", home:[5.3,11.15], shirt:"#8f78d0", hair:"#cfc8bb", skin:"#f0c9a8", acc:"tie", obj:"lavagna" },
-  copy:    { nome:"Copywriter", ruolo:"Opus", col:"#7cc79c", home:[8.2,11.25], shirt:"#7cc79c", hair:"#d58a3a", skin:"#f3cfb0", acc:"pencil", obj:"macchina" },
+  stratega:{ nome:"Stratega", ruolo:"Fable", col:"#9b7fd8", home:[11.55,11.75], shirt:"#8f78d0", hair:"#cfc8bb", skin:"#f0c9a8", acc:"tie", obj:"lavagna" },
+  copy:    { nome:"Copywriter", ruolo:"Opus", col:"#7cc79c", home:[5.9,11.3], shirt:"#7cc79c", hair:"#d58a3a", skin:"#f3cfb0", acc:"pencil", obj:"macchina" },
   italiano:{ nome:"Controllo italiano", ruolo:"Sonnet", col:"#a5d6b8", home:[11.3,3.0], shirt:"#a5d6b8", hair:"#5a3a24", skin:"#b98262", acc:"glasses", obj:"vocabolario" },
-  ad:      { nome:"Art director", ruolo:"Opus", col:"#f0953f", home:[10.5,11.25], shirt:"#f0953f", hair:"#2a1d18", skin:"#ecbd98", acc:"beret", obj:"tavolo" },
+  ad:      { nome:"Art director", ruolo:"Opus", col:"#f0953f", home:[8.3,11.3], shirt:"#f0953f", hair:"#2a1d18", skin:"#ecbd98", acc:"beret", obj:"tavolo" },
   davide:  { nome:"Davide", ruolo:"decide", col:"#f07470", home:[15.85,10.2], shirt:"#f07470", hair:"#3a2a20", skin:"#eec29c", acc:"hood" },
 };
 const CARDS = {
@@ -424,7 +424,7 @@ const CARDS = {
   scout: { eyebrow:"Passo 5", c:"var(--decidere)", nome:"Scout dei riferimenti", role:"Creative researcher",
     rows:[["Modello","Claude Opus"],["Quando","A ogni set, prima dello stratega."],["Riceve","Solo il numero di creative. Niente strategia, così pesca lontano."],["Consegna","0-riferimenti.md: 10 ads dalla board Foreplay #validate (15 oltre le 7 creative), parole contate una per una."],["Mai","Cercare per settore. Scegliere quale riferimento va a quale creativa."],["Memoria","Foreplay · 🔒 scheletro solo da un riferimento visto"]],
     improve:"Zero errori registrati: è la stanza più stabile." },
-  stratega: { eyebrow:"Passi 4 e 6", c:"var(--decidere)", nome:"Stratega", role:"Head of strategy a risposta diretta",
+  stratega: { eyebrow:"Passi 4 e 6 · 👑 la mente del set", c:"var(--decidere)", nome:"Stratega", role:"Head of strategy a risposta diretta",
     rows:[["Modello","Claude Fable"],["Quando","Una volta per campagna l'archivio, poi a ogni set la griglia."],["Riceve","Esiti del giro prima, riferimenti già pescati, voce dei clienti, landing."],["Consegna","archivio-strategico.md con la scheda refresh · 0-griglia.md a 11 colonne, il contratto per tutti."],["Mai","Scrivere il copy, pescare riferimenti, scegliere la grafica."],["Memoria","Marketing: inconsapevoli, livelli, decisore · 🔒 creative strategist"]],
     improve:"Può proporre un angolo assente dalla landing, oppure ricavare gli angoli solo dalle creative vincenti: la griglia lo controlla." },
   copy: { eyebrow:"Passo 7", c:"var(--scrivere)", nome:"Copywriter", role:"Senior copywriter italiano a risposta diretta",
@@ -476,8 +476,8 @@ const euro = v => v.toFixed(2).replace(".", ",") + " €";
 /* ---------- mondo ---------- */
 const people = {};
 for (const [id, p] of Object.entries(PEOPLE)) people[id] = Object.assign({ id, x:p.home[0], y:p.home[1], path:[], carry:false, working:false, bubble:null, arr:null }, p);
-const deskOf = id => { const [hx,hy] = PEOPLE[id].home; return id === "stratega" ? { x:hx-1.0, y:hy+0.2, w:2.2, d:1.05, h:15 } : { x:hx-0.55, y:hy+0.2, w:1.3, d:0.8, h:13 }; };
-const visitOf = id => { const [hx,hy] = PEOPLE[id].home; return [hx+1.0, hy-0.1]; };
+const deskOf = id => { const [hx,hy] = PEOPLE[id].home; return id === "stratega" ? { x:hx-1.3, y:hy+0.25, w:2.6, d:1.2, h:17 } : { x:hx-0.55, y:hy+0.2, w:1.3, d:0.8, h:13 }; };
+const visitOf = id => { const [hx,hy] = PEOPLE[id].home; return id === "stratega" ? [12.55, 11.4] : [hx+1.0, hy-0.1]; };
 const robots = ROBOTS.map((r,k) => Object.assign({ x:9.25+k*0.45, y:0.85, state:"idle", bubble:null }, r));
 const robotById = Object.fromEntries(robots.map(r => [r.id, r]));
 const SHELF = i => ({ x:1+i*1.08, y:0.05, w:1.0, d:0.5 });
@@ -907,7 +907,7 @@ const LABELS = [
 ];
 LABELS.forEach(([id,t,p,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "zl"; b.style.cssText = pct(p); b.style.setProperty("--c", c); b.innerHTML = `<i></i>${t}`; b.addEventListener("click", () => openCard(id)); ov.appendChild(b); });
 const SETTORI = [
-  ["🧠 Strategia", P(0.4,6.9,0), "#b892e6"], ["✏️ Squadra creativa", P(6.4,13.6,0), "#7cc79c"],
+  ["🧠 Strategia", P(0.4,6.9,0), "#b892e6"], ["✏️ Squadra creativa", P(4.2,13.6,0), "#7cc79c"], ["👑 Stanza dello Stratega", P(10.1,13.75,0), "#b892e6"],
   ["🚨 Polizia dei controlli", P(8.6,4.6,0), "#e8c94a"], ["🏭 Produzione", P(13.3,4.5,0), "#e9f23a"],
   ["🎬 Regia", P(6.8,8.0,0), "#e88fb4"], ["✋ Ufficio di Davide", P(13.3,13.7,0), "#f07470"],
 ];
@@ -985,8 +985,9 @@ document.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", 
 function zone(i,j){
   if (i >= 13 && j < 5) return (i+j)%2 ? "#504943" : "#4a443e";
   if (i >= 9 && i <= 12 && j <= 4) return (i+j)%2 ? "#47433f" : "#423e3a";      // polizia dei controlli
-  if (i <= 5 && j >= 3) return (i+j)%2 ? "#54444f" : "#4f3f4a";                 // strategia
-  if (i >= 6 && i <= 12 && j >= 10) return (i+j)%2 ? "#46503d" : "#414b38";     // squadra creativa
+  if (i >= 10 && i <= 12 && j >= 11) return (i+j)%2 ? "#5d4870" : "#57426a";    // stanza dello stratega
+  if (i <= 3 && j >= 3) return (i+j)%2 ? "#54444f" : "#4f3f4a";                 // strategia
+  if (i >= 4 && i <= 9 && j >= 10) return (i+j)%2 ? "#46503d" : "#414b38";      // squadra creativa
   if (i >= 13 && j >= 8) return (i+j)%2 ? "#4a3040" : "#452c3b";
   if (i >= 6 && i <= 10 && j >= 5 && j <= 8) return (i+j)%2 ? "#5c5046" : "#574b41";
   return (i+j)%2 ? "#5b4636" : "#554131";
@@ -1018,6 +1019,12 @@ function drawFloorWalls(){
   // nastro giallo e nero attorno alla polizia dei controlli
   const tape = (x0,y0,x1,y1) => { const n = Math.round(Math.hypot(x1-x0,y1-y0)/0.25); for (let k=0;k<n;k++){ const a=k/n, b=(k+1)/n, ax=x0+(x1-x0)*a, ay=y0+(y1-y0)*a, bx=x0+(x1-x0)*b, by=y0+(y1-y0)*b, ox = y1===y0 ? 0 : 0.09, oy = y1===y0 ? 0.09 : 0; poly([P(ax-ox,ay-oy),P(bx-ox,by-oy),P(bx+ox,by+oy),P(ax+ox,ay+oy)], k%2 ? "#1f1b18" : "#e8c94a"); } };
   tape(9,0.05,9,5); tape(9,5,13,5);
+  { const run = robots.some(r => r.state === "run"), t = Math.floor(NOW/140);
+    const led = k => run ? ((k + t) % 2 ? "#ff5a4f" : "#ffd04a") : ((k + Math.floor(NOW/600)) % 4 ? "#ffcf5a" : "#fff3b8");
+    for (let k=0;k<16;k++) faceY(9.1+k*0.24, 9.28+k*0.24, 0.001, 50, 53, led(k));
+    for (let k=0;k<20;k++){ const pt = k < 10 ? P(9.1, 0.25+k*0.5) : P(9.2+(k-10)*0.4, 5.1);
+      const c = led(k); g.fillStyle = run ? "rgba(255,90,79,.22)" : "rgba(255,207,90,.16)"; g.fillRect(Math.round(pt.x)-3, Math.round(pt.y)-3, 7, 5);
+      g.fillStyle = c; g.fillRect(Math.round(pt.x)-1, Math.round(pt.y)-1, 2, 2); } }
   // orologio
   const ck = P(11.2,0,44); g.fillStyle="#e8e2d2"; g.fillRect(Math.round(ck.x)-3,Math.round(ck.y)-3,7,7); g.fillStyle="#332e29"; g.fillRect(Math.round(ck.x),Math.round(ck.y)-2,1,3); g.fillRect(Math.round(ck.x),Math.round(ck.y),2,1);
 }
@@ -1050,6 +1057,7 @@ function drawDesk(id){
 }
 function drawPerson(p){
   const s = P(p.x,p.y); const x = Math.round(s.x); let y = Math.round(s.y);
+  const big = p.id === "stratega"; if (big){ g.save(); g.translate(x, s.y); g.scale(1.45, 1.45); g.translate(-x, -s.y); }
   const walking = p.path.length > 0, t = NOW/1000;
   const bob = walking ? Math.floor(t*8)%2 : (p.working ? Math.floor(t*5)%2 : 0);
   y -= bob;
@@ -1073,6 +1081,7 @@ function drawPerson(p){
     case "hood": g.fillStyle=shade(p.shirt,.85); g.fillRect(x-4,y-16,1,6); g.fillRect(x+3,y-16,1,6); break;
   }
   if (p.carry){ g.fillStyle="#fffaf0"; g.fillRect(x-2,y-25,6,7); g.fillStyle=p.carryCol||"#999"; g.fillRect(x-1,y-23,4,1); g.fillRect(x-1,y-21,3,1); }
+  if (big) g.restore();
 }
 function drawRobot(r){
   const s = P(r.x,r.y); const x = Math.round(s.x); let y = Math.round(s.y);
@@ -1137,7 +1146,10 @@ function render(){
     for (let k=0;k<3;k++){ box(7.35+k*0.72,6.4,0.55,0.14,12,"#3d3833",15); faceY(7.39+k*0.72,7.86+k*0.72,6.54,17,26, ["#e88fb4","#b892e6","#f0953f"][k]); }
   });
   ["ascolto","scout","stratega","copy","italiano","ad"].forEach(id => { const d = deskOf(id); add(d.x+d.w/2+d.y+d.d/2, () => drawDesk(id)); });
-  add(3.95+11.9+0.4, () => { box(3.95,11.2,0.12,1.3,32,"#e8e2d2"); faceX(4.08,11.3,12.4,16,30,"#f8f6f0"); faceX(4.081,11.45,12.0,24,25,"#9b7fd8"); faceX(4.081,11.45,11.85,20,21,"#7cc79c"); });
+  for (let k=10;k<13;k++){ const a=k, b=k+1; if (b <= 12.2) add(a+0.5+10.9-0.2, () => faceY(a,b,10.9,0,30,"rgba(184,146,230,.2)")); else add(a+0.5+10.9-0.2, () => faceY(a,12.2,10.9,0,30,"rgba(184,146,230,.2)")); }
+  for (let j=11;j<14;j++) add(10+j+0.5-0.2, () => faceX(10,j-(j===11?0.1:0),j+1,0,30,"rgba(184,146,230,.2)"));
+  add(10.15+11.9, () => { box(10.12,11.2,0.12,1.9,34,"#e8e2d2"); faceX(10.25,11.3,13.0,16,32,"#f8f6f0"); faceX(10.251,11.5,12.6,27,28,"#9b7fd8"); faceX(10.251,11.5,12.2,23,24,"#7cc79c"); faceX(10.251,11.5,12.8,19,20,"#f0953f"); });
+  add(11.55+12.6+0.6+0.01, () => { box(11.0,12.05,0.36,0.14,11,"#3d3833",17); faceY(11.03,11.33,12.19,19,26, people.stratega.working ? "#b892e6" : "#5b5148"); box(11.5,12.05,0.36,0.14,11,"#3d3833",17); faceY(11.53,11.83,12.19,19,26, people.stratega.working ? "#e0d0f5" : "#5b5148"); });
   add(0.8+13.0, () => plant(0.6,12.9)); add(12.3+7.1, () => plant(12.2,6.9)); add(17.4+13.4, () => plant(17.3,13.3));
   Object.values(people).forEach(p => add(p.x+p.y, () => drawPerson(p)));
   items.sort((a,b) => a.d - b.d).forEach(it => it.fn());
