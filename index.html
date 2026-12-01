@@ -91,7 +91,7 @@
 /* Layout: un open space isometrico al centro, il tabellone sopra, la tessera di lato, il registro sotto. Un solo look: l'ufficio di sera. */
 :root{
   --bg:#25211d; --panel:#332e29; --panel2:#413a33; --ink:#efe9dc; --muted:#bdb6af; --line:#544b44;
-  --capire:#e8c15a; --decidere:#b892e6; --scrivere:#7cc79c; --disegnare:#f0953f; --arancio:#f0953f; --consegnare:#e88fb4; --davide:#f07470; --foreplay:#f4efe6; --higgsfield:#e9f23a;
+  --capire:#e8c15a; --decidere:#b892e6; --scrivere:#7cc79c; --disegnare:#f0953f; --arancio:#f0953f; --consegnare:#e88fb4; --davide:#f07470; --foreplay:#f4efe6; --libere:#5fcf7a; --higgsfield:#e9f23a; --attivo:#4fe36a;
   --f-display:"Pixelify Sans", "Courier New", monospace;
   --f-body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono:"VT323", ui-monospace, "Cascadia Mono", monospace;
@@ -143,6 +143,9 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rend
 .mtag{position:absolute;transform:translate(-50%,-100%);font-family:var(--f-mono);font-size:15px;line-height:1;padding:2px 5px;border-radius:3px;white-space:nowrap}
 .mtag.on{background:var(--disegnare);color:#1b1407}
 .mtag.on.hf{background:var(--higgsfield)}
+.mtag.on:not(.hf){background:#f4efe6}
+.mtag.off{text-decoration:none}
+.mtag .led{display:inline-block;width:7px;height:7px;margin-right:5px;background:var(--attivo);box-shadow:0 0 0 1px #1b1407,0 0 6px var(--attivo);vertical-align:0}
 .mtag.off{background:#4b4641;color:#cac4bf;text-decoration:line-through}
 .bubble{position:absolute;transform:translate(-50%,-100%);background:#fbf7ee;color:#292522;border-radius:6px;padding:3px 7px;font-size:11.5px;line-height:1.3;max-width:180px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.35);transition:opacity .2s}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-4px;border:4px solid transparent;border-top-color:#fbf7ee;border-bottom:0}
@@ -273,9 +276,9 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
   <section class="board" aria-label="Tabellone del set">
     <div class="cell"><div class="k">Passo</div><div class="v" id="b-step">1</div><div class="n" id="b-stepn">Conosci il cliente</div></div>
     <div class="cell"><div class="k">Al lavoro</div><div class="v" id="b-who">Regia</div><div class="n" id="b-whon">orchestratore</div></div>
-    <div class="cell"><div class="k">Set</div><div class="v">10 creative</div><div class="n"><span class="dot" style="background:var(--foreplay)"></span>5 Foreplay · <span class="dot" style="background:var(--consegnare)"></span>5 libere</div></div>
+    <div class="cell"><div class="k">Set</div><div class="v">10 creative</div><div class="n"><span class="dot" style="background:var(--foreplay)"></span>5 Foreplay · <span class="dot" style="background:var(--libere)"></span>5 libere</div></div>
     <div class="cell"><div class="k">Immagini</div><div class="v" id="b-img">0 / 10</div><div class="n">max 1 rigenerazione a creativa</div></div>
-    <div class="cell"><div class="k">Crediti</div><div class="v" id="b-cr">0</div><div class="n" id="b-crn">3,5 a creativa su Higgsfield</div></div>
+    <div class="cell"><div class="k">Costo del set</div><div class="v" id="b-cr">0,00 €</div><div class="n" id="b-crn">0 crediti Higgsfield</div></div>
     <div class="cell"><div class="k">Controlli attivi</div><div class="v" id="b-ck">0 / 8</div><div class="n">script senza AI, costo zero</div></div>
   </section>
 
@@ -322,7 +325,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
     </div>
     <div class="card">
       <h3><span class="px" data-px="immagini"></span>Quante immagini</h3>
-      <div class="split" aria-hidden="true"><span style="background:var(--foreplay)"></span><span style="background:var(--consegnare)"></span></div>
+      <div class="split" aria-hidden="true"><span style="background:var(--foreplay)"></span><span style="background:var(--libere)"></span></div>
       <ul>
         <li><b>10 a set</b>: Davide dice il numero all'inizio.</li>
         <li><b>5 da Foreplay</b>: lo scout pesca 10 riferimenti a caso, lo stratega ne sceglie 5, copywriter e art director costruiscono le creative su quelli.</li>
@@ -334,10 +337,10 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
       <h3><span class="px" data-px="motore"></span>Due modi di generare</h3>
       <p>Le immagini si possono generare in due modi:</p>
       <ul>
-        <li><b>API di OpenAI</b>: si paga ogni immagine, a consumo.</li>
-        <li><b>Higgsfield</b>: un abbonamento a crediti condiviso da tutto il team.</li>
+        <li><b>Higgsfield</b>, in uso: abbonamento a crediti del team. 3,5 crediti a creativa, circa 0,13 €.</li>
+        <li><b>API di OpenAI</b>, pronta: si paga ogni immagine a consumo, circa 0,13 €.</li>
       </ul>
-      <p>Cambia solo la sala render. Modello, misura e qualità restano gli stessi: GPT Image 2.6, 1536×1920, xhigh. Prova l'interruttore Motore in alto.</p>
+      <p>Un set da 10 costa circa 1,30 €. Modello, misura e qualità restano gli stessi: GPT Image 2.6, 1536×1920, xhigh. Prova l'interruttore Motore in alto.</p>
     </div>
     <div class="card light">
       <h3><span class="px" data-px="clienti"></span>Tanti clienti, un solo metodo</h3>
@@ -428,9 +431,9 @@ const CARDS = {
     rows:[["Chi","37 script Python e Node"],["Passi","3, 6, 8, 11, 13, 14"],["Consegna","OK, AVVISO o NON PASSA, con i numeri."],["Mai","Giudicare il gusto: resta a Davide."]],
     list: ROBOTS.map(r => `<code>${r.nome}</code> ${r.cosa}`),
     improve:"Con «cut out» nel prompt il motore ha restituito PNG trasparenti e l'OCR non leggeva il testo (set di fine novembre). Regola: un errore misurabile diventa uno script già alla prima volta." },
-  motore: { eyebrow:"Passo 12", c:"var(--disegnare)", nome:"Sala render", role:"GPT Image 2.6 · 1536×1920 · qualità xhigh",
-    rows:[["Oggi","Higgsfield via MCP: 3,5 crediti a creativa, lotti fino a 12 in parallelo."],["Prima","API OpenAI, fino al 26/11/2026."],["Il cambio","Deciso dalla direzione il 27/11. Ha toccato solo questa stanza: stratega, copy, controlli, art director e validazioni sono rimasti identici."],["Riceve","I prompt composti e le reference reali."],["Consegna","Il set intero, in un solo giro."],["Mai","Qualità media, o una creativa di prova da sola."]],
-    improve:"Su Higgsfield mancano ancora i ritocchi a riquadro (markup e complexity): si prova la maschera." },
+  motore: { eyebrow:"Passo 12", c:"var(--disegnare)", nome:"Sala render", role:"GPT Image 2.6 Sunburst · 1536×1920 · qualità xhigh",
+    rows:[["Modo 1","<b>Higgsfield</b> (in uso): 3,5 crediti a creativa, circa 0,13 €. Lotti fino a 12 in parallelo."],["Modo 2","<b>API OpenAI</b> (pronta): a consumo, circa 0,13 € a creativa, fatturata a parte. Basta la chiave API."],["Un set da 10","Circa 1,30 € in tutti e due i modi, 35 crediti su Higgsfield. Con una rigenerazione a creativa al massimo, fino a 2,60 €."],["Cambia","Solo la sala render: testi, controlli e validazioni restano identici."],["Riceve","I prompt composti e le reference reali."],["Consegna","Il set intero, in un solo giro."],["Mai","Qualità media, o una creativa di prova da sola."]],
+    improve:"Su Higgsfield mancano ancora i ritocchi a riquadro (markup e complexity): si prova la maschera. Il costo in euro di Higgsfield dipende dal prezzo del piano del team." },
   davide: { eyebrow:"Chi decide", c:"var(--davide)", nome:"Davide", role:"Direttore creativo",
     rows:[["Passi","1 e 3 (domande), 9 e 16 (stop)"],["Riceve","Il PDF dei testi e il set finito col PDF finale."],["Consegna","✓, ✗ o la sua riscrittura."],["Poi","Le sue parole diventano regole: memoria, scheda cliente o script."]],
     improve:"Due stop per set: tutto il resto gira da solo." },
@@ -447,6 +450,19 @@ const CARDS = {
   foreplay: { eyebrow:"Fonte dei riferimenti", c:"var(--foreplay)", nome:"Foreplay #validate", role:"La board delle ads vincenti salvate",
     rows:[["Come","Lo scout pesca da momenti di salvataggio lontani tra loro (giorni-a-caso.py), mai ads salvate vicine."],["Quante","10 a set, 15 se il set supera 7 creative."],["Perché","Varianza: ogni creativa copia uno scheletro diverso."]] },
 };
+
+/* ---------- costi reali di una creativa (GPT Image 2.6 Sunburst, 1536×1920, xhigh) ----------
+   Higgsfield: 3,5 crediti a immagine, preventivo del connettore Higgsfield del 01/12/2026.
+   Euro per credito: listino Ultra (129 $ per 3.000 crediti, circa 0,043 $), da sostituire col prezzo del piano del team.
+   API OpenAI: 30 $ per milione di token immagine in uscita; 1536×1920 in xhigh sono circa 4.600 token
+   (2.459 a 1024×1536 secondo i calcolatori pubblici, scalati per i pixel), più i riferimenti in entrata.
+   Cambio indicativo: 1 $ = 0,86 €. */
+const COSTI = {
+  higgsfield:{ crediti:3.5, euroCredito:0.037, nome:"Higgsfield", come:"abbonamento a crediti del team" },
+  openai:{ euroImmagine:0.13, nome:"API OpenAI", come:"a consumo, fatturata a parte" },
+};
+const euroCreativa = en => en === "higgsfield" ? COSTI.higgsfield.crediti * COSTI.higgsfield.euroCredito : COSTI.openai.euroImmagine;
+const euro = v => v.toFixed(2).replace(".", ",") + " €";
 
 /* ---------- mondo ---------- */
 const people = {};
@@ -505,8 +521,8 @@ function follow(){
 function setWho(id){ focusId = id; const p = people[id], o = OTHER[id]; $("b-who").textContent = p ? p.nome : o[0]; $("b-whon").textContent = p ? p.ruolo : (id === "motore" ? (world.engine === "higgsfield" ? "Higgsfield" : "API OpenAI") : o[1]); }
 function refreshBoard(){
   $("b-img").textContent = `${world.frames} / 10`;
-  $("b-cr").textContent = world.engine === "higgsfield" ? String(world.credits).replace(".",",") : "a consumo";
-  $("b-crn").textContent = world.engine === "higgsfield" ? "3,5 a creativa su Higgsfield" : "API OpenAI, fatturata a parte";
+  $("b-cr").textContent = euro(world.frames * euroCreativa(world.engine));
+  $("b-crn").textContent = world.engine === "higgsfield" ? `${String(world.frames * COSTI.higgsfield.crediti).replace(".",",")} crediti · ${euro(euroCreativa("higgsfield"))} a creativa` : `API OpenAI a consumo · ${euro(euroCreativa("openai"))} a creativa`;
   $("b-ck").textContent = `${robots.filter(r => r.state === "ok").length} / 8`;
 }
 
@@ -586,7 +602,7 @@ async function tickTodo(gap=1150, stopWhen=null){
     todoDone = k + 1;
     const it = s.todo[k];
     log(`Davide ✓ ${it.t}`, "stop");
-    (it.ed || []).forEach(e => log(`   modifica · ${e}`, "stop"));
+    (it.ed || []).forEach(e => log(`   → ${e}`, "stop"));
     if (sideMode === "step") renderStepCard();
   }
 }
@@ -725,7 +741,7 @@ const STEPS = [
     run: async () => {
       await robot("prompt", "testo = copy validato", "testo del prompt uguale al copy validato, carattere per carattere");
     } },
-  { n:"12", f:"disegnare", t:"Generazione", chi:"Sala render", cosa:"Genera il set intero in alta qualità, in un solo giro. La macchina è cambiata a novembre, il resto dell'ufficio no.", entra:"prompt composti · reference reali", esce:"10 immagini in output/WXX",
+  { n:"12", f:"disegnare", t:"Generazione", chi:"Sala render", cosa:"Genera il set intero in alta qualità, in un solo giro, su Higgsfield oppure con l'API di OpenAI. Il costo si vede nel tabellone.", entra:"prompt composti · reference reali", esce:"10 immagini in output/WXX",
     run: async () => {
       setWho("regia");
       const at = [15.1, 3.5];
@@ -735,16 +751,15 @@ const STEPS = [
       setWho("motore");
       world.machineRun = true;
       const hf = world.engine === "higgsfield";
-      log(hf ? "Higgsfield via MCP · gpt_image_2_6 · 1536×1920 · xhigh · lotto in parallelo" : "API OpenAI · gpt-image-2.6 · 1536×1920 · xhigh · batch", "mo");
+      log(hf ? `Higgsfield via MCP · gpt_image_2_6 · 1536×1920 · xhigh · lotto in parallelo · ${euro(euroCreativa("higgsfield"))} a creativa` : `API OpenAI · gpt-image-2.6-sunburst · 1536×1920 · xhigh · ${euro(euroCreativa("openai"))} a creativa`, "mo");
       say(R(), hf ? "lotto su Higgsfield" : "batch su API OpenAI", 1800);
       for (let k = 0; k < 10; k++){
         await sleep(420);
         world.frames = k + 1;
-        if (world.engine === "higgsfield") world.credits = +(world.credits + 3.5).toFixed(1);
         refreshBoard();
       }
       world.machineRun = false;
-      log("10 immagini pronte: 5 da riferimenti Foreplay, 5 libere", "mo");
+      log(`10 immagini pronte: 5 da riferimenti Foreplay, 5 libere · costo del set ${euro(10 * euroCreativa(world.engine))}`, "mo");
       await walk(R(), [[15.1,6.15], EXIT, PEOPLE.regia.home]);
     } },
   { n:"13", f:"consegnare", t:"Controlli a macchina", chi:"Script", cosa:"L'OCR legge il testo sull'immagine e lo confronta col copy validato. Segnala anche testo in più e creative troppo simili.", entra:"le 10 immagini", esce:"esito per creativa",
@@ -871,8 +886,8 @@ mtagO.style.cssText = pct(P(14.35,1.25,44)); mtagH.style.cssText = pct(P(16.75,1
 ov.append(mtagO, mtagH);
 function syncEngine(){
   const hf = world.engine === "higgsfield";
-  mtagO.textContent = hf ? "API OpenAI · fino al 26/11" : "API OpenAI · attiva";
-  mtagH.textContent = hf ? "Higgsfield · attiva" : "Higgsfield · spenta";
+  mtagO.innerHTML = hf ? "API OpenAI · pronta" : '<i class="led"></i>API OpenAI · attiva';
+  mtagH.innerHTML = hf ? '<i class="led"></i>Higgsfield · attiva' : "Higgsfield · pronta";
   mtagO.className = "mtag " + (hf ? "off" : "on"); mtagH.className = "mtag hf " + (hf ? "on" : "off");
   document.querySelectorAll("[data-en]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.en === world.engine)));
   refreshBoard();
@@ -880,9 +895,8 @@ function syncEngine(){
 document.querySelectorAll("[data-en]").forEach(b => b.addEventListener("click", () => {
   if (world.engine === b.dataset.en) return;
   world.engine = b.dataset.en;
-  if (world.engine === "openai") world.credits = 0; else world.credits = world.frames * 3.5;
   syncEngine();
-  log(world.engine === "higgsfield" ? "Cambio macchina: Higgsfield. Il resto dell'ufficio resta com'è." : "Cambio macchina: API OpenAI, come fino al 26/11. Il resto dell'ufficio resta com'è.", "mo");
+  log(world.engine === "higgsfield" ? `Motore: Higgsfield · ${COSTI.higgsfield.crediti.toString().replace(".",",")} crediti a creativa, circa ${euro(euroCreativa("higgsfield"))}` : `Motore: API OpenAI · a consumo, circa ${euro(euroCreativa("openai"))} a creativa`, "mo");
   if (sideMode === "card") openCard("motore");
 }));
 
@@ -1053,7 +1067,7 @@ function drawFrames(){
     const x = Math.round(s.x), y = Math.round(s.y);
     g.fillStyle="rgba(0,0,0,.3)"; g.fillRect(x-3,y-1,8,2);
     g.fillStyle="#f6f1e4"; g.fillRect(x-3,y-11,7,10);
-    g.fillStyle= k < 5 ? "#f4efe6" : "#e88fb4"; g.fillRect(x-3,y-11,7,2);
+    g.fillStyle= k < 5 ? "#f4efe6" : "#5fcf7a"; g.fillRect(x-3,y-11,7,2);
     g.fillStyle="#d8d2c2"; g.fillRect(x-2,y-7,5,1); g.fillRect(x-2,y-5,3,1);
   }
 }
