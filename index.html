@@ -217,37 +217,41 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
 .loghead span{font-size:12px;color:var(--muted)}
 
 .info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.mappa{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:16px}
-.mappa h2{font-family:var(--f-display);font-size:clamp(22px,2.6vw,30px);margin:0;line-height:1.1}
-.mappa .lead{color:var(--muted);margin:0;max-width:75ch}
-.mappa .lead b{color:var(--ink)}
-.badge{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:2px 8px;border-radius:3px;background:var(--arancio);color:#1d140b;font-weight:700;vertical-align:4px;margin-left:8px}
-.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}
-.ala{border:2px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.ala>h3{margin:0;font-family:var(--f-display);font-size:19px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.ala>h3 small{font-family:var(--f-body);font-size:13px;color:var(--muted);font-weight:400}
+.banda{position:relative;box-shadow:0 0 0 100vmax var(--bb);clip-path:inset(0 -100vmax);background:var(--bb);padding-block:28px;display:flex;flex-direction:column;gap:18px}
+.banda.b1{--bb:#2e2924;border-top:3px solid #15120f;margin-top:8px}
+.banda.b2{--bb:#f3ead8;color:#1f1b17;border-block:3px solid #15120f}
+.banda h2{font-family:var(--f-display);font-size:clamp(24px,3vw,34px);margin:0;line-height:1.1}
+.banda .lead{color:var(--muted);margin:0;max-width:80ch;font-size:16px}
+.banda .lead b{color:var(--ink)}
+.banda.b2 .lead{color:#5c534b}
+.badge{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;padding:2px 8px;border-radius:3px;background:var(--arancio);color:#1d140b;font-weight:700;vertical-align:6px;margin-left:10px}
+.ala{border:2px solid var(--line);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0;background:var(--bg)}
 .ala.con{border-color:#f4efe6}
 .ala.ope{border-color:var(--arancio)}
-.grp{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:4px}
-.blk{border-left:4px solid var(--c);background:var(--panel2);padding:8px 10px;border-radius:0 6px 6px 0;font-size:14px;min-width:0}
-.blk b{display:block;font-family:var(--f-display);font-size:15.5px}
-.blk span{color:var(--muted)}
-.blk code{font-size:12px}
-.rep{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,1fr);gap:4px 12px;align-items:start}
-.rep>div{font-size:13.5px;min-width:0}
-.rep .h{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
-.rep .n{font-family:var(--f-display);font-size:15px;border-left:4px solid var(--c);padding-left:8px}
-.rep .sep{grid-column:1/-1;border-top:1px dashed var(--line);margin:2px 0}
-.giro{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:g}
-.giro li{counter-increment:g;background:var(--panel2);border-top:4px solid var(--c);border-radius:0 0 6px 6px;padding:8px 10px;font-size:13.5px;min-width:0}
-.giro li::before{content:counter(g);font-family:var(--f-display);font-size:18px;color:var(--c);margin-right:6px}
-.giro li b{font-family:var(--f-display)}
-.giro li .r{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:2px}
-.giro li.dav{background:color-mix(in srgb, var(--davide) 18%, var(--panel2))}
-.ritorno{border:2px dashed var(--libere);border-radius:8px;padding:10px 14px;font-size:14px}
-.ritorno b{color:var(--libere)}
-@media (max-width:1040px){.duo{grid-template-columns:minmax(0,1fr)}.giro{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.giro{grid-template-columns:minmax(0,1fr)}.rep{grid-template-columns:minmax(0,1fr)}.rep .h{display:none}.rep .sep{margin:6px 0}}
+.ala>h3{margin:0 0 6px;font-family:var(--f-display);font-size:24px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ala>h3 small{font-family:var(--f-body);font-size:14px;color:var(--muted);font-weight:400}
+.grp{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:10px 0 2px}
+.riga{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;align-items:baseline;padding:9px 12px;border-left:5px solid var(--c);background:var(--panel);border-radius:0 6px 6px 0}
+.riga+.riga{margin-top:6px}
+.riga .nome{font-family:var(--f-display);font-size:19px;line-height:1.2}
+.riga .nome code{font-family:var(--f-mono);font-size:18px;color:var(--muted)}
+.riga .cosa{font-size:15.5px;color:#ddd6ca}
+.ope .riga{grid-template-columns:minmax(0,11.5rem) minmax(0,1.15fr) minmax(0,1fr)}
+.ope .testa{display:grid;grid-template-columns:minmax(0,11.5rem) minmax(0,1.15fr) minmax(0,1fr);gap:18px;padding:0 12px 0 17px;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.riga .flusso{font-size:15px;color:var(--muted)}
+.colonne{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.colonne h3{margin:0 0 8px;font-family:var(--f-display);font-size:18px;color:#5c534b}
+.giro{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.giro li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;background:#fffdf6;border:2px solid #15120f;border-left:8px solid var(--c);padding:7px 12px;font-size:15.5px;min-width:0}
+.giro .num{font-family:var(--f-display);font-size:20px;line-height:1}
+.giro b{font-family:var(--f-display);font-size:17px;font-weight:700}
+.giro .r{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#6b625a;white-space:nowrap}
+.giro li.dav{background:#fde3dc}
+.giro li.dav .r{color:#9a2f22;font-weight:700}
+.ritorno{border:2px dashed #2f8f4a;border-radius:8px;padding:12px 16px;font-size:15.5px;background:#fffdf6}
+.ritorno b{color:#2f8f4a}
+@media (max-width:1040px){.colonne{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.riga,.ope .riga{grid-template-columns:minmax(0,1fr)}.ope .testa{display:none}.giro li{grid-template-columns:2em minmax(0,1fr)}.giro .r{grid-column:2;white-space:normal}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:14px}
 .card p{margin:0}
 .card ol,.card ul{margin:0;padding-left:18px}
@@ -352,66 +356,66 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
     </div></div>
   <div class="log" id="log" aria-label="Registro eventi"></div>
 
-  <section class="mappa" aria-labelledby="mappa-t">
+  <section class="banda b1" aria-labelledby="mappa-t">
     <h2 id="mappa-t">Conoscenza e operatività<span class="badge">proposta da validare</span></h2>
-    <p class="lead">Lo Studio si divide in due. La <b>conoscenza</b> è ciò che sappiamo: si legge, cresce a ogni giro, non esegue niente. L'<b>operatività</b> è come si produce: sette reparti, ognuno con il suo compito. I reparti leggono dalla conoscenza prima di lavorare e, alla fine del giro, ci scrivono quello che hanno imparato.</p>
+    <p class="lead">Lo Studio si divide in due. La <b>conoscenza</b> è ciò che sappiamo: si legge, cresce a ogni giro, non esegue niente. L'<b>operatività</b> è come si produce: sette reparti, ognuno col suo compito. I reparti leggono dalla conoscenza prima di lavorare e, alla fine del giro, ci scrivono quello che hanno imparato.</p>
 
-    <div class="duo">
-      <div class="ala con">
-        <h3>📚 Conoscenza <small>cosa sappiamo · si legge e cresce</small></h3>
-        <div class="grp">Generale, per tutti i clienti</div>
-        <div class="blk" style="--c:#f4efe6"><b>Il mestiere</b><span>Regole generali e manuali: marketing, copy, design, anti-IA, Meta oggi.</span></div>
-        <div class="blk" style="--c:#f4efe6"><b>Magazzino delle winner</b><span>Winner di design valide per tutti i settori, descritte una per una: impaginazione, parole, spazio del testo, perché funzionano. Prende il posto di Foreplay.</span></div>
-        <div class="blk" style="--c:#5fcf7a"><b>Il gusto di Davide</b><span>Design che <b style="display:inline;font-family:inherit;font-size:inherit">piace</b> (approvate) e che <b style="display:inline;font-family:inherit;font-size:inherit">non piace</b> (scartate), col motivo alla lettera e voci fisse da contare.</span></div>
-        <div class="grp">Di ogni cliente</div>
-        <div class="blk" style="--c:#f07470"><b>Cassetto del cliente · <code>conoscenza/</code></b><span>Scheda e regole 🔒, landing, voce dei clienti, archivio strategico, testi approvati, esiti, le sue winner come lezioni (cosa ha funzionato, non la grafica).</span></div>
-        <div class="blk" style="--c:#8a7f74"><b>Cassetto del cliente · <code>lavori/</code></b><span>I quaderni del set in corso e le immagini. Passano: non sono conoscenza.</span></div>
-      </div>
-
-      <div class="ala ope">
-        <h3>⚙️ Operatività <small>come si produce · sette reparti</small></h3>
-        <div class="rep">
-          <div class="h">Reparto</div><div class="h">Cosa fa</div><div class="h">Legge → scrive</div>
-          <div class="n" style="--c:#e88fb4">🎬 Regia</div><div>Apre e chiude il giro, chiama i reparti, ferma tutto ai due stop di Davide.</div><div>scheda cliente → brief, stato del set</div>
-          <div class="sep"></div>
-          <div class="n" style="--c:#b892e6">🧠 Strategia</div><div>Ascolta i clienti finali, sceglie persone e angoli, decide cosa dice ogni creativa.</div><div>cassetto, esiti → archivio strategico, griglia</div>
-          <div class="sep"></div>
-          <div class="n" style="--c:#7cc79c">✏️ Copy</div><div>Scrive i testi e li controlla: promesse, parole vietate, italiano.</div><div>griglia, testi approvati → testi del set</div>
-          <div class="sep"></div>
-          <div class="n" style="--c:#f0953f">🎨 Design</div><div>Prende le strutture dal magazzino, sceglie il concept, scrive brief e prompt.</div><div>magazzino, gusto → prompt</div>
-          <div class="sep"></div>
-          <div class="n" style="--c:#e9f23a">🏭 Generazione</div><div>Claude genera su Higgsfield via MCP; l'API OpenAI resta di riserva.</div><div>prompt → immagini</div>
-          <div class="sep"></div>
-          <div class="n" style="--c:#e8c94a">🚨 Controlli</div><div>Script senza AI: prompt, testo sull'immagine, logo, impaginazione.</div><div>testi approvati → OK o NON PASSA</div>
-          <div class="sep"></div>
-          <div class="n" style="--c:#d9a77a">📦 Consegna</div><div>Nomi inserzione, registro, PDF finale, smistamento, ritocchi chiesti.</div><div>verdetto di Davide → gusto, banca testi, esiti</div>
-        </div>
-      </div>
+    <div class="ala con">
+      <h3>📚 Conoscenza <small>cosa sappiamo · si legge e cresce</small></h3>
+      <div class="grp">Generale, per tutti i clienti</div>
+      <div class="riga" style="--c:#f4efe6"><div class="nome">Il mestiere</div><div class="cosa">Regole generali e manuali: marketing, copy, design, anti-IA, Meta oggi.</div></div>
+      <div class="riga" style="--c:#f4efe6"><div class="nome">Magazzino delle winner</div><div class="cosa">Winner di design per tutti i settori, descritte una per una. Prende il posto di Foreplay.</div></div>
+      <div class="riga" style="--c:#5fcf7a"><div class="nome">Il gusto di Davide</div><div class="cosa">Design che piace (approvate) e che non piace (scartate), col motivo alla lettera.</div></div>
+      <div class="grp">Di ogni cliente</div>
+      <div class="riga" style="--c:#f07470"><div class="nome">Cassetto <code>conoscenza/</code></div><div class="cosa">Scheda e regole 🔒, landing, voce dei clienti, strategia, testi approvati, esiti.</div></div>
+      <div class="riga" style="--c:#8a7f74"><div class="nome">Cassetto <code>lavori/</code></div><div class="cosa">Quaderni del set in corso e immagini. Passano: non sono conoscenza.</div></div>
     </div>
 
-    <div>
-      <h3 style="margin:0 0 8px;font-family:var(--f-display);font-size:19px">Il giro completo, in parole semplici</h3>
-      <ol class="giro">
-        <li style="--c:#e88fb4"><b>Apri il lavoro</b>: cliente, landing, brief, quante creative.<span class="r">Regia + Davide</span></li>
-        <li style="--c:#e88fb4"><b>Chiedi com'è andata</b>: chi ha vinto, chi non ha speso.<span class="r">Regia + Davide</span></li>
-        <li style="--c:#b892e6"><b>Ascolta i clienti finali</b>: le loro parole, con la fonte.<span class="r">Strategia · ogni 2 mesi</span></li>
-        <li style="--c:#b892e6"><b>Disegna persone e angoli</b>.<span class="r">Strategia · una volta per campagna</span></li>
-        <li style="--c:#f0953f"><b>Prendi 5 strutture dal magazzino</b>, mai usate per il cliente.<span class="r">Design · script, costo zero</span></li>
-        <li style="--c:#b892e6"><b>Decidi cosa dice ogni creativa</b> e a chi. Metà set libera.<span class="r">Strategia</span></li>
-        <li style="--c:#7cc79c"><b>Scrivi i testi</b> delle 5 dal magazzino.<span class="r">Copy</span></li>
-        <li style="--c:#7cc79c"><b>Scrivi le 5 libere</b>, a carta bianca.<span class="r">Copy · lo fa la Regia</span></li>
-        <li style="--c:#7cc79c"><b>Controlla i testi</b>: promesse, parole vietate, italiano.<span class="r">Copy</span></li>
-        <li class="dav" style="--c:#f07470"><b>Davide approva i testi</b>. Prima, nessuna immagine.<span class="r">✋ stop 1</span></li>
-        <li style="--c:#f0953f"><b>Prepara immagine e prompt</b>, leggendo magazzino e gusto.<span class="r">Design</span></li>
-        <li style="--c:#e8c94a"><b>Controlla i prompt</b>: testo uguale a quello approvato.<span class="r">Controlli</span></li>
-        <li style="--c:#e9f23a"><b>Genera le immagini</b> su Higgsfield, qualità high.<span class="r">Generazione · ~0,70 € a set</span></li>
-        <li style="--c:#e8c94a"><b>Controlla le immagini</b>, poi foto e logo veri.<span class="r">Controlli</span></li>
-        <li style="--c:#d9a77a"><b>Consegna</b>: nomi, registro, PDF finale.<span class="r">Consegna</span></li>
-        <li class="dav" style="--c:#f07470"><b>Davide approva il set</b>: approva, ritocca o scarta.<span class="r">✋ stop 2</span></li>
-      </ol>
+    <div class="ala ope">
+      <h3>⚙️ Operatività <small>come si produce · sette reparti</small></h3>
+      <div class="testa"><div>Reparto</div><div>Cosa fa</div><div>Legge → scrive</div></div>
+      <div class="riga" style="--c:#e88fb4"><div class="nome">🎬 Regia</div><div class="cosa">Apre e chiude il giro, ferma tutto ai due stop di Davide.</div><div class="flusso">scheda cliente → brief, stato del set</div></div>
+      <div class="riga" style="--c:#b892e6"><div class="nome">🧠 Strategia</div><div class="cosa">Ascolta i clienti finali, sceglie persone, angoli e messaggi.</div><div class="flusso">cassetto, esiti → strategia, griglia</div></div>
+      <div class="riga" style="--c:#7cc79c"><div class="nome">✏️ Copy</div><div class="cosa">Scrive i testi e li controlla: promesse, parole vietate, italiano.</div><div class="flusso">griglia, testi approvati → testi del set</div></div>
+      <div class="riga" style="--c:#f0953f"><div class="nome">🎨 Design</div><div class="cosa">Strutture dal magazzino, concept, brief e prompt.</div><div class="flusso">magazzino, gusto → prompt</div></div>
+      <div class="riga" style="--c:#e9f23a"><div class="nome">🏭 Generazione</div><div class="cosa">Genera su Higgsfield via MCP; OpenAI resta di riserva.</div><div class="flusso">prompt → immagini</div></div>
+      <div class="riga" style="--c:#e8c94a"><div class="nome">🚨 Controlli</div><div class="cosa">Script senza AI su prompt, testo, logo e impaginazione.</div><div class="flusso">testi approvati → OK o NON PASSA</div></div>
+      <div class="riga" style="--c:#d9a77a"><div class="nome">📦 Consegna</div><div class="cosa">Nomi, registro, PDF finale, ritocchi chiesti da Davide.</div><div class="flusso">verdetto → gusto, banca testi, esiti</div></div>
     </div>
+  </section>
 
-    <div class="ritorno"><b>↺ Il giro che impara.</b> Dopo lo stop 2 la Consegna scrive nella conoscenza: le approvate nel gusto come «piace», le scartate come «non piace» col motivo di Davide, i testi approvati nella banca del cliente. Dopo il lancio, gli esiti su Meta entrano nel cassetto del cliente; una winner con un design forte entra anche nel magazzino. Al giro dopo si riparte dal passo 2.</div>
+  <section class="banda b2" aria-labelledby="giro-t">
+    <h2 id="giro-t">Il giro completo, in parole semplici</h2>
+    <p class="lead">Sedici passi, due stop di Davide. Il colore a sinistra dice di quale reparto è il passo.</p>
+    <div class="colonne">
+      <div>
+        <h3>Passi 1-8 · capire e scrivere</h3>
+        <ol class="giro">
+          <li style="--c:#e88fb4"><span class="num">1</span><span><b>Apri il lavoro</b> · cliente, landing, brief</span><span class="r">Regia + Davide</span></li>
+          <li style="--c:#e88fb4"><span class="num">2</span><span><b>Chiedi com'è andata</b> · chi ha vinto, chi no</span><span class="r">Regia + Davide</span></li>
+          <li style="--c:#b892e6"><span class="num">3</span><span><b>Ascolta i clienti finali</b> · le loro parole</span><span class="r">Strategia</span></li>
+          <li style="--c:#b892e6"><span class="num">4</span><span><b>Disegna persone e angoli</b></span><span class="r">Strategia</span></li>
+          <li style="--c:#f0953f"><span class="num">5</span><span><b>Prendi 5 strutture</b> dal magazzino</span><span class="r">Design · costo zero</span></li>
+          <li style="--c:#b892e6"><span class="num">6</span><span><b>Decidi cosa dice ogni creativa</b></span><span class="r">Strategia</span></li>
+          <li style="--c:#7cc79c"><span class="num">7</span><span><b>Scrivi i testi</b> delle 5 dal magazzino</span><span class="r">Copy</span></li>
+          <li style="--c:#7cc79c"><span class="num">8</span><span><b>Scrivi le 5 libere</b> a carta bianca</span><span class="r">Copy · Regia</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3>Passi 9-16 · approvare, generare, consegnare</h3>
+        <ol class="giro">
+          <li style="--c:#7cc79c"><span class="num">9</span><span><b>Controlla i testi</b> · promesse, italiano</span><span class="r">Copy</span></li>
+          <li class="dav" style="--c:#f07470"><span class="num">10</span><span><b>Davide approva i testi</b> · prima, niente immagini</span><span class="r">✋ stop 1</span></li>
+          <li style="--c:#f0953f"><span class="num">11</span><span><b>Prepara immagine e prompt</b></span><span class="r">Design</span></li>
+          <li style="--c:#e8c94a"><span class="num">12</span><span><b>Controlla i prompt</b></span><span class="r">Controlli</span></li>
+          <li style="--c:#e9f23a"><span class="num">13</span><span><b>Genera le immagini</b> su Higgsfield</span><span class="r">Generazione · ~0,70 €</span></li>
+          <li style="--c:#e8c94a"><span class="num">14</span><span><b>Controlla le immagini</b>, poi foto e logo</span><span class="r">Controlli</span></li>
+          <li style="--c:#d9a77a"><span class="num">15</span><span><b>Consegna</b> · nomi, registro, PDF</span><span class="r">Consegna</span></li>
+          <li class="dav" style="--c:#f07470"><span class="num">16</span><span><b>Davide approva il set</b></span><span class="r">✋ stop 2</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="ritorno"><b>↺ Il giro che impara.</b> Dopo lo stop 2 la Consegna scrive nella conoscenza: le approvate nel gusto come «piace», le scartate come «non piace» col motivo di Davide, i testi approvati nella banca del cliente. Gli esiti su Meta entrano nel cassetto del cliente; una winner con un design forte entra anche nel magazzino. Al giro dopo si riparte dal passo 2.</div>
   </section>
 
   <section class="info">
