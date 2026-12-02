@@ -146,10 +146,47 @@ canvas{display:block;width:100%;height:auto}
 .zl:hover{border-color:var(--ink)}
 .zs{position:absolute;transform:translate(0,-50%);pointer-events:none;font-family:var(--f-display);font-size:12.5px;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;color:#1b1510;background:var(--c);padding:5px 10px 11px;white-space:nowrap;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);display:inline-block;text-align:center}
 .zs.grande{font-size:15px;padding:6px 14px 13px}
-.kpanel{position:absolute;display:grid;grid-template-columns:repeat(4,auto);gap:4px 6px;pointer-events:auto}
-.kc{display:flex;align-items:center;gap:5px;background:rgba(37,33,29,.92);border:1px solid var(--line);border-radius:4px;padding:2px 7px;font-size:11.5px;line-height:1.3;color:var(--ink);white-space:nowrap}
-.kc i{display:inline-block;width:8px;height:8px;border-radius:2px;flex:0 0 8px}
-.kc:hover{border-color:#f4efe6}
+.vedi{display:flex;flex-direction:column;gap:14px;padding-block:22px 8px;border-top:3px solid #15120f;margin-top:6px}
+.vedi h2{font-family:var(--f-display);font-size:clamp(24px,3vw,32px);margin:0}
+.vedi .lead{margin:0;color:var(--muted);max-width:70ch;font-size:16px}
+.apri{display:flex;flex-wrap:wrap;gap:8px}
+.aprib{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14.5px;color:var(--ink);text-align:left}
+.aprib span{color:var(--arancio);font-weight:700}
+.aprib:hover{border-color:var(--arancio)}
+.aprib:focus-visible,.dr-x:focus-visible{outline:2px solid var(--arancio);outline-offset:2px}
+.fasi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.fasi li{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;padding:12px;min-width:0}
+.fn{font-family:var(--f-display);font-size:30px;line-height:1;color:var(--c)}
+.fc{display:flex;flex-direction:column;gap:8px;flex:1}
+.fc h3{margin:0;font-family:var(--f-display);font-size:19px}
+.fc p{margin:0;font-size:14.5px}
+.fc dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;font-size:13px}
+.fc dt{color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.08em;padding-top:2px}
+.fc dd{margin:0}
+.fb{display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.fb .aprib{font-size:13.5px}
+@media (max-width:1100px){.fasi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.fasi{grid-template-columns:minmax(0,1fr)}}
+.drawer{position:fixed;inset:0;z-index:50}
+.dr-bg{position:absolute;inset:0;background:rgba(10,8,6,.55)}
+.dr-pan{position:absolute;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--bg);border-left:3px solid #15120f;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.dr-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dr-h h2{margin:0;font-family:var(--f-display);font-size:21px}
+.dr-x{background:var(--panel2);border:1px solid var(--line);border-radius:6px;width:36px;height:36px;font-size:16px;color:var(--ink);flex:0 0 36px}
+.dr-c{overflow-y:auto;padding:14px 16px 24px;display:flex;flex-direction:column;gap:12px}
+.pan{display:flex;flex-direction:column;gap:12px}
+.pan[hidden]{display:none}
+.dr-l{margin:0;color:var(--muted)}
+.dl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dl li{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c, var(--line));border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.dl li b{font-family:var(--f-display);font-size:15.5px}
+.dl li small{color:var(--muted);font-size:12.5px}
+.dl li .aprib{align-self:flex-start;margin-top:4px;font-size:13px;padding:5px 10px}
+.pan h4{margin:4px 0 0;font-family:var(--f-display);font-size:16px}
+.nota{margin:0;padding-left:18px;font-size:14px}
+.drawer .ops{grid-template-columns:minmax(0,1fr)}
+body.noscroll{overflow:hidden}
+
 .zl i{font-style:normal;display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px;background:var(--c)}
 .mpanel{position:absolute;transform:translate(-50%,-100%);background:var(--higgsfield);color:#1b1407;border:2px solid #15120f;border-radius:3px;padding:5px 9px;display:flex;flex-direction:column;gap:5px;font-family:var(--f-mono);font-size:15px;line-height:1;white-space:nowrap;pointer-events:none}
 .mtag{display:flex;align-items:center}
@@ -198,9 +235,7 @@ canvas{display:block;width:100%;height:auto}
 .side .back:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0 4px;border-radius:3px;word-break:break-word}
 
-.legenda-t{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 -4px}
-.legenda-t h3{font-family:var(--f-display);font-size:24px;margin:0}
-.legenda-t span{color:var(--muted);font-size:14px}
+
 .ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .opg{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:8px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .opgh{font-family:var(--f-display);font-size:23px;line-height:1.1;color:var(--ink)}
@@ -214,7 +249,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
 @media (max-width:900px){.ops{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.ops{grid-template-columns:minmax(0,1fr)}}
 
-.log{background:#191613;border:1px solid var(--line);border-radius:10px;padding:10px 14px;height:190px;overflow-y:auto;font-family:var(--f-mono);font-size:18px;line-height:1.25;color:#e0dad5}
+.log{background:#191613;border:1px solid var(--line);border-radius:10px;padding:10px 14px;height:140px;overflow-y:auto;font-family:var(--f-mono);font-size:18px;line-height:1.25;color:#e0dad5}
 .log div{white-space:pre-wrap;word-break:break-word}
 .log .s{color:var(--muted)}
 .log .stop{color:var(--davide)}
@@ -228,17 +263,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
 .loghead span{font-size:12px;color:var(--muted)}
 
 .info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.banda{position:relative;box-shadow:0 0 0 100vmax var(--bb);clip-path:inset(0 -100vmax);background:var(--bb);padding-block:28px;display:flex;flex-direction:column;gap:18px}
-.banda.b1{--bb:#2e2924;border-top:3px solid #15120f;margin-top:8px}
-.banda.b2{--bb:#faf3e6;color:#1f1b17;border-block:3px solid #15120f}
-.banda.b3{--bb:#2e2924;border-bottom:3px solid #15120f}
-.breve{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.num-k{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.num-k b{font-family:var(--f-display);font-size:42px;line-height:1;color:var(--arancio);font-variant-numeric:tabular-nums}
-.num-k span{font-family:var(--f-display);font-size:19px}
-.num-k small{font-size:14px;color:var(--muted)}
-@media (max-width:900px){.breve{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.breve{grid-template-columns:minmax(0,1fr)}}
+
 .banda h2{font-family:var(--f-display);font-size:clamp(24px,3vw,34px);margin:0;line-height:1.1}
 .banda .lead{color:var(--muted);margin:0;max-width:80ch;font-size:16px}
 .banda .lead b{color:var(--ink)}
@@ -317,7 +342,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
   <header>
     <div>
       <h1>Studio <span class="acc">Creazione Immagini</span></h1>
-      <p class="sub">La simulazione di come nasce un <b>set di creatività immagine</b> per Meta Ads, sia per il lancio di una campagna sia per il suo <b>refresh</b>. L'esempio è un refresh, <b>un centro acustico · Black Friday</b>: il sistema parte da ciò che sa già, perché prima di lavorare ogni ufficio consulta la <b>memoria</b> del cliente e i risultati del giro prima. La Regia convoca gli uffici, gli agenti si passano i quaderni, gli script controllano. Le creative non si vedono. <b>Questa è la proposta del 2 dicembre 2026</b>: conoscenza e operatività divise, magazzino delle winner al posto di Foreplay, Higgsfield come motore.</p>
+      <p class="sub">Qui si vede come lo Studio crea un <b>set di immagini pubblicitarie per Meta</b>, dal brief del cliente al set finito. <b>Davide decide in due momenti</b>: approva i testi, poi le immagini. Tutto il resto lo fanno gli apprendisti della bottega, gli script dei controlli e la macchina di produzione.</p>
     </div>
     <div class="controls">
       <button class="btn primary js-play" id="play" type="button">Pausa</button>
@@ -350,7 +375,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
   <div class="main">
     <div class="stage" id="stage">
       <div class="scroller" id="scroller"><div class="world">
-      <canvas id="cv" width="1680" height="1116" role="img" aria-label="Bottega rinascimentale vista dall'alto: biblioteca della conoscenza, lavagna del magazzino, reparti con i loro tappeti, officina dei controlli con le sirene, sala delle fatine e studio di Davide"></canvas>
+      <canvas id="cv" width="1120" height="744" role="img" aria-label="Bottega rinascimentale vista dall'alto: biblioteca della conoscenza, lavagna del magazzino, reparti con i loro tappeti, officina dei controlli con le sirene, sala delle fatine e studio di Davide"></canvas>
       <div class="dim" id="dim" style="opacity:0"></div>
       <div class="ov" id="ov"></div>
       </div></div>
@@ -360,8 +385,6 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
     <aside class="side" id="side" aria-live="polite"></aside>
   </div>
 
-  <div class="legenda-t"><h3>Chi lavora nello Studio</h3><span>tocca un nome per aprire la sua tessera</span></div>
-  <div class="ops" id="ops" aria-label="Reparti e persone"></div>
 
   <div class="loghead"><div><h3>Registro dell'ufficio</h3><span>ogni riga è un'azione del flusso vero</span></div>
     <div class="controls mini">
@@ -376,102 +399,113 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
     </div></div>
   <div class="log" id="log" aria-label="Registro eventi"></div>
 
-  <section class="banda b1" aria-labelledby="mappa-t">
-    <h2 id="mappa-t">Conoscenza e operatività<span class="badge">proposta da validare</span></h2>
-    <p class="lead">Lo Studio si divide in due. La <b>conoscenza</b> è ciò che sappiamo: si legge, cresce a ogni giro, non esegue niente. L'<b>operatività</b> è come si produce: sette reparti, ognuno col suo compito. I reparti leggono dalla conoscenza prima di lavorare e, alla fine del giro, ci scrivono quello che hanno imparato.</p>
-
-    <div class="ala con">
-      <h3>📚 Conoscenza <small>cosa sappiamo · si legge e cresce</small></h3>
-      <div class="grp">Generale, per tutti i clienti</div>
-      <div class="riga" style="--c:#f4efe6"><div class="nome">Il mestiere</div><div class="cosa">Regole generali e manuali: marketing, copy, design, anti-IA, Meta oggi.</div></div>
-      <div class="riga" style="--c:#f4efe6"><div class="nome">Magazzino delle winner</div><div class="cosa">Winner di design per tutti i settori, descritte una per una. Prende il posto di Foreplay.</div></div>
-      <div class="riga" style="--c:#5fcf7a"><div class="nome">Il gusto di Davide</div><div class="cosa">Design che piace (approvate) e che non piace (scartate), col motivo alla lettera.</div></div>
-      <div class="grp">Di ogni cliente</div>
-      <div class="riga" style="--c:#f07470"><div class="nome">Cassetto <code>conoscenza/</code></div><div class="cosa">Scheda e regole 🔒, landing, voce dei clienti, strategia, testi approvati, esiti.</div></div>
-      <div class="riga" style="--c:#8a7f74"><div class="nome">Cassetto <code>lavori/</code></div><div class="cosa">Quaderni del set in corso e immagini. Passano: non sono conoscenza.</div></div>
+  <section class="vedi" aria-labelledby="vedi-t">
+    <h2 id="vedi-t">Cosa stai vedendo</h2>
+    <p class="lead">Un set di 10 creatività nasce in 16 passi, divisi in 5 fasi. Ogni fase ha un colore, lo stesso della sequenza sopra la scena.</p>
+    <div class="apri">
+      <button type="button" class="aprib" data-pan="chi">Clicca per vedere chi lavora nello Studio <span>→</span></button>
+      <button type="button" class="aprib" data-pan="davide">Clicca per vedere quando decide Davide <span>→</span></button>
+      <button type="button" class="aprib" data-pan="controlli">Clicca per vedere come lavorano i controlli <span>→</span></button>
     </div>
-
-    <div class="ala ope">
-      <h3>⚙️ Operatività <small>come si produce · sette reparti</small></h3>
-      <div class="testa"><div>Reparto</div><div>Cosa fa</div><div>Legge → scrive</div></div>
-      <div class="riga" style="--c:#e88fb4"><div class="nome">🎬 Regia</div><div class="cosa">Apre e chiude il giro, ferma tutto ai due stop di Davide.</div><div class="flusso">scheda cliente → brief, stato del set</div></div>
-      <div class="riga" style="--c:#b892e6"><div class="nome">🧠 Strategia</div><div class="cosa">Ascolta i clienti finali, sceglie persone, angoli e messaggi.</div><div class="flusso">cassetto, esiti → strategia, griglia</div></div>
-      <div class="riga" style="--c:#7cc79c"><div class="nome">✏️ Copy</div><div class="cosa">Scrive i testi e li controlla: promesse, parole vietate, italiano.</div><div class="flusso">griglia, testi approvati → testi del set</div></div>
-      <div class="riga" style="--c:#f0953f"><div class="nome">🎨 Design</div><div class="cosa">Strutture dal magazzino, concept, brief e prompt.</div><div class="flusso">magazzino, gusto → prompt</div></div>
-      <div class="riga" style="--c:#e9f23a"><div class="nome">🏭 Generazione</div><div class="cosa">Genera su Higgsfield via MCP; OpenAI resta di riserva.</div><div class="flusso">prompt → immagini</div></div>
-      <div class="riga" style="--c:#e8c94a"><div class="nome">🚨 Controlli</div><div class="cosa">Script senza AI su prompt, testo, logo e impaginazione.</div><div class="flusso">testi approvati → OK o NON PASSA</div></div>
-      <div class="riga" style="--c:#d9a77a"><div class="nome">📦 Consegna</div><div class="cosa">Nomi, registro, PDF finale, ritocchi chiesti da Davide.</div><div class="flusso">verdetto → gusto, banca testi, esiti</div></div>
-    </div>
+    <ol class="fasi">
+      <li style="--c:var(--capire)"><div class="fn">1</div><div class="fc">
+        <h3>Capire il cliente</h3>
+        <p>La Regia legge il cliente e chiede a Davide com'è andato il giro prima. La Strategia ascolta come parlano i clienti finali.</p>
+        <dl><dt>Chi</dt><dd>Regia, Davide, Strategia</dd><dt>Esce</dt><dd>il brief, la voce dei clienti, persone e angoli</dd></dl>
+        <div class="fb"><button type="button" class="aprib" data-fase="capire">Clicca per vedere i passi 1-4 <span>→</span></button><button type="button" class="aprib" data-pan="conoscenza">Clicca per vedere cosa sa già lo Studio <span>→</span></button></div>
+      </div></li>
+      <li style="--c:var(--decidere)"><div class="fn">2</div><div class="fc">
+        <h3>Decidere il set</h3>
+        <p>L'archivista prende 5 strutture dal magazzino delle winner. Lo Stratega decide cosa dice ogni creativa e a chi.</p>
+        <dl><dt>Chi</dt><dd>Archivista del design, Stratega, Regia</dd><dt>Esce</dt><dd>la griglia del set</dd></dl>
+        <div class="fb"><button type="button" class="aprib" data-fase="decidere">Clicca per vedere i passi 5-6 <span>→</span></button></div>
+      </div></li>
+      <li style="--c:var(--scrivere)"><div class="fn">3</div><div class="fc">
+        <h3>Scrivere i testi</h3>
+        <p>Il Copy scrive i testi, i controlli li verificano e Davide li approva nel PDF. Prima di questo momento non si genera nessuna immagine.</p>
+        <dl><dt>Chi</dt><dd>Copywriter, Regia, Controllo italiano, Davide</dd><dt>Esce</dt><dd>i testi approvati</dd></dl>
+        <div class="fb"><button type="button" class="aprib" data-fase="scrivere">Clicca per vedere i passi 7-10 <span>→</span></button></div>
+      </div></li>
+      <li style="--c:var(--disegnare)"><div class="fn">4</div><div class="fc">
+        <h3>Creare le immagini</h3>
+        <p>L'art director prepara immagine e prompt, i controlli li verificano e la macchina di produzione genera il set.</p>
+        <dl><dt>Chi</dt><dd>Art director, Officina script, Macchina di produzione</dd><dt>Esce</dt><dd>10 immagini</dd></dl>
+        <div class="fb"><button type="button" class="aprib" data-fase="disegnare">Clicca per vedere i passi 11-13 <span>→</span></button><button type="button" class="aprib" data-tessera="motore">Clicca per vedere la macchina di produzione e i costi <span>→</span></button></div>
+      </div></li>
+      <li style="--c:var(--consegnare)"><div class="fn">5</div><div class="fc">
+        <h3>Controllare e consegnare</h3>
+        <p>Gli script controllano testo e logo, la Regia dà i nomi e prepara il PDF, Davide approva il set.</p>
+        <dl><dt>Chi</dt><dd>Officina script, Regia, Davide</dd><dt>Esce</dt><dd>il set finito, pronto per Meta</dd></dl>
+        <div class="fb"><button type="button" class="aprib" data-fase="consegnare">Clicca per vedere i passi 14-16 <span>→</span></button></div>
+      </div></li>
+    </ol>
   </section>
+</div>
 
-  <section class="banda b2" aria-labelledby="giro-t">
-    <h2 id="giro-t">Il giro completo, in parole semplici</h2>
-    <p class="lead">Sedici passi, due stop di Davide. Il colore a sinistra dice di quale reparto è il passo.</p>
-    <div class="colonne">
-      <div>
-        <h3>Passi 1-8 · capire e scrivere</h3>
-        <ol class="giro">
-          <li style="--c:#e88fb4"><span class="num">1</span><span><b>Apri il lavoro</b> · cliente, landing, brief</span><span class="r">Regia + Davide</span></li>
-          <li style="--c:#e88fb4"><span class="num">2</span><span><b>Chiedi com'è andata</b> · chi ha vinto, chi no</span><span class="r">Regia + Davide</span></li>
-          <li style="--c:#b892e6"><span class="num">3</span><span><b>Ascolta i clienti finali</b> · le loro parole</span><span class="r">Strategia</span></li>
-          <li style="--c:#b892e6"><span class="num">4</span><span><b>Disegna persone e angoli</b></span><span class="r">Strategia</span></li>
-          <li style="--c:#f0953f"><span class="num">5</span><span><b>Prendi 5 strutture</b> dal magazzino</span><span class="r">Design · costo zero</span></li>
-          <li style="--c:#b892e6"><span class="num">6</span><span><b>Decidi cosa dice ogni creativa</b></span><span class="r">Strategia</span></li>
-          <li style="--c:#7cc79c"><span class="num">7</span><span><b>Scrivi i testi</b> delle 5 dal magazzino</span><span class="r">Copy</span></li>
-          <li style="--c:#7cc79c"><span class="num">8</span><span><b>Scrivi le 5 libere</b> a carta bianca</span><span class="r">Copy · Regia</span></li>
-        </ol>
-      </div>
-      <div>
-        <h3>Passi 9-16 · approvare, generare, consegnare</h3>
-        <ol class="giro">
-          <li style="--c:#7cc79c"><span class="num">9</span><span><b>Controlla i testi</b> · promesse, italiano</span><span class="r">Copy</span></li>
-          <li class="dav" style="--c:#f07470"><span class="num">10</span><span><b>Davide approva i testi</b> · prima, niente immagini</span><span class="r">✋ stop 1</span></li>
-          <li style="--c:#f0953f"><span class="num">11</span><span><b>Prepara immagine e prompt</b></span><span class="r">Design</span></li>
-          <li style="--c:#e8c94a"><span class="num">12</span><span><b>Controlla i prompt</b></span><span class="r">Controlli</span></li>
-          <li style="--c:#e9f23a"><span class="num">13</span><span><b>Genera le immagini</b> su Higgsfield</span><span class="r">Generazione · ~0,70 €</span></li>
-          <li style="--c:#e8c94a"><span class="num">14</span><span><b>Controlla le immagini</b>, poi foto e logo</span><span class="r">Controlli</span></li>
-          <li style="--c:#d9a77a"><span class="num">15</span><span><b>Consegna</b> · nomi, registro, PDF</span><span class="r">Consegna</span></li>
-          <li class="dav" style="--c:#f07470"><span class="num">16</span><span><b>Davide approva il set</b></span><span class="r">✋ stop 2</span></li>
-        </ol>
-      </div>
+<div class="drawer" id="drawer" hidden>
+  <div class="dr-bg" data-chiudi></div>
+  <aside class="dr-pan" role="dialog" aria-modal="true" aria-labelledby="dr-t">
+    <div class="dr-h"><h2 id="dr-t"></h2><button type="button" class="dr-x" data-chiudi aria-label="Chiudi">✕</button></div>
+    <div class="dr-c">
+      <section class="pan" data-p="chi" hidden>
+        <p class="dr-l">I reparti dello Studio e chi ci lavora. Tocca un nome per vedere la sua tessera accanto alla scena.</p>
+        <div class="ops" id="ops" aria-label="Reparti e persone"></div>
+      </section>
+      <section class="pan" data-p="davide" hidden>
+        <p class="dr-l">Davide entra quattro volte: due domande all'inizio e due stop. Tutto il resto gira da solo.</p>
+        <ul class="dl" id="dl-davide"></ul>
+        <h4>Cosa succede alle sue correzioni</h4>
+        <ul class="nota"><li>I testi approvati entrano nella banca del cliente.</li><li>Le creative approvate vanno nel gusto come «piace», le scartate come «non piace», con il suo motivo.</li><li>Un errore che si può misurare diventa uno script di controllo.</li></ul>
+        <button type="button" class="aprib" data-tessera="davide">Apri la tessera di Davide <span>→</span></button>
+      </section>
+      <section class="pan" data-p="controlli" hidden>
+        <p class="dr-l">I controlli non usano l'intelligenza artificiale: sono script che misurano in pochi secondi, a costo zero. Il gusto resta a Davide. Il controllo dell'italiano invece è un apprendista del Copy.</p>
+        <ul class="dl" id="dl-controlli"></ul>
+        <div class="fb"><button type="button" class="aprib" data-tessera="officina">Apri la tessera dell'Officina script <span>→</span></button><button type="button" class="aprib" data-tessera="italiano">Apri la tessera del Controllo italiano <span>→</span></button></div>
+      </section>
+      <section class="pan" data-p="conoscenza" hidden>
+        <p class="dr-l">Prima di lavorare, ogni reparto legge quello che lo Studio sa già. A fine giro ci scrive quello che ha imparato.</p>
+        <ul class="dl">
+          <li><b>Il mestiere</b><span>Gli scaffali della biblioteca: regole e manuali divisi per argomento.</span><button type="button" class="aprib" data-tessera="brain">Apri la tessera <span>→</span></button></li>
+          <li><b>Il cassetto del cliente</b><span>L'archivio: scheda, regole 🔒, landing, testi approvati, esiti.</span><button type="button" class="aprib" data-tessera="archivio">Apri la tessera <span>→</span></button></li>
+          <li><b>Il magazzino delle winner</b><span>La lavagna: strutture di design che funzionano, per tutti i settori.</span><button type="button" class="aprib" data-tessera="foreplay">Apri la tessera <span>→</span></button></li>
+          <li><b>Il gusto di Davide</b><span>Cosa gli piace e cosa no, col suo motivo.</span><button type="button" class="aprib" data-tessera="gusto">Apri la tessera <span>→</span></button></li>
+        </ul>
+      </section>
+      <section class="pan" data-p="passi" hidden>
+        <ul class="dl" id="dl-passi"></ul>
+      </section>
     </div>
-    <div class="ritorno"><b>↺ Il giro che impara.</b> Dopo lo stop 2 la Consegna scrive nella conoscenza: le approvate nel gusto come «piace», le scartate come «non piace» col motivo di Davide, i testi approvati nella banca del cliente. Gli esiti su Meta entrano nel cassetto del cliente; una winner con un design forte entra anche nel magazzino. Al giro dopo si riparte dal passo 2.</div>
-  </section>
-
-  <section class="banda b3" aria-labelledby="breve-t">
-    <h2 id="breve-t">In breve</h2>
-    <div class="breve">
-      <div class="num-k"><b>2</b><span>stop di Davide</span><small>Approva i testi prima delle immagini, poi il set finito.</small></div>
-      <div class="num-k"><b>10</b><span>creative a set</span><small>5 da strutture del magazzino, 5 libere a carta bianca.</small></div>
-      <div class="num-k"><b>0,70 €</b><span>a set su Higgsfield</span><small>2 crediti a immagine, qualità high. OpenAI resta di riserva.</small></div>
-      <div class="num-k"><b>1</b><span>rigenerazione al massimo</span><small>Alla seconda bocciatura si cambia strada.</small></div>
-      <div class="num-k"><b>7</b><span>reparti</span><small>Leggono dalla conoscenza e ci scrivono ciò che imparano.</small></div>
-      <div class="num-k"><b>13</b><span>clienti, un metodo</span><small>Ognuno ha il suo cassetto; un cliente nuovo parte dal modello.</small></div>
-    </div>
-    <p class="foot">Numeri del set di esempio. I costi sono indicativi.</p>
-  </section>
+  </aside>
 </div>
 
 <script>
 (() => {
 "use strict";
 const W = 560, H = 372, TW = 32, TH = 16, OX = 250, OY = 96;
-const cv = document.getElementById("cv"), g = cv.getContext("2d");
-const SC = 3;
+const cv = document.getElementById("cv"); let g = cv.getContext("2d");
+const SC = 2; // due pixel reali per pixel di disegno: nitido e leggero
 const P = (x, y, z = 0) => ({ x: OX + (x - y) * TW / 2, y: OY + (x + y) * TH / 2 - z });
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- colori ---------- */
 function hex(c){ c = c.replace("#",""); return [0,2,4].map(i => parseInt(c.substr(i,2),16)); }
-function shade(c,k){ const [r,gg,b] = hex(c); const f = v => Math.max(0,Math.min(255,Math.round(v*k))); return `rgb(${f(r)},${f(gg)},${f(b)})`; }
+const SHADE = new Map();
+function shade(c,k){ const key = c+k; let v = SHADE.get(key); if (v) return v; const [r,gg,b] = hex(c); const f = x => Math.max(0,Math.min(255,Math.round(x*k))); v = `rgb(${f(r)},${f(gg)},${f(b)})`; SHADE.set(key, v); return v; }
 function poly(pts, fill, stroke){ g.beginPath(); pts.forEach((p,i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); g.closePath(); g.fillStyle = fill; g.fill(); if (stroke){ g.strokeStyle = stroke; g.lineWidth = .6; g.lineJoin = "round"; g.stroke(); } }
 function grad(a, b, c0, c1){ const gr = g.createLinearGradient(a.x, a.y, b.x, b.y); gr.addColorStop(0, c0); gr.addColorStop(1, c1); return gr; }
-function ombra(x,y,w,d,blur=6,a=.28){ g.save(); g.shadowColor = `rgba(25,14,6,${a})`; g.shadowBlur = blur*SC; poly([P(x,y),P(x+w,y),P(x+w,y+d),P(x,y+d)], `rgba(25,14,6,${a*.55})`); g.restore(); }
+function ombra(x,y,w,d,blur=6,a=.28){ const e = blur/30; for (let k=0;k<3;k++){ const m = e*(2-k); poly([P(x-m,y-m),P(x+w+m,y-m),P(x+w+m,y+d+m),P(x-m,y+d+m)], `rgba(25,14,6,${(a*.26).toFixed(3)})`); } }
+const BOX = new Map(); // le sfumature di ogni scatola si calcolano una volta sola
 function box(x,y,w,d,h,col,z=0){
-  const ol = shade(col,.52);
-  poly([P(x,y+d,z+h),P(x+w,y+d,z+h),P(x+w,y+d,z),P(x,y+d,z)], grad(P(x,y+d,z+h),P(x,y+d,z),shade(col,.92),shade(col,.74)), ol);
-  poly([P(x+w,y,z+h),P(x+w,y+d,z+h),P(x+w,y+d,z),P(x+w,y,z)], grad(P(x+w,y,z+h),P(x+w,y,z),shade(col,.76),shade(col,.6)), ol);
-  poly([P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)], grad(P(x,y,z+h),P(x+w,y+d,z+h),shade(col,1.12),col), ol);
+  const key = x+","+y+","+w+","+d+","+h+","+col+","+z;
+  let c = BOX.get(key);
+  if (!c){
+    c = { ol:shade(col,.52),
+      a:[P(x,y+d,z+h),P(x+w,y+d,z+h),P(x+w,y+d,z),P(x,y+d,z)], b:[P(x+w,y,z+h),P(x+w,y+d,z+h),P(x+w,y+d,z),P(x+w,y,z)], t:[P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)],
+      ga:grad(P(x,y+d,z+h),P(x,y+d,z),shade(col,.92),shade(col,.74)), gb:grad(P(x+w,y,z+h),P(x+w,y,z),shade(col,.76),shade(col,.6)), gt:grad(P(x,y,z+h),P(x+w,y+d,z+h),shade(col,1.12),col) };
+    if (BOX.size < 4000) BOX.set(key, c);
+  }
+  poly(c.a, c.ga, c.ol); poly(c.b, c.gb, c.ol); poly(c.t, c.gt, c.ol);
 }
 const faceY = (x0,x1,yc,z0,z1,col) => poly([P(x0,yc,z1),P(x1,yc,z1),P(x1,yc,z0),P(x0,yc,z0)], col);
 const faceX = (xc,y0,y1,z0,z1,col) => poly([P(xc,y0,z1),P(xc,y1,z1),P(xc,y1,z0),P(xc,y0,z0)], col);
@@ -532,7 +566,7 @@ const CARDS = {
     list: ROBOTS.map(r => `<code>${r.nome}</code> ${r.cosa}`),
     improve:"Con «cut out» nel prompt il motore ha restituito PNG trasparenti e l'OCR non leggeva il testo (set di fine novembre). Regola: un errore misurabile diventa uno script già alla prima volta." },
   motore: { eyebrow:"Passo 13 · Reparto Generazione", c:"#e9f23a", nome:"Macchina di produzione", role:"GPT Image 2.6 Sunburst · 1536×1920 · qualità high",
-    rows:[["Modo 1","<b>Higgsfield</b> (principale): Claude genera via MCP, 2 crediti a immagine, circa 0,07 €. In xhigh sarebbero 3,5 crediti."],["Modo 2","<b>API OpenAI</b> (di riserva, nascosta ma non cancellata): a consumo, circa 0,13 € a creativa, fatturata a parte. Basta la chiave API."],["Un set da 10","Circa 1,30 € in tutti e due i modi. Con una rigenerazione a creativa al massimo, fino a 2,60 €."],["Cambia","Solo la sala render: testi, controlli e validazioni restano identici."],["Riceve","I prompt composti e le reference reali."],["Consegna","Il set intero, in un solo giro."],["Mai","Qualità media, o una creativa di prova da sola."]],
+    rows:[["Modo 1","<b>Higgsfield</b> (principale): Claude genera via MCP, 2 crediti a immagine, circa 0,07 €."],["Modo 2","<b>API OpenAI</b> (di riserva): a consumo, circa 0,13 € a creativa, fatturata a parte. Basta la chiave API."],["Un set da 10","Circa 1,30 € in tutti e due i modi. Con una rigenerazione a creativa al massimo, fino a 2,60 €."],["Cambia","Solo la sala render: testi, controlli e validazioni restano identici."],["Riceve","I prompt composti e le reference reali."],["Consegna","Il set intero, in un solo giro."],["Mai","Qualità media, o una creativa di prova da sola."]],
     improve:"Su Higgsfield non c'è un parametro per ritoccare una zona: ritocca.py manda immagine e istruzione, poi rimette in locale solo i pixel del riquadro (da provare)." },
   davide: { eyebrow:"Chi decide", c:"var(--davide)", nome:"Davide", role:"Direttore creativo",
     rows:[["Passi","1 e 2 (domande), 10 e 16 (stop)"],["Riceve","Il PDF dei testi e il set finito col PDF finale."],["Consegna","✓, ✗ o la sua riscrittura."],["Poi","Le sue parole diventano regole: memoria, scheda cliente o script."]],
@@ -564,7 +598,7 @@ const CARDS = {
    Cambio indicativo: 1 $ = 0,86 €. */
 const COSTI = {
   higgsfield:{ crediti:2, euroCredito:0.037, nome:"Higgsfield", come:"abbonamento a crediti, motore principale" },
-  openai:{ euroImmagine:0.13, nome:"API OpenAI", come:"di riserva, a consumo (stima in xhigh)" },
+  openai:{ euroImmagine:0.13, nome:"API OpenAI", come:"di riserva, a consumo" },
 };
 const euroCreativa = en => Math.round((en === "higgsfield" ? COSTI.higgsfield.crediti * COSTI.higgsfield.euroCredito : COSTI.openai.euroImmagine) * 100) / 100;
 const euro = v => v.toFixed(2).replace(".", ",") + " €";
@@ -794,7 +828,7 @@ const STEPS = [
       await work("scout", "Scelgo 5 strutture mai usate", 1700);
       world.boardFlash = 0;
       await walk(s, [[2.0,5.6], [2.0,CORR], [13.6,CORR], [13.6,11.0], PEOPLE.scout.home]);
-      log("Magazzino: 22 winner, 17 ancora libere per questo cliente · niente Foreplay in questo giro");
+      log("Magazzino: 22 winner, 17 ancora libere per questo cliente");
       await deliver("scout", "0-riferimenti.md · 5 strutture");
     } },
   { n:"6", f:"decidere", rep:"Strategia", t:"Strategia decide cosa dice ogni creativa e a chi", chi:"Stratega, poi Regia e uno script", cosa:"Lo stratega decide COSA dice ogni creativa e A CHI: persona, problema, angolo, livello, numero di parole e riferimento. Metà del set va in regia libera. Poi la Regia controlla la griglia con i cancelli G0-G9 e uno script abbina creativa e riferimento coi numeri.", entra:"esiti · riferimenti · archivio", esce:"0-griglia.md · 0-abbinamento.md",
@@ -867,7 +901,7 @@ const STEPS = [
       setWho("motore");
       world.machineRun = true;
       const hf = world.engine === "higgsfield";
-      log(hf ? `Higgsfield via MCP · gpt_image_2_6 · 1536×1920 · high · 2 crediti · lotto in parallelo · ${euro(euroCreativa("higgsfield"))} a creativa` : `API OpenAI · gpt-image-2.6-sunburst · 1536×1920 · xhigh · ${euro(euroCreativa("openai"))} a creativa`, "mo");
+      log(hf ? `Higgsfield via MCP · gpt_image_2_6 · 1536×1920 · high · 2 crediti · lotto in parallelo · ${euro(euroCreativa("higgsfield"))} a creativa` : `API OpenAI · gpt-image-2.6-sunburst · 1536×1920 · high · ${euro(euroCreativa("openai"))} a creativa`, "mo");
       say(R(), hf ? "Le fatine stanno generando le immagini" : "La macchina di riserva genera", 3000);
       for (let k = 0; k < 10; k++){
         await sleep(420);
@@ -989,7 +1023,7 @@ function openCard(id){
     <div class="eyebrow">${c.eyebrow}</div><h2>${c.nome}</h2><p class="role">${c.role}</p>
     ${c.rows ? `<dl>${c.rows.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` : ""}
     ${c.list ? `<ul>${c.list.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
-    ${c.improve ? `<p class="improve"><b>Dove migliorare</b><br>${c.improve}</p>` : ""}`;
+    `;
   $("back").addEventListener("click", renderStepCard);
 }
 
@@ -1010,7 +1044,7 @@ OPS.forEach(([nome, col, desc, items]) => {
   const grp = document.createElement("div"); grp.className = "opg"; grp.style.setProperty("--c", col);
   grp.innerHTML = `<div class="opgh">${nome}</div><div class="opgd">${desc}</div>`;
   const row = document.createElement("div"); row.className = "opgr";
-  items.forEach(([id,n,r]) => { const bt = document.createElement("button"); bt.type = "button"; bt.className = "op"; bt.style.setProperty("--c", col); bt.innerHTML = `<b>${n}</b><small>${r}</small>`; bt.addEventListener("click", () => openCard(id)); row.appendChild(bt); });
+  items.forEach(([id,n,r]) => { const bt = document.createElement("button"); bt.type = "button"; bt.className = "op"; bt.style.setProperty("--c", col); bt.innerHTML = `<b>${n}</b><small>${r}</small>`; bt.addEventListener("click", () => apriTessera(id)); row.appendChild(bt); });
   grp.appendChild(row); opsEl.appendChild(grp);
 });
 
@@ -1024,13 +1058,8 @@ const LABELS = [
   ...["ascolto","scout","stratega","copy","italiano","ad"].map(id => [id, PEOPLE[id].nome, P(PEOPLE[id].home[0]+0.1, PEOPLE[id].home[1]+0.7, 30), PEOPLE[id].col]),
 ];
 LABELS.forEach(([id,t,p,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "zl"; b.style.cssText = pct(p); b.style.setProperty("--c", c); b.innerHTML = `<i></i>${t}`; b.addEventListener("click", () => openCard(id)); ov.appendChild(b); });
-/* cosa c'è nella biblioteca della conoscenza, pronto all'uso: un riquadro nel nero sopra gli scaffali */
-const KN = [["Cliente 🔒",0,"brain"],["Settore",1,"brain"],["Anti-IA 🔒",2,"brain"],["Marketing",3,"brain"],["Tecniche",4,"brain"],["Flusso",5,"brain"],["Cassetto clienti",-1,"archivio"]];
-{ const kp = document.createElement("div"); kp.className = "kpanel"; kp.style.cssText = `left:${(300/W*100).toFixed(2)}%;top:${(25/H*100).toFixed(2)}%`;
-  KN.forEach(([t,i,id]) => { const b = document.createElement("button"); b.type = "button"; b.className = "kc"; b.innerHTML = `<i style="background:${i < 0 ? "#f07470" : AREAS[i].col}"></i>${t}`; b.addEventListener("click", () => openCard(id)); kp.appendChild(b); });
-  ov.appendChild(kp); }
 const SETTORI = [ // gli stendardi stanno nel nero attorno alla bottega, accanto alla loro zona; Regia e Strategia restano dentro
-  ["📚 Conoscenza", { x:300, y:12 }, "#f4efe6"], ["📦 Consegna", { x:392, y:86 }, "#d9a77a"],
+  ["📚 Conoscenza", { x:292, y:24 }, "#f4efe6"], ["📦 Consegna", { x:392, y:86 }, "#d9a77a"],
   ["🧠 Strategia", P(1.6,7.6,0), "#b892e6"], ["[grande]🎬 Regia", P(6.0,9.3,0), "#e88fb4"],
   ["✏️ Copy", { x:34, y:246 }, "#7cc79c"], ["✋ Studio<br>di Davide", { x:118, y:296 }, "#f07470"], ["🎨 Design", { x:212, y:340 }, "#f0953f"],
   ["Controlli 🚨", { x:386, y:328 }, "#e8c94a"], ["🏭 Macchina<br>di produzione", { x:452, y:290 }, "#e9f23a"],
@@ -1137,7 +1166,24 @@ function zAt(x, y){ // l'altezza del pavimento: in cima al piedistallo, sulle sc
 function cornerL(x, y, dx, dy, col){ // divisorio ad angolo: due muretti e una colonnina
   return [() => lowWall(Math.min(x,x+dx), y, Math.max(x,x+dx), y, 7, col), () => lowWall(x, Math.min(y,y+dy), x, Math.max(y,y+dy), 7, col), () => column(x, y, 12, "#d8c8a8")];
 }
+let FONDO = null; // muri, pavimento e tappeti: disegnati una volta sola su una tela nascosta
 function drawFloorWalls(){
+  g.save(); g.setTransform(1,0,0,1,0,0); g.drawImage(FONDO,0,0); g.restore();
+  for (let k=0;k<10;k++){ // le schede della lavagna si accendono quando l'archivista le cerca
+    const y0 = 4.25+(k%5)*0.56, z0 = 21+Math.floor(k/5)*12;
+    const lit = world.boardFlash && Math.floor(NOW/220+k)%3 === 0;
+    if (!lit) continue;
+    faceX(0.02,y0,y0+0.4,z0,z0+9,"#fff6d6");
+    const pin = P(0.03,y0+0.2,z0+8.2); g.fillStyle = "#c2463a"; g.beginPath(); g.arc(pin.x,pin.y,0.9,0,7); g.fill();
+  }
+}
+function costruisciFondo(fermi){ // la parte della bottega che non si muove si disegna una volta sola
+  FONDO = document.createElement("canvas"); FONDO.width = cv.width; FONDO.height = cv.height;
+  const vero = g; g = FONDO.getContext("2d"); g.setTransform(SC,0,0,SC,0,0);
+  drawFondo(); fermi.sort((a,b) => a.d - b.d).forEach(it => it.fn());
+  g = vero;
+}
+function drawFondo(){
   g.fillStyle = "#1c1714"; g.fillRect(0,0,W,H);
   faceX(0,0,14,0,58, grad(P(0,7,58), P(0,7,0), "#e2c597", "#c9a271"));
   faceY(0,18,0,0,58, grad(P(9,0,58), P(9,0,0), "#ecd3a8", "#d6b383"));
@@ -1147,8 +1193,7 @@ function drawFloorWalls(){
   faceX(0,3.9,7.3,14,48,"#6e4222"); faceX(0.01,4.05,7.15,16,46,"#3a2c22");
   for (let k=0;k<10;k++){
     const y0 = 4.25+(k%5)*0.56, z0 = 21+Math.floor(k/5)*12;
-    const lit = world.boardFlash && Math.floor(NOW/220+k)%3 === 0;
-    faceX(0.02,y0,y0+0.4,z0,z0+9, lit ? "#fff6d6" : ["#f3e9d2","#f4dcc4","#f2d4d4","#dcead2","#ead9ef"][k%5]);
+    faceX(0.02,y0,y0+0.4,z0,z0+9, ["#f3e9d2","#f4dcc4","#f2d4d4","#dcead2","#ead9ef"][k%5]);
     const pin = P(0.03,y0+0.2,z0+8.2); g.fillStyle = "#c2463a"; g.beginPath(); g.arc(pin.x,pin.y,0.9,0,7); g.fill();
   }
   // pavimento in cotto, senza righe
@@ -1242,7 +1287,7 @@ function drawDesk(id){
 }
 function drawPerson(p){ // personaggi a quadretti dentro la bottega realistica
   const s = P(p.x, p.y, zAt(p.x, p.y));
-  const u = (p.id === "regia" || p.id === "stratega") ? 4 : 3;   // grandezza di un quadretto, in pixel reali
+  const u = (p.id === "regia" || p.id === "stratega") ? Math.round(SC*1.4) : SC;   // grandezza di un quadretto, in pixel reali
   const walking = p.path.length > 0, t = NOW/1000;
   const bob = walking ? Math.floor(t*8)%2 : (p.working ? Math.floor(t*5)%2 : 0);
   g.fillStyle = "rgba(25,14,6,.32)"; g.beginPath(); g.ellipse(s.x, s.y, 5.5*u/3, 2*u/3, 0, 0, 7); g.fill();
@@ -1276,7 +1321,7 @@ function drawPerson(p){ // personaggi a quadretti dentro la bottega realistica
   g.restore();
 }
 function drawRobot(r){ // la polizia della bottega: poliziotti a quadretti (divisa blu ammessa solo qui, come le luci)
-  const s = P(r.x,r.y), run = r.state === "run", ok = r.state === "ok", u = 3;
+  const s = P(r.x,r.y), run = r.state === "run", ok = r.state === "ok", u = SC;
   const fl = Math.floor(NOW/130)%2, bob = run ? Math.floor(NOW/110)%2 : 0;
   g.fillStyle = "rgba(25,14,6,.32)"; g.beginPath(); g.ellipse(s.x, s.y, 4.6, 1.7, 0, 0, 7); g.fill();
   if (run){ const c = P(r.x, r.y, 21); const gl = g.createRadialGradient(c.x,c.y,0,c.x,c.y,13); gl.addColorStop(0, fl ? "rgba(255,59,48,.55)" : "rgba(47,107,255,.55)"); gl.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.arc(c.x,c.y,13,0,7); g.fill(); }
@@ -1355,7 +1400,18 @@ function prism(ax,ay,bx,by,th,z,h,col){ // lastra verticale lungo un segmento qu
     poly([P(p[0],p[1],z+h),P(q[0],q[1],z+h),P(q[0],q[1],z),P(p[0],p[1],z)], shade(col, i%2 ? .62 : .78), ol); }
   poly(c.map(([x,y]) => P(x,y,z+h)), shade(col,1.1), ol);
 }
-function drawPiedistallo(){ // la Regia comanda dall'alto: piedistallo di marmo con le scale
+function drawPiedistalloVivo(){ // fiamme dei candelabri e stendardo che sventola
+  for (const [x,y] of [[PED.x0+0.25,PED.y0+0.25],[PED.x1-0.25,PED.y0+0.25],[PED.x0+0.25,PED.y1-0.25],[PED.x1-0.25,PED.y1-0.25]]){
+    const f = P(x,y,PED.h+11.5); const fl = 1 + Math.sin(NOW/110 + x)*.15;
+    const gl = g.createRadialGradient(f.x,f.y,0,f.x,f.y,9); gl.addColorStop(0,"rgba(255,220,140,.6)"); gl.addColorStop(1,"rgba(255,180,90,0)"); g.fillStyle = gl; g.beginPath(); g.arc(f.x,f.y,9,0,7); g.fill();
+    g.fillStyle = "#ffc94d"; g.beginPath(); g.ellipse(f.x,f.y,1.1,1.8*fl,0,0,7); g.fill();
+  }
+  const ax = 11.3, ay = PED.y0+0.3, t0 = P(ax,ay,PED.h+55), wv = Math.sin(NOW/400)*2;
+  g.fillStyle = "#e88fb4"; g.strokeStyle = "#8c3a5c"; g.lineWidth = .6;
+  g.beginPath(); g.moveTo(t0.x,t0.y); g.quadraticCurveTo(t0.x+10,t0.y+2+wv,t0.x+20,t0.y+1); g.lineTo(t0.x+20,t0.y+13); g.lineTo(t0.x+15,t0.y+10+wv); g.lineTo(t0.x+10,t0.y+14); g.quadraticCurveTo(t0.x+5,t0.y+12+wv,t0.x,t0.y+13); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#e0b04a"; g.beginPath(); g.arc(t0.x+10,t0.y+7,2.2,0,7); g.fill();
+}
+function drawPiedistallo(){ // la Regia comanda dall'alto: piedistallo di marmo con le scale (parte ferma)
   const w = PED.x1-PED.x0, d = PED.y1-PED.y0;
   ombra(PED.x0-0.2,PED.y0-0.1,w+0.4,d+1.0,9,.35);
   box(PED.x0-0.14,PED.y0-0.14,w+0.28,d+0.28,1.6,"#cfc4b2");
@@ -1375,16 +1431,9 @@ function drawPiedistallo(){ // la Regia comanda dall'alto: piedistallo di marmo 
   // candelabri agli angoli (idea di Claude)
   for (const [x,y] of [[PED.x0+0.25,PED.y0+0.25],[PED.x1-0.25,PED.y0+0.25],[PED.x0+0.25,PED.y1-0.25],[PED.x1-0.25,PED.y1-0.25]]){
     box(x-0.04,y-0.04,0.08,0.08,9,"#b48a3c",PED.h+0.7);
-    const f = P(x,y,PED.h+11.5); const fl = 1 + Math.sin(NOW/110 + x)*.15;
-    const gl = g.createRadialGradient(f.x,f.y,0,f.x,f.y,9); gl.addColorStop(0,"rgba(255,220,140,.6)"); gl.addColorStop(1,"rgba(255,180,90,0)"); g.fillStyle = gl; g.beginPath(); g.arc(f.x,f.y,9,0,7); g.fill();
-    g.fillStyle = "#ffc94d"; g.beginPath(); g.ellipse(f.x,f.y,1.1,1.8*fl,0,0,7); g.fill();
   }
   // stendardo della Regia su un'asta, alle sue spalle (idea di Claude)
   const ax = 11.3, ay = PED.y0+0.3; box(ax-0.05,ay-0.05,0.1,0.1,46,"#6e4222",PED.h+0.7);
-  const t0 = P(ax,ay,PED.h+55), wv = Math.sin(NOW/400)*2;
-  g.fillStyle = "#e88fb4"; g.strokeStyle = "#8c3a5c"; g.lineWidth = .6;
-  g.beginPath(); g.moveTo(t0.x,t0.y); g.quadraticCurveTo(t0.x+10,t0.y+2+wv,t0.x+20,t0.y+1); g.lineTo(t0.x+20,t0.y+13); g.lineTo(t0.x+15,t0.y+10+wv); g.lineTo(t0.x+10,t0.y+14); g.quadraticCurveTo(t0.x+5,t0.y+12+wv,t0.x,t0.y+13); g.closePath(); g.fill(); g.stroke();
-  g.fillStyle = "#e0b04a"; g.beginPath(); g.arc(t0.x+10,t0.y+7,2.2,0,7); g.fill();
   // luce calda che scende sulla Regia (idea di Claude)
   const lc = P((PED.x0+PED.x1)/2,(PED.y0+PED.y1)/2,PED.h);
   const lg = g.createRadialGradient(lc.x,lc.y,4,lc.x,lc.y,48); lg.addColorStop(0,"rgba(255,232,170,.32)"); lg.addColorStop(1,"rgba(255,232,170,0)");
@@ -1411,30 +1460,29 @@ function drawConsole(k){ // i tre grandi schermi della Regia, a triangolo, che s
 
 function render(){
   g.setTransform(SC,0,0,SC,0,0);
-  drawFloorWalls();
-  const items = [];
-  const add = (d, fn) => items.push({ d, fn });
+  const items = [], fermi = [];
+  const add = (d, fn, fermo) => (fermo ? fermi : items).push({ d, fn });
   // biblioteca della conoscenza, chiusa da una balaustra con un solo varco
-  for (let i=0;i<6;i++){ const s = SHELF(i); add(s.x+0.5+0.3, () => drawShelf(i)); }
+  for (let i=0;i<6;i++){ const s = SHELF(i); add(s.x+0.5+0.3, () => drawShelf(i), true); }
   add(8.1+0.5, () => { ombra(7.6,0.1,1.0,0.8,5,.3); box(7.6,0.1,1.0,0.7,36,"#8a5a33"); for (let r=0;r<3;r++){ faceY(7.7,8.5,0.801,6+r*10,13+r*10,"#a86c3c"); const h = P(8.1,0.81,9.5+r*10); g.fillStyle = "#e0b04a"; g.beginPath(); g.arc(h.x,h.y,.8,0,7); g.fill(); } if (world.archOpen){ box(7.7,0.8,0.8,0.45,7,"#f07470",17); } });
-  for (let i=0.2;i<7.6;i+=1.25){ const e = Math.min(7.65,i+1.25); add(i+2.4+0.6, () => lowWall(i,2.4,e,2.4,7,"#cdb894")); }
-  for (let i=0.2;i<=7.7;i+=1.25) add(i+2.4+0.7, () => column(i,2.4,11,"#d8c8a8"));
+  for (let i=0.2;i<7.6;i+=1.25){ const e = Math.min(7.65,i+1.25); add(i+2.4+0.6, () => lowWall(i,2.4,e,2.4,7,"#cdb894"), true); }
+  for (let i=0.2;i<=7.7;i+=1.25) add(i+2.4+0.7, () => column(i,2.4,11,"#d8c8a8"), true);
   // lavagna del magazzino: nicchia a sé
-  add(1.7+3.6+0.3, () => lowWall(0,3.6,1.7,3.6,7,"#cdb894"));
-  add(1.7+7.6+0.3, () => lowWall(0,7.6,1.7,7.6,7,"#cdb894"));
-  add(1.7+4.4+0.3, () => lowWall(1.7,3.6,1.7,5.2,7,"#cdb894"));
-  add(1.7+6.8+0.3, () => lowWall(1.7,6.0,1.7,7.6,7,"#cdb894"));
-  add(1.7+5.2+0.4, () => column(1.7,5.2,11,"#d8c8a8")); add(1.7+6.0+0.4, () => column(1.7,6.0,11,"#d8c8a8"));
+  add(1.7+3.6+0.3, () => lowWall(0,3.6,1.7,3.6,7,"#cdb894"), true);
+  add(1.7+7.6+0.3, () => lowWall(0,7.6,1.7,7.6,7,"#cdb894"), true);
+  add(1.7+4.4+0.3, () => lowWall(1.7,3.6,1.7,5.2,7,"#cdb894"), true);
+  add(1.7+6.8+0.3, () => lowWall(1.7,6.0,1.7,7.6,7,"#cdb894"), true);
+  add(1.7+5.2+0.4, () => column(1.7,5.2,11,"#d8c8a8"), true); add(1.7+6.0+0.4, () => column(1.7,6.0,11,"#d8c8a8"), true);
   // stanza dei controlli: nastro da cantiere su paletti con luci intermittenti, sirene agli angoli
-  add(15.9+5.0-0.2, () => nastro(15.9,5.0,18,5.0));
-  for (let j=5.0;j<9.3;j+=0.5){ const e = Math.min(9.3,j+0.5); add(15.9+(j+e)/2-0.1, () => nastro(15.9,j,15.9,e)); }
+  add(15.9+5.0-0.2, () => nastro(15.9,5.0,18,5.0), true);
+  for (let j=5.0;j<9.3;j+=0.5){ const e = Math.min(9.3,j+0.5); add(15.9+(j+e)/2-0.1, () => nastro(15.9,j,15.9,e), true); }
   for (let i=15.9;i<18;i+=0.5){ const e = Math.min(18,i+0.5); add((i+e)/2+9.3+0.2, () => nastro(i,9.3,e,9.3)); }
   [[17.0,5.0],[15.9,6.45],[15.9,7.9],[17.0,9.3]].forEach(([x,y],k) => add(x+y+0.15, () => paletto(x,y,k)));
   robots.forEach(r => add(r.x+r.y, () => drawRobot(r)));
   add(15.9+5.0+0.2, () => sirena(15.9,5.0,8)); add(15.9+9.3+0.9, () => sirena(15.9,9.3,8)); add(17.95+9.3+0.9, () => sirena(17.95,9.3,8)); add(17.95+5.0+0.2, () => sirena(17.95,5.0,8));
   add(27.6, luciControlli);
   // macchina di produzione
-  for (let j=0;j<4.6;j+=1.15){ const e = Math.min(4.6,j+1.15); add(13.2+(j+e)/2-0.2, () => lowWall(13.2,j,13.2,e,9,"#7a5a6a")); }
+  for (let j=0;j<4.6;j+=1.15){ const e = Math.min(4.6,j+1.15); add(13.2+(j+e)/2-0.2, () => lowWall(13.2,j,13.2,e,9,"#7a5a6a"), true); }
   for (const [a,b] of [[13.2,14.0],[15.0,18]]) for (let i=a;i<b;i+=0.8){ const e = Math.min(b,i+0.8); add((i+e)/2+4.6+0.4, () => lowWall(i,4.6,e,4.6,9,"#7a5a6a")); }
   add(14.0+4.6+0.6, () => column(14.0,4.6,14,"#c9a8b8")); add(15.0+4.6+0.6, () => column(15.0,4.6,14,"#c9a8b8"));
   add(13.5+1.25+1.0, () => drawMachine(13.5, world.engine === "openai", world.machineRun && world.engine === "openai", "#d9c3a0", false));
@@ -1446,15 +1494,16 @@ function render(){
   for (let j=10.4;j<13.9;j+=1.17){ const e = Math.min(13.9,j+1.17); add(5.8+(j+e)/2+0.2, () => lowWall(5.8,j,5.8,e,9,"#b0603a")); add(11.2+(j+e)/2+0.2, () => lowWall(11.2,j,11.2,e,9,"#b0603a")); }
   add(7.8+10.4+0.5, () => column(7.8,10.4,15,"#e6c9a0")); add(9.0+10.4+0.5, () => column(9.0,10.4,15,"#e6c9a0"));
   // banco della Consegna, con i pacchi pronti
-  add(10.0+0.9+1.6+0.4, () => { const dd = { x:10.0, y:1.6, w:1.9, d:0.75 }; ombra(dd.x,dd.y,dd.w,dd.d,5,.3); box(dd.x,dd.y,dd.w,dd.d,11,"#a86c3c"); [["#e88fb4",10.15],["#7cc79c",10.65],["#f0953f",11.2]].forEach(([c,x]) => box(x,1.7,0.38,0.42,5,c,11)); });
-  add(12.0+3.0+0.4, () => { ombra(11.7,2.7,0.7,0.6,4,.3); box(11.7,2.7,0.7,0.6,7,"#c9a36b"); box(11.75,2.75,0.6,0.5,0.5,"#8a5a33",7); });
+  add(10.0+0.9+1.6+0.4, () => { const dd = { x:10.0, y:1.6, w:1.9, d:0.75 }; ombra(dd.x,dd.y,dd.w,dd.d,5,.3); box(dd.x,dd.y,dd.w,dd.d,11,"#a86c3c"); [["#e88fb4",10.15],["#7cc79c",10.65],["#f0953f",11.2]].forEach(([c,x]) => box(x,1.7,0.38,0.42,5,c,11)); }, true);
+  add(12.0+3.0+0.4, () => { ombra(11.7,2.7,0.7,0.6,4,.3); box(11.7,2.7,0.7,0.6,7,"#c9a36b"); box(11.75,2.75,0.6,0.5,0.5,"#8a5a33",7); }, true);
   // divisori ad angolo tra i reparti: muretti e colonnine al posto delle linee
   [[2.2,8.2,1.0,-1.0,"#cdb894"],[7.9,8.2,-1.0,-1.0,"#cdb894"],[7.9,3.2,-1.0,1.0,"#cdb894"],
    [5.2,9.2,-1.0,1.0,"#cdb894"],[5.2,13.8,-1.0,-0.9,"#cdb894"],[0.4,9.2,1.0,1.0,"#cdb894"],
    [11.6,9.4,1.0,1.0,"#cdb894"],[15.7,9.4,-1.0,1.0,"#cdb894"],[15.7,13.8,-1.0,-0.9,"#cdb894"],
    [9.2,4.4,1.0,-1.0,"#cdb894"],[12.9,4.4,-1.0,-1.0,"#cdb894"]].forEach(([x,y,dx,dy,c]) => { const f = cornerL(x,y,dx,dy,c); add(x+y+(dy>0?0.5:-0.3), f[0]); add(x+y+(dx>0?0.5:-0.3), f[1]); add(x+y+0.6, f[2]); });
   // la Regia comanda dall'alto: piedistallo, scale e i tre grandi schermi
-  add(PED.x0+PED.y0+0.6, drawPiedistallo);
+  add(PED.x0+PED.y0+0.6, drawPiedistallo, true);
+  add(PED.x0+PED.y0+0.7, drawPiedistalloVivo);
   CONSOLE.forEach(([ax,ay,bx,by],k) => add((ax+bx)/2+(ay+by)/2+(k === 2 ? 0.05 : 0), () => drawConsole(k)));
   ["ascolto","scout","stratega","copy","italiano","ad","davide"].forEach(id => { const d = deskOf(id); add(d.x+d.w/2+d.y+d.d/2, () => drawDesk(id)); });
   // il cavalletto dello Stratega, alle sue spalle
@@ -1462,6 +1511,8 @@ function render(){
   add(sh[0]-1.0+sh[1]-0.2, () => { const x = sh[0]-1.0, y0 = sh[1]-0.85; box(x,y0+0.1,0.08,0.08,30,"#6e4222"); box(x,y0+1.5,0.08,0.08,30,"#6e4222"); faceX(x+0.09,y0,y0+1.7,14,32,"#fbf3e2"); faceX(x+0.091,y0,y0+1.7,14,15,"#8a5a33"); faceX(x+0.092,y0+0.15,y0+1.1,27,28,"#9b7fd8"); faceX(x+0.092,y0+0.15,y0+1.4,23,24,"#7cc79c"); faceX(x+0.092,y0+0.15,y0+0.9,19,20,"#f0953f"); });
   add(0.9+14.0, () => plant(0.5,13.4)); add(17.4+13.4, () => plant(17.3,13.3)); add(8.9+3.2, () => plant(8.75,3.0)); add(12.6+9.0, () => plant(12.6,8.85)); add(5.3+9.0, () => plant(5.3,8.75));
   Object.values(people).forEach(p => add(p.x+p.y, () => drawPerson(p)));
+  if (!FONDO) costruisciFondo(fermi);
+  drawFloorWalls();
   items.sort((a,b) => a.d - b.d).forEach(it => it.fn());
   for (const pt of particles){
     const t = pt.t, e = t < .5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
@@ -1496,15 +1547,47 @@ function update(dt){
   if (particles.length){ const done = []; particles.forEach(pt => { pt.t += k/850; if (pt.t >= 1) done.push(pt); }); particles = particles.filter(pt => !done.includes(pt)); done.forEach(pt => pt.res()); }
 }
 let last = performance.now();
+let visibile = true, ultimoDisegno = 0;
+if ("IntersectionObserver" in window) new IntersectionObserver(e => { visibile = e[0].isIntersecting; }).observe($("stage"));
 function frame(t){
+  requestAnimationFrame(frame);
+  if (!visibile || document.hidden){ last = t; return; }   // scena fuori vista: si ferma e non consuma
   const dt = Math.min(64, t-last); last = t;
   if (!paused) NOW += dt*speed;
   update(dt);
+  if (t - ultimoDisegno < 30) return;                       // al massimo circa 30 disegni al secondo
+  ultimoDisegno = t;
   render();
   syncBubbles();
   follow();
-  requestAnimationFrame(frame);
 }
+/* pannello laterale degli approfondimenti: ogni bottone apre esattamente quello che dice */
+const drawer = $("drawer"), drT = $("dr-t"); let daDove = null;
+const TITOLI = { chi:"Chi lavora nello Studio", davide:"Quando decide Davide", controlli:"Come lavorano i controlli", conoscenza:"Cosa sa già lo Studio" };
+const versoScena = () => $("stage").scrollIntoView({ behavior: RM ? "auto" : "smooth", block:"center" });
+function guardaNellaScena(n){ chiudiPannello(false); versoScena(); jumpTo(idx(n)); }
+function apriTessera(id){ chiudiPannello(false); versoScena(); openCard(id); }
+function rigaPasso(s){ return `<li style="--c:${s.dav ? "var(--davide)" : FASE[s.f]}"><b>Passo ${s.n} · ${s.t}</b><span>${s.cosa}</span><small>Chi: ${s.chi} · Entra: ${s.entra} · Esce: ${s.esce}</small><button type="button" class="aprib" data-passo="${s.n}">Guardalo nella scena <span>→</span></button></li>`; }
+function apriPannello(tipo, fase, bottone){
+  daDove = bottone || null;
+  drawer.querySelectorAll(".pan").forEach(p => { p.hidden = p.dataset.p !== tipo; });
+  if (tipo === "passi"){ const ss = STEPS.filter(s => s.f === fase); drT.textContent = `${LINEE[fase][1]} · passi ${ss[0].n}-${ss[ss.length-1].n}`; $("dl-passi").innerHTML = ss.map(rigaPasso).join(""); }
+  else drT.textContent = TITOLI[tipo];
+  drawer.hidden = false; document.body.classList.add("noscroll");
+  drawer.querySelector(".dr-c").scrollTop = 0; drawer.querySelector(".dr-x").focus();
+}
+function chiudiPannello(torna = true){ if (drawer.hidden) return; drawer.hidden = true; document.body.classList.remove("noscroll"); if (torna && daDove) daDove.focus(); }
+$("dl-davide").innerHTML = ["1","2","10","16"].map(n => rigaPasso(STEPS[idx(n)])).join("");
+$("dl-controlli").innerHTML = STEPS.filter(s => ["6","9","12","14"].includes(s.n)).map(rigaPasso).join("");
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-pan],[data-fase],[data-tessera],[data-passo],[data-chiudi]"); if (!b) return;
+  if (b.hasAttribute("data-chiudi")) return chiudiPannello();
+  if (b.dataset.pan) return apriPannello(b.dataset.pan, null, b);
+  if (b.dataset.fase) return apriPannello("passi", b.dataset.fase, b);
+  if (b.dataset.tessera) return apriTessera(b.dataset.tessera);
+  if (b.dataset.passo) return guardaNellaScena(b.dataset.passo);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") chiudiPannello(); });
 syncEngine(); syncPlay();
 renderStepCard();
 play(0);
