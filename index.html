@@ -196,12 +196,21 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rend
 .side .back:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0 4px;border-radius:3px;word-break:break-word}
 
-.ops{display:flex;flex-wrap:wrap;gap:10px 18px}
-.opg{display:flex;flex-direction:column;gap:4px}
-.opgh{font-family:var(--f-display);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.opgr{display:flex;flex-wrap:wrap;gap:6px}
-.op{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 8px;font-size:13px}
-.op i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
+.legenda-t{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 -4px}
+.legenda-t h3{font-family:var(--f-display);font-size:24px;margin:0}
+.legenda-t span{color:var(--muted);font-size:14px}
+.ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.opg{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:8px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.opgh{font-family:var(--f-display);font-size:23px;line-height:1.1;color:var(--ink)}
+.opgd{font-size:14px;color:var(--muted);margin-top:-4px}
+.opgr{display:flex;flex-wrap:wrap;gap:8px}
+.op{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 12px;text-align:left;display:flex;flex-direction:column;gap:1px;min-width:0}
+.op b{font-size:16px;font-weight:700}
+.op small{font-size:12.5px;color:var(--muted)}
+.op:hover{border-color:var(--c)}
+.op:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+@media (max-width:900px){.ops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ops{grid-template-columns:minmax(0,1fr)}}
 
 .log{background:#191613;border:1px solid var(--line);border-radius:10px;padding:10px 14px;height:190px;overflow-y:auto;font-family:var(--f-mono);font-size:18px;line-height:1.25;color:#e0dad5}
 .log div{white-space:pre-wrap;word-break:break-word}
@@ -219,7 +228,15 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
 .info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .banda{position:relative;box-shadow:0 0 0 100vmax var(--bb);clip-path:inset(0 -100vmax);background:var(--bb);padding-block:28px;display:flex;flex-direction:column;gap:18px}
 .banda.b1{--bb:#2e2924;border-top:3px solid #15120f;margin-top:8px}
-.banda.b2{--bb:#f3ead8;color:#1f1b17;border-block:3px solid #15120f}
+.banda.b2{--bb:#faf3e6;color:#1f1b17;border-block:3px solid #15120f}
+.banda.b3{--bb:#2e2924;border-bottom:3px solid #15120f}
+.breve{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.num-k{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.num-k b{font-family:var(--f-display);font-size:42px;line-height:1;color:var(--arancio);font-variant-numeric:tabular-nums}
+.num-k span{font-family:var(--f-display);font-size:19px}
+.num-k small{font-size:14px;color:var(--muted)}
+@media (max-width:900px){.breve{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.breve{grid-template-columns:minmax(0,1fr)}}
 .banda h2{font-family:var(--f-display);font-size:clamp(24px,3vw,34px);margin:0;line-height:1.1}
 .banda .lead{color:var(--muted);margin:0;max-width:80ch;font-size:16px}
 .banda .lead b{color:var(--ink)}
@@ -341,7 +358,8 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
     <aside class="side" id="side" aria-live="polite"></aside>
   </div>
 
-  <div class="ops" id="ops" aria-label="Operatori"></div>
+  <div class="legenda-t"><h3>Chi lavora nello Studio</h3><span>tocca un nome per aprire la sua tessera</span></div>
+  <div class="ops" id="ops" aria-label="Reparti e persone"></div>
 
   <div class="loghead"><div><h3>Registro dell'ufficio</h3><span>ogni riga è un'azione del flusso vero</span></div>
     <div class="controls mini">
@@ -418,46 +436,17 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
     <div class="ritorno"><b>↺ Il giro che impara.</b> Dopo lo stop 2 la Consegna scrive nella conoscenza: le approvate nel gusto come «piace», le scartate come «non piace» col motivo di Davide, i testi approvati nella banca del cliente. Gli esiti su Meta entrano nel cassetto del cliente; una winner con un design forte entra anche nel magazzino. Al giro dopo si riparte dal passo 2.</div>
   </section>
 
-  <section class="info">
-    <div class="card">
-      <h3><span class="px" data-px="davide"></span>Quando entra Davide</h3>
-      <ol>
-        <li><b>Passo 1</b> · detta il brief e il numero di creative <span class="tag">domanda</span></li>
-        <li><b>Passo 2</b> · dice chi ha vinto e chi non ha speso <span class="tag">domanda</span></li>
-        <li><b>Passo 10</b> · valida i testi di tutte e 10, unico stop prima delle immagini <span class="tag stop">stop</span></li>
-        <li><b>Passo 16</b> · approva, chiede un ritocco o scarta <span class="tag stop">stop</span></li>
-      </ol>
-      <p class="foot">Ogni sua correzione diventa una regola nella memoria o uno script, così nel set dopo lo stesso errore non si ripete.</p>
+  <section class="banda b3" aria-labelledby="breve-t">
+    <h2 id="breve-t">In breve</h2>
+    <div class="breve">
+      <div class="num-k"><b>2</b><span>stop di Davide</span><small>Approva i testi prima delle immagini, poi il set finito.</small></div>
+      <div class="num-k"><b>10</b><span>creative a set</span><small>5 da strutture del magazzino, 5 libere a carta bianca.</small></div>
+      <div class="num-k"><b>0,70 €</b><span>a set su Higgsfield</span><small>2 crediti a immagine, qualità high. OpenAI resta di riserva.</small></div>
+      <div class="num-k"><b>1</b><span>rigenerazione al massimo</span><small>Alla seconda bocciatura si cambia strada.</small></div>
+      <div class="num-k"><b>7</b><span>reparti</span><small>Leggono dalla conoscenza e ci scrivono ciò che imparano.</small></div>
+      <div class="num-k"><b>13</b><span>clienti, un metodo</span><small>Ognuno ha il suo cassetto; un cliente nuovo parte dal modello.</small></div>
     </div>
-    <div class="card">
-      <h3><span class="px" data-px="immagini"></span>Quante immagini</h3>
-      <div class="split" aria-hidden="true"><span style="background:var(--foreplay)"></span><span style="background:var(--libere)"></span></div>
-      <ul>
-        <li><b>10 a set</b>: Davide dice il numero all'inizio.</li>
-        <li><b>5 dal magazzino delle winner</b>: uno script prende 5 strutture di design mai usate per il cliente; copywriter e art director costruiscono le creative su quelle.</li>
-        <li><b>5 in regia libera</b>: la Regia scrive e costruisce le creative a carta bianca, guidata dalle skill di pensiero laterale, anti-slop e design gate.</li>
-        <li>Una rigenerazione al massimo, poi si cambia strada.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3><span class="px" data-px="motore"></span>Due modi di generare</h3>
-      <p>Le immagini si possono generare in due modi:</p>
-      <ul>
-        <li><b>Higgsfield</b>, principale: Claude genera via MCP, 2 crediti a creativa in qualità high, circa 0,07 €.</li>
-        <li><b>API di OpenAI</b>, di riserva: nascosta ma non cancellata, a consumo.</li>
-      </ul>
-      <p>Un set da 10 costa circa 0,70 € su Higgsfield. Modello e misura restano gli stessi: GPT Image 2.6, 1536×1920; la qualità passa da xhigh a high. Prova l'interruttore Motore in alto.</p>
-    </div>
-    <div class="card light">
-      <h3><span class="px" data-px="clienti"></span>Tanti clienti, un solo metodo</h3>
-      <p>Lo Studio lavora per <b>13 clienti</b> con lo stesso flusso.</p>
-      <ul>
-        <li><b>Memoria ordinata uguale per tutti</b>: le regole generali in 6 aree, e per ogni cliente un cassetto con le sue regole 🔒, i testi già validati, il logo e gli errori frequenti.</li>
-        <li><b>Skill complete per tutti</b>: pensiero laterale, anti-slop e design gate valgono per ogni cliente.</li>
-        <li><b>Un cliente nuovo</b> parte dal modello del cassetto e lavora come gli altri dal primo set.</li>
-      </ul>
-      <p class="foot">Nel Black Friday del centro acustico, per esempio, «sconto» e «offerta» valgono solo in quel progetto: le altre regole del cliente restano.</p>
-    </div>
+    <p class="foot">Numeri del set di esempio. I costi sono indicativi.</p>
   </section>
 </div>
 
@@ -983,22 +972,22 @@ function openCard(id){
 
 /* operatori (anche per tastiera e telefono) */
 const OPS = [
-  ["✋ Chi decide", [["davide","Davide","#f07470"]]],
-  ["🎬 Regia", [["regia","Regia","#e88fb4"]]],
-  ["🧠 Strategia", [["ascolto","Ascolto del mercato","#e8c15a"],["stratega","Stratega","#9b7fd8"]]],
-  ["✏️ Copy", [["copy","Copywriter","#7cc79c"],["italiano","Controllo italiano","#a5d6b8"]]],
-  ["🎨 Design", [["scout","Archivista del design","#f0953f"],["ad","Art director","#f0953f"]]],
-  ["🏭 Generazione", [["motore","Sala render","#e9f23a"]]],
-  ["🚨 Controlli", [["officina","Officina script","#e8c94a"]]],
-  ["📦 Consegna", [["consegna","Consegna","#d9a77a"]]],
-  ["📚 Conoscenza", [["brain","Il mestiere","#f4efe6"],["foreplay","Magazzino winner","#f4efe6"],["gusto","Il gusto","#5fcf7a"],["archivio","Cassetto del cliente","#f07470"]]],
+  ["✋ Chi decide", "#f07470", "Approva i testi, poi il set finito", [["davide","Davide","il maestro"]]],
+  ["🎬 Regia", "#e88fb4", "Apre e chiude il giro", [["regia","Regia","orchestratore · Opus"]]],
+  ["🧠 Strategia", "#b892e6", "Persone, angoli, messaggi", [["ascolto","Ascolto del mercato","Sonnet"],["stratega","Stratega","Fable"]]],
+  ["✏️ Copy", "#7cc79c", "Scrive e controlla i testi", [["copy","Copywriter","Opus"],["italiano","Controllo italiano","Sonnet"]]],
+  ["🎨 Design", "#f0953f", "Strutture, concept e prompt", [["scout","Archivista del design","script"],["ad","Art director","Opus"]]],
+  ["🏭 Generazione", "#e9f23a", "Crea le immagini", [["motore","Sala render","Higgsfield · OpenAI di riserva"]]],
+  ["🚨 Controlli", "#e8c94a", "Script senza AI, costo zero", [["officina","Officina script","37 script"]]],
+  ["📦 Consegna", "#d9a77a", "Nomi, registro, PDF, gusto", [["consegna","Consegna","fatta dalla Regia"]]],
+  ["📚 Conoscenza", "#f4efe6", "Cosa sappiamo: si legge e cresce", [["brain","Il mestiere","regole e manuali"],["foreplay","Magazzino winner","design per tutti"],["gusto","Il gusto","piace · non piace"],["archivio","Cassetto cliente","conoscenza · lavori"]]],
 ];
 const opsEl = $("ops");
-OPS.forEach(([nome, items]) => {
-  const grp = document.createElement("div"); grp.className = "opg";
-  grp.innerHTML = `<div class="opgh">${nome}</div>`;
+OPS.forEach(([nome, col, desc, items]) => {
+  const grp = document.createElement("div"); grp.className = "opg"; grp.style.setProperty("--c", col);
+  grp.innerHTML = `<div class="opgh">${nome}</div><div class="opgd">${desc}</div>`;
   const row = document.createElement("div"); row.className = "opgr";
-  items.forEach(([id,n,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "op"; b.style.setProperty("--c", c); b.innerHTML = `<i></i>${n}`; b.addEventListener("click", () => openCard(id)); row.appendChild(b); });
+  items.forEach(([id,n,r]) => { const bt = document.createElement("button"); bt.type = "button"; bt.className = "op"; bt.style.setProperty("--c", col); bt.innerHTML = `<b>${n}</b><small>${r}</small>`; bt.addEventListener("click", () => openCard(id)); row.appendChild(bt); });
   grp.appendChild(row); opsEl.appendChild(grp);
 });
 
