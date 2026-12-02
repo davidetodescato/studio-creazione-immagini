@@ -147,12 +147,10 @@ canvas{display:block;width:100%;height:auto}
 .zs{position:absolute;transform:translate(0,-50%);pointer-events:none;font-family:var(--f-display);font-size:12.5px;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;color:#1b1510;background:var(--c);padding:5px 10px 11px;white-space:nowrap;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);display:inline-block;text-align:center}
 .zs.grande{font-size:15px;padding:6px 14px 13px}
 .zl i{font-style:normal;display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px;background:var(--c)}
-.mtag{position:absolute;transform:translate(-50%,-100%);font-family:var(--f-mono);font-size:15px;line-height:1;padding:2px 5px;border-radius:3px;white-space:nowrap}
-.mtag{background:var(--higgsfield);color:#1b1407}
-.mtag.sotto{transform:translate(-50%,15%)}
-.mtag .led{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#5e5a52;box-shadow:0 0 0 1px #1b1407;vertical-align:0}
-.mtag.on .led{background:var(--attivo);box-shadow:0 0 0 1px #1b1407,0 0 8px 2px var(--attivo)}
-.mtag.off{opacity:.72}
+.mpanel{position:absolute;transform:translate(-50%,-100%);background:var(--higgsfield);color:#1b1407;border:2px solid #15120f;border-radius:3px;padding:5px 9px;display:flex;flex-direction:column;gap:5px;font-family:var(--f-mono);font-size:15px;line-height:1;white-space:nowrap;pointer-events:none}
+.mtag{display:flex;align-items:center}
+.mtag .led{display:inline-block;width:10px;height:10px;margin-right:8px;border:2px solid #1b1407;background:transparent;flex:0 0 10px}
+.mtag.on .led{background:var(--attivo);box-shadow:0 0 7px 2px var(--attivo)}
 .bubble{position:absolute;transform:translate(-50%,-100%);background:#fbf7ee;color:#292522;border-radius:6px;padding:3px 7px;font-size:11.5px;line-height:1.3;max-width:180px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.35);transition:opacity .2s}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-4px;border:4px solid transparent;border-top-color:#fbf7ee;border-bottom:0}
 .bubble.dav{background:var(--davide);color:#1d0f0f}
@@ -1027,15 +1025,14 @@ const SETTORI = [ // gli stendardi stanno nel nero attorno alla bottega, accanto
   ["Controlli 🚨", { x:386, y:328 }, "#e8c94a"], ["🏭 Macchina<br>di produzione", { x:452, y:290 }, "#e9f23a"],
 ];
 SETTORI.forEach(([t0,p,c]) => { let t = t0; const d = document.createElement("span"); d.className = "zs"; d.style.cssText = pct(p); d.style.setProperty("--c", c); if (t.startsWith("[grande]")){ d.classList.add("grande"); t = t.slice(8); } d.innerHTML = t; ov.appendChild(d); });
-const mtagO = document.createElement("span"), mtagH = document.createElement("span");
-mtagO.className = "mtag"; mtagH.className = "mtag";
-mtagO.style.cssText = pct(P(16.7,1.0,64)); mtagH.style.cssText = pct(P(16.7,1.0,64));
-ov.append(mtagO, mtagH);
+const mpanel = document.createElement("div"), mtagH = document.createElement("span"), mtagO = document.createElement("span");
+mpanel.className = "mpanel"; mtagH.className = "mtag"; mtagO.className = "mtag";
+mpanel.style.cssText = pct(P(16.7,1.0,64)); mpanel.append(mtagH, mtagO); ov.append(mpanel);
 function syncEngine(){
   const hf = world.engine === "higgsfield";
   mtagO.innerHTML = '<i class="led"></i>API OpenAI';
   mtagH.innerHTML = '<i class="led"></i>Higgsfield';
-  mtagO.className = "mtag sotto " + (hf ? "off" : "on"); mtagH.className = "mtag " + (hf ? "on" : "off");
+  mtagO.className = "mtag " + (hf ? "off" : "on"); mtagH.className = "mtag " + (hf ? "on" : "off");
   document.querySelectorAll("[data-en]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.en === world.engine)));
   refreshBoard();
 }
