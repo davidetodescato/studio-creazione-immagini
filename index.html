@@ -1267,28 +1267,29 @@ function drawPerson(p){ // personaggi a quadretti dentro la bottega realistica
   if (p.carry){ px(-2,-25,6,7,"#fffaf0"); const cc = p.carryCol || "#999"; px(-1,-23,4,1,cc); px(-1,-21,3,1,cc); }
   g.restore();
 }
-function drawRobot(r){ // gli automi dell'officina: quando controllano diventano la polizia della bottega
-  const s = P(r.x,r.y), run = r.state === "run", ok = r.state === "ok";
-  const hop = run ? Math.abs(Math.sin(NOW/110))*1.6 : 0, fl = Math.floor(NOW/130)%2;
-  g.save(); g.translate(s.x, s.y - hop);
-  g.fillStyle = "rgba(25,14,6,.3)"; g.beginPath(); g.ellipse(0,hop,4.4,1.6,0,0,7); g.fill();
-  if (run){ const gl = g.createRadialGradient(0,-17,0,0,-17,12); gl.addColorStop(0, fl ? "rgba(255,59,48,.5)" : "rgba(47,107,255,.5)"); gl.addColorStop(1,"rgba(255,70,60,0)"); g.fillStyle = gl; g.beginPath(); g.arc(0,-17,12,0,7); g.fill(); }
-  const bg = g.createLinearGradient(-4,-11,4,-2);
-  if (run){ bg.addColorStop(0,"#fbf6ee"); bg.addColorStop(1,"#d9d2c6"); } else { bg.addColorStop(0,"#f0c76a"); bg.addColorStop(1,"#a9782e"); }
-  g.fillStyle = bg; g.strokeStyle = run ? "#5a4a3e" : "#6b4a1c"; g.lineWidth = .5;
-  g.beginPath(); g.roundRect ? g.roundRect(-3.6,-10.5,7.2,8.5,2.4) : g.rect(-3.6,-10.5,7.2,8.5); g.fill(); g.stroke();
-  if (run){ g.fillStyle = "#c8281e"; g.fillRect(-3.6,-7.4,7.2,1.6); }
-  g.fillStyle = bg; g.beginPath(); g.arc(0,-12.6,3,0,7); g.fill(); g.stroke();
-  g.fillStyle = run ? "#2b1d14" : (ok ? "#8fd17a" : "#5a4a3a");
-  g.beginPath(); g.arc(-1.1,-12.8,.7,0,7); g.arc(1.1,-12.8,.7,0,7); g.fill();
-  if (run){ // lampeggianti sul cappello
-    g.fillStyle = "#2b2622"; g.fillRect(-3,-15.9,6,1.2);
-    g.fillStyle = fl ? "#ff3b30" : "#2f6bff"; g.beginPath(); g.arc(-1.6,-16.8,1.1,0,7); g.fill();
-    g.fillStyle = fl ? "#2f6bff" : "#ff3b30"; g.beginPath(); g.arc(1.6,-16.8,1.1,0,7); g.fill();
-  } else {
-    g.strokeStyle = "#6b4a1c"; g.lineWidth = .6; g.beginPath(); g.moveTo(0,-15.6); g.lineTo(0,-17.2); g.stroke();
-    g.fillStyle = ok ? "#8fd17a" : "#8e6a3a"; g.beginPath(); g.arc(0,-17.6,.9,0,7); g.fill();
-  }
+function drawRobot(r){ // la polizia della bottega: poliziotti a quadretti (divisa blu ammessa solo qui, come le luci)
+  const s = P(r.x,r.y), run = r.state === "run", ok = r.state === "ok", u = 3;
+  const fl = Math.floor(NOW/130)%2, bob = run ? Math.floor(NOW/110)%2 : 0;
+  g.fillStyle = "rgba(25,14,6,.32)"; g.beginPath(); g.ellipse(s.x, s.y, 4.6, 1.7, 0, 0, 7); g.fill();
+  if (run){ const c = P(r.x, r.y, 21); const gl = g.createRadialGradient(c.x,c.y,0,c.x,c.y,13); gl.addColorStop(0, fl ? "rgba(255,59,48,.55)" : "rgba(47,107,255,.55)"); gl.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.arc(c.x,c.y,13,0,7); g.fill(); }
+  g.save(); g.setTransform(1,0,0,1,0,0);
+  const ox = Math.round(s.x*SC), oy = Math.round(s.y*SC) - bob*u;
+  const px = (x,y,w,h,c) => { g.fillStyle = c; g.fillRect(ox + x*u, oy + y*u, w*u, h*u); };
+  const div = "#26355e", pant = "#1d2742", pelle = "#e9b98f", bianco = "#f2efe6", rosso = "#c8281e", oro = "#e0b04a";
+  px(-3,-1,2,1,"#111"); px(1,-1,2,1,"#111");
+  px(-3,-5,2,4,pant); px(1,-5,2,4,pant); px(-3,-4,1,3,rosso); px(2,-4,1,3,rosso);
+  px(-4,-11,8,6,div); px(-4,-6,8,1,bianco);
+  px(-3,-10,1,1,bianco); px(-2,-9,1,1,bianco); px(-1,-8,1,1,bianco); px(0,-7,1,1,bianco);
+  px(2,-10,1,1,oro);
+  px(-5,-10,1,4,div); px(-5,-6,1,1,pelle);
+  if (run){ // alza la paletta
+    px(4,-12,1,4,div); px(4,-13,1,1,pelle); px(5,-16,1,4,"#3a3330"); px(4,-19,3,3,rosso); px(5,-18,1,1,bianco);
+  } else { px(4,-10,1,4,div); px(4,-6,1,1,pelle); }
+  px(-3,-17,6,6,pelle); px(-2,-14,1,1,"#25221f"); px(1,-14,1,1,"#25221f"); px(-1,-12,2,1,"#5a3a24");
+  px(-4,-20,8,2,pant); px(-4,-18,8,1,rosso); px(0,-17,4,1,"#111"); px(-1,-20,2,1,oro);
+  // lampeggiante sul berretto
+  if (run){ px(-1,-22,2,2, fl ? "#ff3b30" : "#2f6bff"); px(-1,-22,1,1,"#ffffff"); }
+  else px(-1,-21,2,1, ok ? "#4fe36a" : "#4a4440");
   g.restore();
 }
 function fatine(){ // lucine che volano solo mentre Higgsfield genera
