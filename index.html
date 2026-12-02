@@ -145,7 +145,7 @@ canvas{display:block;width:100%;height:auto}
 .zl{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;background:rgba(37,33,29,.86);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:11.5px;line-height:1.3;white-space:nowrap;color:var(--ink)}
 .zl:hover{border-color:var(--ink)}
 .zs{position:absolute;transform:translate(0,-50%);pointer-events:none;font-family:var(--f-display);font-size:12.5px;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;color:#1b1510;background:var(--c);padding:5px 10px 11px;white-space:nowrap;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);display:inline-block;text-align:center}
-.zs .divieto{display:inline-block;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2.8px #d62c1f;vertical-align:-2px;margin-left:5px}
+.zs.grande{font-size:15px;padding:6px 14px 13px}
 .zl i{font-style:normal;display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px;background:var(--c)}
 .mtag{position:absolute;transform:translate(-50%,-100%);font-family:var(--f-mono);font-size:15px;line-height:1;padding:2px 5px;border-radius:3px;white-space:nowrap}
 .mtag{background:var(--higgsfield);color:#1b1407}
@@ -494,7 +494,7 @@ const ROBOTS = [
   { id:"check",  nome:"controlla-logo + controlla-impaginazione", cosa:"grandezza del logo, corpo minimo, livelli, margini" },
 ];
 const PEOPLE = {
-  regia:   { nome:"Regia", ruolo:"orchestratore", col:"#e88fb4", home:[10.2,6.8], shirt:"#e88fb4", hair:"#2b2233", skin:"#f1c7a1", acc:"headset" },
+  regia:   { nome:"Regia", ruolo:"orchestratore", col:"#e88fb4", home:[10.0,6.5], shirt:"#e88fb4", hair:"#2b2233", skin:"#f1c7a1", acc:"headset" },
   ascolto: { nome:"Ascolto del mercato", ruolo:"Sonnet", col:"#e8c15a", home:[3.2,4.4], shirt:"#e8c15a", hair:"#7a4a2a", skin:"#e0ac86", acc:"headphones", obj:"cuffie" },
   scout:   { nome:"Archivista design", ruolo:"script", col:"#f0953f", home:[12.6,11.0], shirt:"#f0953f", hair:"#1f1a1a", skin:"#c99472", acc:"cap", obj:"scatola" },
   stratega:{ nome:"Stratega", ruolo:"Fable", col:"#9b7fd8", home:[6.4,6.2], shirt:"#8f78d0", hair:"#cfc8bb", skin:"#f0c9a8", acc:"tie", obj:"lavagna" },
@@ -636,9 +636,9 @@ function refreshBoard(){
 
 /* ---------- azioni del flusso ---------- */
 const R = () => people.regia;
-const EXIT = [10.2, 8.5], CORR = 8.9;
-async function regiaTo(pt){ await walk(R(), [EXIT, [EXIT[0],CORR], [pt[0],CORR], pt]); }
-async function regiaHome(from){ await walk(R(), [[from[0],CORR], [EXIT[0],CORR], EXIT, PEOPLE.regia.home]); }
+const STAIR_TOP = [10.2, 8.15], EXIT = [10.2, 9.1], CORR = 9.1;
+async function regiaTo(pt){ await walk(R(), [STAIR_TOP, EXIT, [pt[0],CORR], pt]); }
+async function regiaHome(from){ await walk(R(), [[from[0],CORR], EXIT, STAIR_TOP, PEOPLE.regia.home]); }
 async function convoca(id, why){
   const v = visitOf(id), p = people[id];
   setWho("regia");
@@ -646,7 +646,7 @@ async function convoca(id, why){
   R().carry = true; R().carryCol = "#e88fb4";
   await regiaTo(v);
   R().carry = false;
-  say(R(), why || "ecco la convocazione", 1500);
+  say(R(), why || `Ti porto la convocazione, ${p.nome}`, 1700);
   await sleep(700);
   regiaHome(v).catch(() => {});
   setWho(id);
@@ -658,7 +658,7 @@ async function read(id, books){
     const from = isArch ? P(8.1,0.8,30) : P(SHELF(a).x+0.5, 0.55, 32);
     const to = P(who.x, who.y, 18);
     const col = isArch ? "#f07470" : AREAS[a].col;
-    say(who, "legge: " + title, 1700);
+    say(who, "Leggo: " + title, 1700);
     log(`${who.nome} legge ${isArch ? "dal cassetto del cliente" : "dalla memoria · " + AREAS[a].nome}: ${title}`, "bk");
     await fly(from, to, col);
     await sleep(380);
@@ -666,28 +666,29 @@ async function read(id, books){
 }
 async function work(id, text, ms=1700){ const who = id === "regia" ? R() : people[id]; who.working = true; say(who, text, ms); await sleep(ms); who.working = false; }
 async function deliver(id, file){
-  const p = people[id], v = visitOf(id), drop = [11.0, 8.5];
-  p.carry = true; p.carryCol = p.col;
+  const p = people[id], v = visitOf(id), drop = [10.95, 9.3];
+  p.carry = true; p.carryCol = p.col; say(p, "Porto il lavoro alla Regia", 1800);
   await walk(p, [v, [v[0],CORR], [drop[0],CORR], drop]);
   p.carry = false;
-  say(p, file, 1500); say(R(), "ricevuto", 1200);
+  say(p, "Ecco " + file, 1500); say(R(), "Ricevuto, grazie!", 1200);
   log(`${p.nome} consegna alla Regia: ${file}`);
   await sleep(500);
   walk(p, [[drop[0],CORR], [v[0],CORR], v, PEOPLE[id].home]).catch(() => {});
   await sleep(500);
 }
+const ROBOT_SAY = { esiti:"Raccolgo gli esiti", abbina:"Abbino testi e strutture", valida:"Controllo le promesse", guard:"Cerco parole vietate", prompt:"Confronto prompt e testi", ocr:"Leggo il testo sull'immagine", logo:"Incollo il logo vero", check:"Controllo logo e margini" };
 async function robot(id, text, logText){
   const r = robotById[id];
   setWho("officina");
-  r.state = "run"; say(r, text, 1500);
+  r.state = "run"; say(r, ROBOT_SAY[id] || text, 1500);
   log(`Officina · ${r.nome}: ${logText || text}`, "rb");
   await sleep(1300);
   r.state = "ok"; refreshBoard();
   await sleep(250);
 }
 const DAV_IN = [8.4, 11.0];
-async function toDavide(){ await walk(R(), [EXIT, [EXIT[0],CORR], [DAV_IN[0],CORR], DAV_IN]); }
-async function fromDavide(){ await walk(R(), [[DAV_IN[0],CORR], [EXIT[0],CORR], EXIT, PEOPLE.regia.home]); }
+async function toDavide(){ await walk(R(), [STAIR_TOP, EXIT, [DAV_IN[0],CORR], DAV_IN]); }
+async function fromDavide(){ await walk(R(), [[DAV_IN[0],CORR], EXIT, STAIR_TOP, PEOPLE.regia.home]); }
 async function askDavide(q, a){
   setWho("regia");
   await toDavide();
@@ -717,12 +718,16 @@ async function tickTodo(gap=1150, stopWhen=null){
 function todoAll(){ const s = STEPS[curStep]; if (s.todo){ todoDone = s.todo.length; if (sideMode === "step") renderStepCard(); } }
 async function davideStop(what, verdict, sub){
   setWho("regia");
+  const n10 = STEPS[curStep].n === "10";
   R().carry = true; R().carryCol = "#f07470";
+  say(R(), n10 ? "Porto i testi a Davide per la validazione" : "Porto le immagini a Davide", 4000);
   await toDavide();
   R().carry = false;
-  say(R(), what, 2200);
+  say(R(), "Ecco: " + what, 2000);
   setWho("davide");
   world.davLit = true; showDim(true);
+  say(people.davide, n10 ? "Sto approvando i copy nel PDF" : "Sto approvando le immagini", 4200);
+  log(n10 ? "Davide sta approvando i copy nel PDF" : "Davide sta approvando le immagini", "stop");
   log(`STOP · l'ufficio aspetta Davide: ${what}`, "stop");
   const st = $("stamp"); $("stampsub").textContent = sub; st.hidden = false;
   const pr = new Promise((res, rej) => { stampWait = { res, rej }; });
@@ -745,11 +750,11 @@ const STEPS = [
     todo:[{t:"Scrive in chat cliente, progetto e se è un lancio o un refresh"},{t:"Incolla il link della landing e i documenti nuovi del cliente (excel, matrici)"},{t:"Dice quante creative vuole: 10"}],
     run: async () => {
       setWho("regia"); log("Regia apre il cassetto del cliente nell'archivio clienti");
-      await walk(R(), [[9.0,5.0], [8.3,3.6], [8.3,2.6], [8.25,1.5]]);
+      await walk(R(), [STAIR_TOP, EXIT, [8.3,CORR], [8.3,3.6], [8.3,2.6], [8.25,1.5]]);
       world.archOpen = true;
       await read("regia", [["arch","🔒 tono chiaro, mai prezzi"],["arch","Black Friday: «sconto» e «offerta» solo qui"],[5,"⭐ dati dalla landing, mai dalle regole"]]);
-      await walk(R(), [[8.3,2.6], [8.3,3.6], [9.0,5.0], PEOPLE.regia.home]);
-      await work("regia", "rilegge la landing online", 1500);
+      await walk(R(), [[8.3,2.6], [8.3,3.6], [8.3,CORR], EXIT, STAIR_TOP, PEOPLE.regia.home]);
+      await work("regia", "Rileggo la landing online", 1500);
       log("landing-source.md aggiornato: dati, promessa, FRASI GIÀ PRONTE");
       await askDavide("Brief e numero di creative?", "10 creative, tutte diverse");
       log("_studio/0-brief.md scritto con le parole di Davide, alla lettera");
@@ -765,24 +770,24 @@ const STEPS = [
     run: async () => {
       await convoca("ascolto");
       await read("ascolto", [[3,"Il mondo del decisore"]]);
-      await work("ascolto", "recensioni, forum, gruppi: 12 ricerche, 10 pagine", 2000);
+      await work("ascolto", "Ascolto recensioni e forum", 2000);
       await deliver("ascolto", "voce-dei-clienti.md");
     } },
   { n:"4", f:"capire", rep:"Strategia", t:"Strategia disegna persone, problemi e angoli", chi:"Stratega", cosa:"Disegna le persone che comprano dal cliente, i loro problemi e da 20 a 30 angoli per livello di consapevolezza.", entra:"landing-source · voce dei clienti", esce:"archivio-strategico.md",
     run: async () => {
       await convoca("stratega");
       await read("stratega", [[3,"⭐ includi gli inconsapevoli"],[3,"⭐ livelli di consapevolezza"],[3,"🔒 ragionamento da creative strategist"]]);
-      await work("stratega", "3-4 persone, 20-30 angoli", 1900);
+      await work("stratega", "Disegno persone e angoli", 1900);
       await deliver("stratega", "archivio-strategico.md");
     } },
   { n:"5", f:"decidere", rep:"Design", t:"Design prende 5 strutture dal magazzino delle winner", chi:"Archivista del design, uno script", cosa:"Uno script sceglie dal magazzino 5 strutture di design mai usate per questo cliente, con parole contate e spazio del testo. Costa zero. Si torna a ricaricare il magazzino (anche da Foreplay) solo quando si esaurisce, dopo due refresh senza winner, o se lo chiede Davide.", entra:"magazzino delle winner · registro delle strutture usate", esce:"0-riferimenti.md · 5 strutture",
     run: async () => {
-      await convoca("scout", "pesca per 5 creative");
+      await convoca("scout", "Mi servono 5 strutture");
       const s = people.scout;
       await walk(s, [[13.6,11.0], [13.6,CORR], [2.0,CORR], [2.0,5.6], [0.9,5.6]]);
       world.boardFlash = 1;
       await read("scout", [[5,"🔒 mai una struttura già lanciata"]]);
-      await work("scout", "dal magazzino: 5 strutture non usate", 1700);
+      await work("scout", "Scelgo 5 strutture mai usate", 1700);
       world.boardFlash = 0;
       await walk(s, [[2.0,5.6], [2.0,CORR], [13.6,CORR], [13.6,11.0], PEOPLE.scout.home]);
       log("Magazzino: 22 winner, 17 ancora libere per questo cliente · niente Foreplay in questo giro");
@@ -792,10 +797,10 @@ const STEPS = [
     run: async () => {
       await convoca("stratega");
       await read("stratega", [[3,"⭐ regia libera: metà del set"],[3,"⭐ 2 non-pubblicità per set"],["arch","errori frequenti del cliente"]]);
-      await work("stratega", "5 righe dal magazzino + 5 righe LIBERA", 1900);
+      await work("stratega", "Decido cosa dice ogni creativa", 1900);
       await deliver("stratega", "0-griglia.md · 11 colonne");
 
-      setWho("regia"); await work("regia", "cancelli G0-G9", 1300);
+      setWho("regia"); await work("regia", "Controllo la griglia", 1300);
       log("G9: 5 righe LIBERA su 10, il set passa");
       await robot("abbina", "parole contro parole", "abbinamento giustificato in numeri in 0-abbinamento.md");
     } },
@@ -803,15 +808,15 @@ const STEPS = [
     run: async () => {
       await convoca("copy");
       await read("copy", [[2,"🔒 mai frasi da IA"],[2,"⭐ ritmo, regola del tre"],["arch","E1: testo più lungo del riferimento"]]);
-      await work("copy", "8 ingressi, poi 3 testi a creativa", 2000);
+      await work("copy", "Scrivo i testi", 2000);
       await deliver("copy", "2-copy.md");
     } },
   { n:"8", f:"scrivere", rep:"Copy", t:"Regia scrive le 5 creative libere", chi:"Regia", cosa:"La Regia scrive da sola le altre 5 creative: idea e testi a carta bianca, guidata da tre skill. Così anche le libere passano dai controlli e dalla validazione di Davide.", entra:"scheda cliente · banca copy validati · landing", esce:"2-copy-libere.md",
     run: async () => {
       setWho("regia");
       await read("regia", [[3,"⭐ varianza visiva"],[4,"⭐ creativa a livelli"],[2,"skill: anti-slop e design gate"]]);
-      await work("regia", "pensiero laterale: OVVIA + 8 ingressi", 1700);
-      await work("regia", "testi delle 5 libere, diversi da quelle del magazzino", 1700);
+      await work("regia", "Cerco idee diverse", 1700);
+      await work("regia", "Scrivo le 5 libere", 1700);
       log("Le libere vanno nello stesso quaderno dei controlli: 10 testi su 10 arrivano a Davide");
     } },
   { n:"9", f:"scrivere", rep:"Copy", t:"Copy controlla i testi", chi:"Script e controllo italiano", cosa:"Verificano promesse, segni da IA, parole vietate del cliente e italiano naturale.", entra:"2-copy.md", esce:"testi puliti",
@@ -820,7 +825,7 @@ const STEPS = [
       await robot("guard", "parole vietate dal cliente", "fuori «gratis» e «garantito»");
       await convoca("italiano");
       await read("italiano", [[2,"🔒 controllo italiano, sempre"],[2,"🔒 ordine piano, mai dislocazioni"]]);
-      await work("italiano", "si dice così?", 1600);
+      await work("italiano", "Si dice così?", 1600);
       await deliver("italiano", "verdetti riga per riga");
     } },
   { n:"10", f:"scrivere", rep:"Davide decide", t:"Davide approva i testi", chi:"Davide", dav:true, cosa:"Legge un PDF snello e per ogni testo sceglie, corregge o boccia. È l'unico stop prima delle immagini.", entra:"PDF dei testi da validare", esce:"_copy-validati.md",
@@ -840,7 +845,7 @@ const STEPS = [
     run: async () => {
       await convoca("ad");
       await read("ad", [[4,"🔒 mai grazie, sempre sans"],[2,"logo PNG reale, mai disegnato"],["arch","Black Friday: senza logo"]]);
-      await work("ad", "concept S1-S7, brief, prompt JSON", 2000);
+      await work("ad", "Preparo immagini e prompt", 2000);
       await deliver("ad", "concept-doc.md");
     } },
   { n:"12", f:"disegnare", rep:"Controlli", t:"Controlli verificano i prompt", chi:"Script", cosa:"Confronta lettera per lettera il testo del prompt con quello validato da Davide e misura la varianza del set.", entra:"concept-doc.md", esce:"prompt approvati",
@@ -852,13 +857,14 @@ const STEPS = [
       setWho("regia");
       const at = [14.5, 3.4];
       R().carry = true; R().carryCol = "#f0953f";
-      await walk(R(), [[12.0,5.6], [14.5,5.4], at]);
+      say(R(), "Porto i prompt alla macchina", 2600);
+      await walk(R(), [STAIR_TOP, EXIT, [12.3,CORR], [12.3,5.4], [14.5,5.4], at]);
       R().carry = false;
       setWho("motore");
       world.machineRun = true;
       const hf = world.engine === "higgsfield";
       log(hf ? `Higgsfield via MCP · gpt_image_2_6 · 1536×1920 · high · 2 crediti · lotto in parallelo · ${euro(euroCreativa("higgsfield"))} a creativa` : `API OpenAI · gpt-image-2.6-sunburst · 1536×1920 · xhigh · ${euro(euroCreativa("openai"))} a creativa`, "mo");
-      say(R(), hf ? "lotto su Higgsfield" : "batch su API OpenAI", 1800);
+      say(R(), hf ? "Le fatine stanno generando le immagini" : "La macchina di riserva genera", 3000);
       for (let k = 0; k < 10; k++){
         await sleep(420);
         world.frames = k + 1;
@@ -866,7 +872,7 @@ const STEPS = [
       }
       world.machineRun = false;
       log(`10 immagini pronte: 5 dal magazzino, 5 libere · costo del set ${euro(10 * euroCreativa(world.engine))}`, "mo");
-      await walk(R(), [[14.5,5.4], [12.0,5.6], PEOPLE.regia.home]);
+      await walk(R(), [[14.5,5.4], [12.3,5.4], [12.3,CORR], EXIT, STAIR_TOP, PEOPLE.regia.home]);
     } },
   { n:"14", f:"consegnare", rep:"Controlli", t:"Controlli verificano le immagini, poi foto e logo veri", chi:"Script", cosa:"Gli script leggono il testo sull'immagine con l'OCR e lo confrontano col copy validato, segnalano testo in più e creative troppo simili. Poi inseriscono foto e logo veri del cliente e portano ogni creativa a 1440×1800.", entra:"le 10 immagini", esce:"PNG 1440×1800 controllati",
     run: async () => {
@@ -879,10 +885,12 @@ const STEPS = [
   { n:"15", f:"consegnare", rep:"Consegna", t:"Consegna: nomi, registro e PDF", chi:"Regia", cosa:"Dà a ogni file il nome inserzione, aggiorna il registro e impagina il PDF finale.", entra:"il set finito", esce:"headlines.md · PDF finale",
     run: async () => {
       setWho("regia");
-      await walk(R(), [[11.2,5.2], [11.0,3.4]]);
-      await work("regia", "WXX - Cliente - Progetto - Angolo - N", 1700);
+      say(R(), "Vado al banco della consegna", 2400);
+      await walk(R(), [STAIR_TOP, EXIT, [12.3,CORR], [12.3,4.8], [11.0,3.4]]);
+      await work("regia", "Do il nome a ogni file", 1700);
       log("headlines.md: una riga per creativa con persona, angolo, quota, tipo, ipotesi");
-      await work("regia", "PDF finale dei testi", 1300);
+      await work("regia", "Preparo il PDF finale", 1300);
+      await walk(R(), [[12.3,4.8], [12.3,CORR], EXIT, STAIR_TOP, PEOPLE.regia.home]);
     } },
   { n:"16", f:"consegnare", rep:"Davide decide", t:"Davide approva il set e il gusto impara", chi:"Davide", dav:true, cosa:"Approva, chiede un ritocco o scarta. Le approvate vanno nel gusto come «piace», le scartate come «non piace» col suo motivo. I testi approvati entrano nella banca del cliente.", entra:"set finito + PDF finale", esce:"Approvate/ · regole nuove",
     todo:[{t:"Apre la cartella output/W49 e il «… testi finali da modificare.pdf»"},
@@ -1006,18 +1014,18 @@ OPS.forEach(([nome, col, desc, items]) => {
 const ov = $("ov");
 const pct = (p) => `left:${(p.x/W*100).toFixed(2)}%;top:${(p.y/H*100).toFixed(2)}%`;
 const LABELS = [
-  ["brain","Il mestiere",P(4.2,0.3,60),"#f4efe6"],["archivio","Archivio clienti",P(8.1,0.4,46),"#f07470"],["officina","Officina script",P(17.0,5.6,30),"#e8c94a"],
+  ["brain","Il mestiere",P(4.2,0.3,60),"#f4efe6"],["archivio","Archivio clienti",P(8.1,0.4,46),"#f07470"],["officina","Officina script",P(17.3,8.2,30),"#e8c94a"],
   ["davide","Davide",P(8.55,13.5,44),"#f07470"],["foreplay","Magazzino winner",P(0,5.6,52),"#f4efe6"],
-  ["regia","Regia",P(10.35,7.7,50),"#e88fb4"],
+  ["regia","Regia",P(10.0,6.5,48),"#e88fb4"],
   ...["ascolto","scout","stratega","copy","italiano","ad"].map(id => [id, PEOPLE[id].nome, P(PEOPLE[id].home[0]+0.1, PEOPLE[id].home[1]+0.7, 30), PEOPLE[id].col]),
 ];
 LABELS.forEach(([id,t,p,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "zl"; b.style.cssText = pct(p); b.style.setProperty("--c", c); b.innerHTML = `<i></i>${t}`; b.addEventListener("click", () => openCard(id)); ov.appendChild(b); });
 const SETTORI = [
-  ["📚 Conoscenza", P(3.0,2.75,0), "#f4efe6"], ["🧠 Strategia", P(2.4,8.1,0), "#b892e6"], ["🎬 Regia", P(8.9,8.45,0), "#e88fb4"],
+  ["📚 Conoscenza", P(3.6,2.75,0), "#f4efe6"], ["🧠 Strategia", P(1.6,7.6,0), "#b892e6"], ["[grande]🎬 Regia", P(6.0,9.3,0), "#e88fb4"],
   ["✏️ Copy", P(0.6,13.85,0), "#7cc79c"], ["✋ Studio<br>di Davide", P(5.95,13.9,0), "#f07470"], ["🎨 Design", P(11.75,13.85,0), "#f0953f"],
-  ["🚨 Controlli [divieto]", P(16.0,9.25,0), "#e8c94a"], ["🏭 Macchina<br>di produzione", P(13.3,4.75,0), "#e9f23a"], ["📦 Consegna", P(9.3,4.45,0), "#d9a77a"],
+  ["Controlli 🚨", P(16.0,9.25,0), "#e8c94a"], ["🏭 Macchina<br>di produzione", P(13.3,4.75,0), "#e9f23a"], ["📦 Consegna", P(9.3,4.45,0), "#d9a77a"],
 ];
-SETTORI.forEach(([t,p,c]) => { const d = document.createElement("span"); d.className = "zs"; d.style.cssText = pct(p); d.style.setProperty("--c", c); d.innerHTML = t.replace(" [divieto]", '<i class="divieto" title="divieto"></i>'); ov.appendChild(d); });
+SETTORI.forEach(([t0,p,c]) => { let t = t0; const d = document.createElement("span"); d.className = "zs"; d.style.cssText = pct(p); d.style.setProperty("--c", c); if (t.startsWith("[grande]")){ d.classList.add("grande"); t = t.slice(8); } d.innerHTML = t; ov.appendChild(d); });
 const mtagO = document.createElement("span"), mtagH = document.createElement("span");
 mtagO.className = "mtag"; mtagH.className = "mtag";
 mtagO.style.cssText = pct(P(16.7,1.0,64)); mtagH.style.cssText = pct(P(16.7,1.0,64));
@@ -1048,7 +1056,7 @@ function syncBubbles(){
     if (!live){ if (el){ el.remove(); bubbleEls.delete(a); } continue; }
     if (!el){ el = document.createElement("div"); el.className = "bubble" + (a.id === "davide" ? " dav" : ""); ov.appendChild(el); bubbleEls.set(a, el); }
     if (el.textContent !== a.bubble.text) el.textContent = a.bubble.text;
-    const p = P(a.x, a.y, a.nome && !a.cosa ? (a.id === "stratega" ? 42 : 32) : 22);
+    const p = P(a.x, a.y, (a.nome && !a.cosa ? (a.id === "stratega" ? 42 : (a.id === "regia" ? 40 : 32)) : 22) + zAt(a.x, a.y));
     el.style.left = (p.x/W*100) + "%"; el.style.top = (p.y/H*100) + "%";
   }
 }
@@ -1094,11 +1102,7 @@ document.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", 
    Tutti i banchi guardano la Regia; lo Stratega le sta più vicino. */
 function mix(a, b, t){ const A = hex(a), B = hex(b); return `rgb(${A.map((v,i) => Math.round(v + (B[i]-v)*t)).join(",")})`; }
 function quad(x0,y0,x1,y1,fill,z=0,stroke){ poly([P(x0,y0,z),P(x1,y0,z),P(x1,y1,z),P(x0,y1,z)], fill, stroke); }
-function rug(x0,y0,x1,y1,col,base){
-  quad(x0,y0,x1,y1, mix(col, base, .55), 0, shade(col,.55));
-  quad(x0+0.18,y0+0.18,x1-0.18,y1-0.18, "rgba(0,0,0,0)", 0.01, mix(col, "#fff8e8", .35));
-  g.save(); g.setLineDash([1.2,1.6]); quad(x0+0.32,y0+0.32,x1-0.32,y1-0.32, "rgba(0,0,0,0)", 0.01, mix(col, base, .2)); g.restore();
-}
+function rug(x0,y0,x1,y1,col,base){ quad(x0,y0,x1,y1, mix(col, base, .5)); }
 function lowWall(x0,y0,x1,y1,h,col){ // muretto basso, lungo x o lungo y
   if (y0 === y1) box(x0, y0-0.09, x1-x0, 0.18, h, col);
   else box(x0-0.09, y0, 0.18, y1-y0, h, col);
@@ -1115,7 +1119,15 @@ function sky(y0,y1,z0,z1,zs){ // finestra ad arco sul muro sinistro, cielo di tr
   faceX(0, yc-0.03, yc+0.03, z0+2, z1-1, "#7c4c27");
 }
 const RC = [10.2, 6.8], RR = 1.8;   // centro e raggio della macchina della Regia
-const CATENA = [[8.3,2.9],[5.0,5.4],[3.6,8.7],[2.8,10.9],[6.0,9.4],[8.4,10.0],[12.0,9.2],[13.6,10.6],[15.2,8.6],[15.4,7.0],[14.5,5.2],[14.5,3.6],[12.6,4.9],[11.0,3.0]];
+const PED = { x0:8.7, x1:11.7, y0:5.3, y1:8.3, h:9 }, STAIR = { x0:9.6, x1:10.8, y1:9.0 };
+function zAt(x, y){ // l'altezza del pavimento: in cima al piedistallo, sulle scale o a terra
+  if (x >= PED.x0 && x <= PED.x1 && y >= PED.y0 && y <= PED.y1) return PED.h;
+  if (x >= STAIR.x0 && x <= STAIR.x1 && y > PED.y1 && y < STAIR.y1){ const k = Math.min(2, Math.floor((y-PED.y1)/(STAIR.y1-PED.y1)*3)); return PED.h*(3-k)/4; }
+  return 0;
+}
+function cornerL(x, y, dx, dy, col){ // divisorio ad angolo: due muretti e una colonnina
+  return [() => lowWall(Math.min(x,x+dx), y, Math.max(x,x+dx), y, 7, col), () => lowWall(x, Math.min(y,y+dy), x, Math.max(y,y+dy), 7, col), () => column(x, y, 12, "#d8c8a8")];
+}
 function drawFloorWalls(){
   g.fillStyle = "#1c1714"; g.fillRect(0,0,W,H);
   faceX(0,0,14,0,58, grad(P(0,7,58), P(0,7,0), "#e2c597", "#c9a271"));
@@ -1123,7 +1135,6 @@ function drawFloorWalls(){
   faceY(0,18,0,52,58,"#7c4c27"); faceX(0,0,14,52,58,"#6e4222");
   for (const x of [2.3, 6.8, 11.2, 15.6]) box(x,0,0.3,0.25,5,"#8a5a33",52);
   sky(9.4,11.0,16,48,34); sky(11.8,13.4,16,48,34);
-  // lavagna del magazzino delle winner
   faceX(0,3.9,7.3,14,48,"#6e4222"); faceX(0.01,4.05,7.15,16,46,"#3a2c22");
   for (let k=0;k<10;k++){
     const y0 = 4.25+(k%5)*0.56, z0 = 21+Math.floor(k/5)*12;
@@ -1131,42 +1142,54 @@ function drawFloorWalls(){
     faceX(0.02,y0,y0+0.4,z0,z0+9, lit ? "#fff6d6" : ["#f3e9d2","#f4dcc4","#f2d4d4","#dcead2","#ead9ef"][k%5]);
     const pin = P(0.03,y0+0.2,z0+8.2); g.fillStyle = "#c2463a"; g.beginPath(); g.arc(pin.x,pin.y,0.9,0,7); g.fill();
   }
-  quad(0,0,18,14, "#b57a4e");
-  g.strokeStyle = "rgba(110,62,32,.35)"; g.lineWidth = .5;
-  for (let i=1;i<18;i++){ const a = P(i,0), b = P(i,14); g.beginPath(); g.moveTo(a.x,a.y); g.lineTo(b.x,b.y); g.stroke(); }
-  for (let j=1;j<14;j++){ const a = P(0,j), b = P(18,j); g.beginPath(); g.moveTo(a.x,a.y); g.lineTo(b.x,b.y); g.stroke(); }
-  quad(0,0,8.9,2.4, "#d8c8a8", 0, "#a99472");           // biblioteca
-  quad(0,3.6,1.7,7.6, "#d8c8a8", 0, "#a99472");         // lavagna
-  quad(15.9,5.0,18,9.3, "#6d5e52", 0, "#4b4038");       // officina dei controlli
-  quad(13.2,0,18,4.6, "#5b4554", 0, "#3f2e3a");         // macchina di produzione
-  rug(2.2,3.2,7.9,8.2,"#b892e6","#b57a4e");             // Strategia
-  rug(0.4,9.2,5.2,13.8,"#7cc79c","#b57a4e");            // Copy
-  rug(5.8,10.4,11.2,13.9,"#f07470","#b57a4e");          // studio di Davide
-  rug(11.6,9.4,15.7,13.8,"#f0953f","#b57a4e");          // Design
-  rug(9.2,0.3,12.9,4.4,"#d9a77a","#b57a4e");            // Consegna
-  // la catena: un nastro dipinto sul pavimento, con le frecce nel verso del lavoro
-  g.save(); g.lineCap = "round"; g.lineJoin = "round";
-  const pts = CATENA.map(([x,y]) => P(x,y,0.2));
-  g.strokeStyle = "rgba(60,34,16,.35)"; g.lineWidth = 4.4; g.beginPath(); pts.forEach((p,i) => i ? g.lineTo(p.x,p.y) : g.moveTo(p.x,p.y)); g.stroke();
-  g.strokeStyle = "rgba(255,226,160,.8)"; g.lineWidth = 1.6; g.setLineDash([3,3]); g.lineDashOffset = -NOW/60;
-  g.beginPath(); pts.forEach((p,i) => i ? g.lineTo(p.x,p.y) : g.moveTo(p.x,p.y)); g.stroke(); g.setLineDash([]);
-  for (let i=0;i<pts.length-1;i++){
-    const a = pts[i], b = pts[i+1], m = { x:(a.x+b.x)/2, y:(a.y+b.y)/2 }, an = Math.atan2(b.y-a.y, b.x-a.x);
-    g.save(); g.translate(m.x,m.y); g.rotate(an); g.fillStyle = "#ffe2a0"; g.strokeStyle = "rgba(60,34,16,.55)"; g.lineWidth = .5;
-    g.beginPath(); g.moveTo(3.4,0); g.lineTo(-2.4,-2.6); g.lineTo(-1.2,0); g.lineTo(-2.4,2.6); g.closePath(); g.fill(); g.stroke(); g.restore();
-  }
-  g.restore();
+  // pavimento in cotto, senza righe
+  const pv = P(9,7); const fg = g.createRadialGradient(pv.x,pv.y,10,pv.x,pv.y,300); fg.addColorStop(0,"#c08656"); fg.addColorStop(1,"#a86f45");
+  quad(0,0,18,14, fg);
+  quad(0,0,8.9,2.4, "#d8c8a8");            // biblioteca
+  quad(0,3.6,1.7,7.6, "#d8c8a8");          // lavagna
+  quad(15.9,5.0,18,9.3, "#6d5e52");        // stanza dei controlli
+  quad(13.2,0,18,4.6, "#5b4554");          // macchina di produzione
+  rug(2.2,3.2,7.9,8.2,"#b892e6","#b57a4e");
+  rug(0.4,9.2,5.2,13.8,"#7cc79c","#b57a4e");
+  rug(5.8,10.4,11.2,13.9,"#f07470","#b57a4e");
+  rug(11.6,9.4,15.7,13.8,"#f0953f","#b57a4e");
+  rug(9.2,0.3,12.9,4.4,"#d9a77a","#b57a4e");
   const ck = P(11.1,0,44); g.fillStyle = "#f3e6c8"; g.strokeStyle = "#7c4c27"; g.lineWidth = 1.2; g.beginPath(); g.ellipse(ck.x,ck.y,4.2,4.6,0,0,7); g.fill(); g.stroke();
   g.strokeStyle = "#4a2e1d"; g.lineWidth = .8; g.beginPath(); g.moveTo(ck.x,ck.y); g.lineTo(ck.x,ck.y-3); g.moveTo(ck.x,ck.y); g.lineTo(ck.x+2.2,ck.y); g.stroke();
 }
+const controlloInCorso = () => robots.some(r => r.state === "run");
+function polizia(t){ return Math.floor(NOW/140 + t) % 2 ? "#ff3b30" : "#2f6bff"; } // rosso e blu: l'unico blu della pagina, chiesto da Davide
 function sirena(x,y,z){
-  const on = robots.some(r => r.state === "run"), a = Math.floor(NOW/180)%2;
+  const on = controlloInCorso();
   box(x-0.14,y-0.14,0.28,0.28,2,"#4b4038",z);
-  const c = P(x,y,z+5);
-  if (on){ const gl = g.createRadialGradient(c.x,c.y,0,c.x,c.y,16); gl.addColorStop(0, a ? "rgba(255,80,60,.55)" : "rgba(255,170,60,.5)"); gl.addColorStop(1,"rgba(255,80,60,0)"); g.fillStyle = gl; g.beginPath(); g.arc(c.x,c.y,16,0,7); g.fill(); }
-  g.fillStyle = on ? (a ? "#ff5a4f" : "#ffb347") : "#8e3a33"; g.strokeStyle = "#4a1c18"; g.lineWidth = .6;
+  const c = P(x,y,z+5), col = on ? polizia(0) : "#8e3a33";
+  if (on){ const gl = g.createRadialGradient(c.x,c.y,0,c.x,c.y,18); gl.addColorStop(0, col === "#ff3b30" ? "rgba(255,59,48,.55)" : "rgba(47,107,255,.55)"); gl.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.arc(c.x,c.y,18,0,7); g.fill(); }
+  g.fillStyle = col; g.strokeStyle = "#2b1a16"; g.lineWidth = .6;
   g.beginPath(); g.ellipse(c.x,c.y+0.5,3.2,3.6,0,Math.PI,0); g.lineTo(c.x+3.2,c.y+1.5); g.lineTo(c.x-3.2,c.y+1.5); g.closePath(); g.fill(); g.stroke();
   g.fillStyle = "rgba(255,255,255,.6)"; g.beginPath(); g.ellipse(c.x-1,c.y-1.2,.8,1.2,0,0,7); g.fill();
+}
+function nastro(x0,y0,x1,y1){ // nastro giallo e nero da cantiere, su paletti
+  const L = Math.hypot(x1-x0,y1-y0), n = Math.max(1, Math.round(L/0.2));
+  for (let k=0;k<n;k++){
+    const a = k/n, b = (k+1)/n, col = k%2 ? "#1f1b18" : "#f2c230";
+    if (y0 === y1) faceY(x0+(x1-x0)*a, x0+(x1-x0)*b, y0, 5.5, 8, col); else faceX(x0, y0+(y1-y0)*a, y0+(y1-y0)*b, 5.5, 8, col);
+  }
+}
+function paletto(x,y,k){
+  box(x-0.05,y-0.05,0.1,0.1,9,"#3a3330");
+  const on = controlloInCorso(), c = P(x,y,10.2);
+  const col = on ? polizia(k) : (Math.floor(NOW/420 + k) % 2 ? "#ffb000" : "#6b4a10");
+  if (on || col === "#ffb000"){ const gl = g.createRadialGradient(c.x,c.y,0,c.x,c.y,6); gl.addColorStop(0, col === "#2f6bff" ? "rgba(47,107,255,.6)" : (col === "#ff3b30" ? "rgba(255,59,48,.6)" : "rgba(255,176,0,.55)")); gl.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.arc(c.x,c.y,6,0,7); g.fill(); }
+  g.fillStyle = col; g.beginPath(); g.arc(c.x,c.y,1.2,0,7); g.fill();
+}
+function luciControlli(){ // piccole luci blu e rosse che volano solo durante un controllo
+  if (!controlloInCorso()) return;
+  for (let k=0;k<12;k++){
+    const a = NOW/520 + k*0.9, c = P(16.2 + ((k*0.37)%1.6) + Math.sin(a*1.4)*0.25, 5.4 + (k%6)*0.62 + Math.cos(a)*0.2, 12 + Math.sin(a*2.3)*5);
+    const red = (k + Math.floor(NOW/200)) % 2;
+    const gl = g.createRadialGradient(c.x,c.y,0,c.x,c.y,5); gl.addColorStop(0,"rgba(255,255,255,.95)"); gl.addColorStop(.35, red ? "rgba(255,59,48,.85)" : "rgba(47,107,255,.85)"); gl.addColorStop(1,"rgba(0,0,0,0)");
+    g.fillStyle = gl; g.beginPath(); g.arc(c.x,c.y,5,0,7); g.fill();
+  }
 }
 function drawShelf(i){
   const s = SHELF(i), a = AREAS[i];
@@ -1209,8 +1232,7 @@ function drawDesk(id){
   if (id === "davide"){ box(cx+0.3,cy-0.12,0.3,0.25,4,"#f07470",d.h); }
 }
 function drawPerson(p){
-  const onRegia = p.id === "regia" && Math.hypot(p.x-RC[0], p.y-RC[1]) < RR;
-  const s = P(p.x,p.y, onRegia ? 3 : 0);
+  const s = P(p.x, p.y, zAt(p.x, p.y));
   const k = p.id === "regia" ? 1.35 : (p.id === "stratega" ? 1.3 : 1.12);
   const walking = p.path.length > 0, t = NOW/1000;
   const ph = walking ? t*10 : 0;
@@ -1270,7 +1292,7 @@ function drawRobot(r){ // gli automi dell'officina: quando controllano diventano
   const hop = run ? Math.abs(Math.sin(NOW/110))*1.6 : 0, fl = Math.floor(NOW/130)%2;
   g.save(); g.translate(s.x, s.y - hop);
   g.fillStyle = "rgba(25,14,6,.3)"; g.beginPath(); g.ellipse(0,hop,4.4,1.6,0,0,7); g.fill();
-  if (run){ const gl = g.createRadialGradient(0,-17,0,0,-17,12); gl.addColorStop(0, fl ? "rgba(255,70,60,.5)" : "rgba(255,255,255,.55)"); gl.addColorStop(1,"rgba(255,70,60,0)"); g.fillStyle = gl; g.beginPath(); g.arc(0,-17,12,0,7); g.fill(); }
+  if (run){ const gl = g.createRadialGradient(0,-17,0,0,-17,12); gl.addColorStop(0, fl ? "rgba(255,59,48,.5)" : "rgba(47,107,255,.5)"); gl.addColorStop(1,"rgba(255,70,60,0)"); g.fillStyle = gl; g.beginPath(); g.arc(0,-17,12,0,7); g.fill(); }
   const bg = g.createLinearGradient(-4,-11,4,-2);
   if (run){ bg.addColorStop(0,"#fbf6ee"); bg.addColorStop(1,"#d9d2c6"); } else { bg.addColorStop(0,"#f0c76a"); bg.addColorStop(1,"#a9782e"); }
   g.fillStyle = bg; g.strokeStyle = run ? "#5a4a3e" : "#6b4a1c"; g.lineWidth = .5;
@@ -1281,8 +1303,8 @@ function drawRobot(r){ // gli automi dell'officina: quando controllano diventano
   g.beginPath(); g.arc(-1.1,-12.8,.7,0,7); g.arc(1.1,-12.8,.7,0,7); g.fill();
   if (run){ // lampeggianti sul cappello
     g.fillStyle = "#2b2622"; g.fillRect(-3,-15.9,6,1.2);
-    g.fillStyle = fl ? "#ff3b30" : "#ffffff"; g.beginPath(); g.arc(-1.6,-16.8,1.1,0,7); g.fill();
-    g.fillStyle = fl ? "#ffffff" : "#ff3b30"; g.beginPath(); g.arc(1.6,-16.8,1.1,0,7); g.fill();
+    g.fillStyle = fl ? "#ff3b30" : "#2f6bff"; g.beginPath(); g.arc(-1.6,-16.8,1.1,0,7); g.fill();
+    g.fillStyle = fl ? "#2f6bff" : "#ff3b30"; g.beginPath(); g.arc(1.6,-16.8,1.1,0,7); g.fill();
   } else {
     g.strokeStyle = "#6b4a1c"; g.lineWidth = .6; g.beginPath(); g.moveTo(0,-15.6); g.lineTo(0,-17.2); g.stroke();
     g.fillStyle = ok ? "#8fd17a" : "#8e6a3a"; g.beginPath(); g.arc(0,-17.6,.9,0,7); g.fill();
@@ -1337,34 +1359,67 @@ function plant(x,y){ // limone in vaso di cotto
 }
 function stendardoPalo(x,y,col){ box(x-0.05,y-0.05,0.1,0.1,26,"#6e4222"); }
 
-function drawRegia(){ // la Regia è la macchina centrale: pedana tonda, anello di luci, tre schermi a triangolo
-  const [cx,cy] = RC, n = 40, ring = a => P(cx+Math.cos(a)*RR, cy+Math.sin(a)*RR, 0), top = a => P(cx+Math.cos(a)*RR, cy+Math.sin(a)*RR, 3);
-  ombra(cx-RR,cy-RR,RR*2,RR*2,8,.3);
-  const side = [];
-  for (let k=0;k<=n;k++){ const a = Math.PI*1.75 - Math.PI*k/n; side.push(top(a)); }
-  for (let k=n;k>=0;k--){ const a = Math.PI*1.75 - Math.PI*k/n; side.push(ring(a)); }
-  poly(side, "#7c4c27", "#4a2a12");
-  const tp = []; for (let k=0;k<n;k++) tp.push(top(Math.PI*2*k/n));
-  const c3 = P(cx,cy,3);
-  const tg = g.createRadialGradient(c3.x,c3.y-4,2,c3.x,c3.y,40); tg.addColorStop(0,"#e8b07a"); tg.addColorStop(1,"#a86c3c");
-  poly(tp, tg, "#5a361b");
-  const tp2 = []; for (let k=0;k<n;k++) tp2.push(P(cx+Math.cos(Math.PI*2*k/n)*(RR-0.25), cy+Math.sin(Math.PI*2*k/n)*(RR-0.25), 3.05));
-  g.save(); g.setLineDash([1.4,1.8]); poly(tp2, "rgba(0,0,0,0)", "#e0b04a"); g.restore();
-  for (let k=0;k<12;k++){ // anello di luci
-    const a = Math.PI*2*k/12 + NOW/2600, p = P(cx+Math.cos(a)*(RR-0.08), cy+Math.sin(a)*(RR-0.08), 3.2);
-    const on = (k + Math.floor(NOW/260)) % 3 === 0;
-    g.fillStyle = on ? "#ffd1e2" : "#e88fb4"; g.beginPath(); g.arc(p.x,p.y,on ? 1.3 : 0.9,0,7); g.fill();
+function prism(ax,ay,bx,by,th,z,h,col){ // lastra verticale lungo un segmento qualsiasi
+  const dx = bx-ax, dy = by-ay, L = Math.hypot(dx,dy), nx = -dy/L*th/2, ny = dx/L*th/2, mx = (ax+bx)/2, my = (ay+by)/2;
+  const c = [[ax+nx,ay+ny],[bx+nx,by+ny],[bx-nx,by-ny],[ax-nx,ay-ny]], ol = shade(col,.5);
+  for (let i=0;i<4;i++){ const p = c[i], q = c[(i+1)%4]; if ((p[0]+q[0])/2-mx + (p[1]+q[1])/2-my <= 0.0001) continue;
+    poly([P(p[0],p[1],z+h),P(q[0],q[1],z+h),P(q[0],q[1],z),P(p[0],p[1],z)], shade(col, i%2 ? .62 : .78), ol); }
+  poly(c.map(([x,y]) => P(x,y,z+h)), shade(col,1.1), ol);
+}
+function drawPiedistallo(){ // la Regia comanda dall'alto: piedistallo di marmo con le scale
+  const w = PED.x1-PED.x0, d = PED.y1-PED.y0;
+  ombra(PED.x0-0.2,PED.y0-0.1,w+0.4,d+1.0,9,.35);
+  box(PED.x0-0.14,PED.y0-0.14,w+0.28,d+0.28,1.6,"#cfc4b2");
+  box(PED.x0,PED.y0,w,d,PED.h,"#ece5d8");
+  g.save(); g.strokeStyle = "rgba(150,135,120,.45)"; g.lineWidth = .45; // venature del marmo
+  for (const [a,b,c] of [[8.9,2,7],[10.4,4,8],[11.2,1.5,6]]){ const p0 = P(a,PED.y1,b), p1 = P(a+0.6,PED.y1,c), p2 = P(a+1.0,PED.y1,b+1); g.beginPath(); g.moveTo(p0.x,p0.y); g.quadraticCurveTo(p1.x,p1.y,p2.x,p2.y); g.stroke(); }
+  for (const [a,b,c] of [[5.8,2.5,7.5],[7.2,1.8,6]]){ const p0 = P(PED.x1,a,b), p1 = P(PED.x1,a+0.5,c), p2 = P(PED.x1,a+0.9,b+1.5); g.beginPath(); g.moveTo(p0.x,p0.y); g.quadraticCurveTo(p1.x,p1.y,p2.x,p2.y); g.stroke(); }
+  g.restore();
+  box(PED.x0-0.08,PED.y0-0.08,w+0.16,d+0.16,1.1,"#f6f1e7",PED.h-0.4);
+  // tre gradini, con il tappeto rosso che sale (idea di Claude)
+  for (let k=0;k<3;k++){
+    const y0 = PED.y1 + k*(STAIR.y1-PED.y1)/3, y1 = y0 + (STAIR.y1-PED.y1)/3, h = PED.h*(3-k)/4;
+    box(STAIR.x0,y0,STAIR.x1-STAIR.x0,y1-y0,h,"#e4dccd");
+    quad(9.88,y0,10.52,y1,"#b5322a",h+0.05);
+  }
+  quad(9.88,7.6,10.52,PED.y1+0.08,"#b5322a",PED.h+0.75);
+  // candelabri agli angoli (idea di Claude)
+  for (const [x,y] of [[PED.x0+0.25,PED.y0+0.25],[PED.x1-0.25,PED.y0+0.25],[PED.x0+0.25,PED.y1-0.25],[PED.x1-0.25,PED.y1-0.25]]){
+    box(x-0.04,y-0.04,0.08,0.08,9,"#b48a3c",PED.h+0.7);
+    const f = P(x,y,PED.h+11.5); const fl = 1 + Math.sin(NOW/110 + x)*.15;
+    const gl = g.createRadialGradient(f.x,f.y,0,f.x,f.y,9); gl.addColorStop(0,"rgba(255,220,140,.6)"); gl.addColorStop(1,"rgba(255,180,90,0)"); g.fillStyle = gl; g.beginPath(); g.arc(f.x,f.y,9,0,7); g.fill();
+    g.fillStyle = "#ffc94d"; g.beginPath(); g.ellipse(f.x,f.y,1.1,1.8*fl,0,0,7); g.fill();
+  }
+  // stendardo della Regia su un'asta, alle sue spalle (idea di Claude)
+  const ax = 11.3, ay = PED.y0+0.3; box(ax-0.05,ay-0.05,0.1,0.1,46,"#6e4222",PED.h+0.7);
+  const t0 = P(ax,ay,PED.h+55), wv = Math.sin(NOW/400)*2;
+  g.fillStyle = "#e88fb4"; g.strokeStyle = "#8c3a5c"; g.lineWidth = .6;
+  g.beginPath(); g.moveTo(t0.x,t0.y); g.quadraticCurveTo(t0.x+10,t0.y+2+wv,t0.x+20,t0.y+1); g.lineTo(t0.x+20,t0.y+13); g.lineTo(t0.x+15,t0.y+10+wv); g.lineTo(t0.x+10,t0.y+14); g.quadraticCurveTo(t0.x+5,t0.y+12+wv,t0.x,t0.y+13); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#e0b04a"; g.beginPath(); g.arc(t0.x+10,t0.y+7,2.2,0,7); g.fill();
+  // luce calda che scende sulla Regia (idea di Claude)
+  const lc = P((PED.x0+PED.x1)/2,(PED.y0+PED.y1)/2,PED.h);
+  const lg = g.createRadialGradient(lc.x,lc.y,4,lc.x,lc.y,48); lg.addColorStop(0,"rgba(255,232,170,.32)"); lg.addColorStop(1,"rgba(255,232,170,0)");
+  g.fillStyle = lg; g.beginPath(); g.ellipse(lc.x,lc.y,48,26,0,0,7); g.fill();
+}
+const CONSOLE = [[9.5,5.95,11.0,5.95],[9.5,5.95,9.5,7.45],[11.0,5.95,9.5,7.45]];
+function drawConsole(k){ // i tre grandi schermi della Regia, a triangolo, che si toccano
+  const [ax,ay,bx,by] = CONSOLE[k], z = PED.h+0.6, h = k === 2 ? 14 : 20, th = 0.16;
+  prism(ax,ay,bx,by,th,z,h,"#3a3330");
+  const working = R().working, cols = ["#e88fb4","#b892e6","#f0953f"];
+  const sc = t => mix(cols[k], "#fff3d6", working ? (Math.floor(NOW/260 + t)%2 ? .25 : .5) : .42);
+  if (k === 0){ const y = ay+th/2+0.002;
+    faceY(ax+0.12,bx-0.12,y,z+2.5,z+h-2,sc(0));
+    for (let r=0;r<3;r++) faceY(ax+0.3,ax+0.3+(working ? 0.4+((Math.floor(NOW/300)+r)%3)*0.25 : 0.7),y+0.001,z+h-6-r*4,z+h-4.6-r*4,"rgba(60,30,20,.45)");
+  } else if (k === 1){ const x = ax+th/2+0.002;
+    faceX(x,ay+0.12,by-0.12,z+2.5,z+h-2,sc(1));
+    for (let r=0;r<3;r++) faceX(x+0.001,ay+0.3,ay+0.3+(working ? 0.4+((Math.floor(NOW/300)+r+1)%3)*0.25 : 0.7),z+h-6-r*4,z+h-4.6-r*4,"rgba(60,30,20,.45)");
+  } else { // la terza si vede di spalle: cornice d'ottone e la luce dello schermo che sale
+    const m = P((ax+bx)/2,(ay+by)/2,z+h+2); const gl = g.createRadialGradient(m.x,m.y,0,m.x,m.y,22); gl.addColorStop(0,"rgba(240,149,63,.35)"); gl.addColorStop(1,"rgba(240,149,63,0)");
+    g.fillStyle = gl; g.beginPath(); g.arc(m.x,m.y,22,0,7); g.fill();
+    const p0 = P(ax,ay,z+h), p1 = P(bx,by,z+h); g.strokeStyle = "#e0b04a"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(p0.x,p0.y); g.lineTo(p1.x,p1.y); g.stroke();
   }
 }
-function drawRegiaScreen(k){
-  const [cx,cy] = RC, a = [-Math.PI/2, Math.PI/6, Math.PI*5/6][k];
-  const x = cx + Math.cos(a)*1.1, y = cy + Math.sin(a)*1.1, col = ["#e88fb4","#b892e6","#f0953f"][k];
-  box(x-0.05,y-0.05,0.1,0.1,8,"#3a3330",3);
-  const lit = R().working ? mix(col,"#fff3d6",Math.floor(NOW/240)%2 ? .3 : .55) : mix(col,"#fff3d6",.45);
-  if (k === 0){ box(x-0.32,y-0.06,0.64,0.12,10,"#3a3330",11); faceY(x-0.28,x+0.28,y+0.061,13,20,lit); }
-  else if (k === 2){ box(x-0.06,y-0.32,0.12,0.64,10,"#3a3330",11); faceX(x+0.061,y-0.28,y+0.28,13,20,lit); }
-  else { box(x-0.06,y-0.28,0.12,0.56,10,"#3a3330",11); faceY(x-0.05,x+0.05,y+0.281,13,20,lit); }
-}
+
 function render(){
   g.setTransform(SC,0,0,SC,0,0);
   drawFloorWalls();
@@ -1381,11 +1436,14 @@ function render(){
   add(1.7+4.4+0.3, () => lowWall(1.7,3.6,1.7,5.2,7,"#cdb894"));
   add(1.7+6.8+0.3, () => lowWall(1.7,6.0,1.7,7.6,7,"#cdb894"));
   add(1.7+5.2+0.4, () => column(1.7,5.2,11,"#d8c8a8")); add(1.7+6.0+0.4, () => column(1.7,6.0,11,"#d8c8a8"));
-  // officina dei controlli, con le sirene
-  for (let j=5.0;j<9.3;j+=1.08){ const e = Math.min(9.3,j+1.08); add(15.9+(j+e)/2+0.2, () => lowWall(15.9,j,15.9,e,8,"#8a7a6a")); }
-  for (let i=15.9;i<18;i+=1.05){ const e = Math.min(18,i+1.05); add((i+e)/2+9.3+0.3, () => lowWall(i,9.3,e,9.3,8,"#8a7a6a")); }
+  // stanza dei controlli: nastro da cantiere su paletti con luci intermittenti, sirene agli angoli
+  add(15.9+5.0-0.2, () => nastro(15.9,5.0,18,5.0));
+  for (let j=5.0;j<9.3;j+=0.5){ const e = Math.min(9.3,j+0.5); add(15.9+(j+e)/2-0.1, () => nastro(15.9,j,15.9,e)); }
+  for (let i=15.9;i<18;i+=0.5){ const e = Math.min(18,i+0.5); add((i+e)/2+9.3+0.2, () => nastro(i,9.3,e,9.3)); }
+  [[17.0,5.0],[15.9,6.45],[15.9,7.9],[17.0,9.3]].forEach(([x,y],k) => add(x+y+0.15, () => paletto(x,y,k)));
   robots.forEach(r => add(r.x+r.y, () => drawRobot(r)));
-  add(15.9+5.0+0.9, () => sirena(15.9,5.0,8)); add(15.9+9.3+0.9, () => sirena(15.9,9.3,8)); add(17.9+9.3+0.9, () => sirena(17.9,9.3,8));
+  add(15.9+5.0+0.2, () => sirena(15.9,5.0,8)); add(15.9+9.3+0.9, () => sirena(15.9,9.3,8)); add(17.95+9.3+0.9, () => sirena(17.95,9.3,8)); add(17.95+5.0+0.2, () => sirena(17.95,5.0,8));
+  add(27.6, luciControlli);
   // macchina di produzione
   for (let j=0;j<4.6;j+=1.15){ const e = Math.min(4.6,j+1.15); add(13.2+(j+e)/2-0.2, () => lowWall(13.2,j,13.2,e,9,"#7a5a6a")); }
   for (const [a,b] of [[13.2,14.0],[15.0,18]]) for (let i=a;i<b;i+=0.8){ const e = Math.min(b,i+0.8); add((i+e)/2+4.6+0.4, () => lowWall(i,4.6,e,4.6,9,"#7a5a6a")); }
@@ -1401,9 +1459,14 @@ function render(){
   // banco della Consegna, con i pacchi pronti
   add(10.0+0.9+1.6+0.4, () => { const dd = { x:10.0, y:1.6, w:1.9, d:0.75 }; ombra(dd.x,dd.y,dd.w,dd.d,5,.3); box(dd.x,dd.y,dd.w,dd.d,11,"#a86c3c"); [["#e88fb4",10.15],["#7cc79c",10.65],["#f0953f",11.2]].forEach(([c,x]) => box(x,1.7,0.38,0.42,5,c,11)); });
   add(12.0+3.0+0.4, () => { ombra(11.7,2.7,0.7,0.6,4,.3); box(11.7,2.7,0.7,0.6,7,"#c9a36b"); box(11.75,2.75,0.6,0.5,0.5,"#8a5a33",7); });
-  // la Regia al centro
-  add(RC[0]+RC[1]-2.0, drawRegia);
-  for (let k=0;k<3;k++){ const a = [-Math.PI/2, Math.PI/6, Math.PI*5/6][k]; add(RC[0]+Math.cos(a)*1.1+RC[1]+Math.sin(a)*1.1, () => drawRegiaScreen(k)); }
+  // divisori ad angolo tra i reparti: muretti e colonnine al posto delle linee
+  [[2.2,8.2,1.0,-1.0,"#cdb894"],[7.9,8.2,-1.0,-1.0,"#cdb894"],[7.9,3.2,-1.0,1.0,"#cdb894"],
+   [5.2,9.2,-1.0,1.0,"#cdb894"],[5.2,13.8,-1.0,-0.9,"#cdb894"],[0.4,9.2,1.0,1.0,"#cdb894"],
+   [11.6,9.4,1.0,1.0,"#cdb894"],[15.7,9.4,-1.0,1.0,"#cdb894"],[15.7,13.8,-1.0,-0.9,"#cdb894"],
+   [9.2,4.4,1.0,-1.0,"#cdb894"],[12.9,4.4,-1.0,-1.0,"#cdb894"]].forEach(([x,y,dx,dy,c]) => { const f = cornerL(x,y,dx,dy,c); add(x+y+(dy>0?0.5:-0.3), f[0]); add(x+y+(dx>0?0.5:-0.3), f[1]); add(x+y+0.6, f[2]); });
+  // la Regia comanda dall'alto: piedistallo, scale e i tre grandi schermi
+  add(PED.x0+PED.y0+0.6, drawPiedistallo);
+  CONSOLE.forEach(([ax,ay,bx,by],k) => add((ax+bx)/2+(ay+by)/2+(k === 2 ? 0.05 : 0), () => drawConsole(k)));
   ["ascolto","scout","stratega","copy","italiano","ad","davide"].forEach(id => { const d = deskOf(id); add(d.x+d.w/2+d.y+d.d/2, () => drawDesk(id)); });
   // il cavalletto dello Stratega, alle sue spalle
   const sh = PEOPLE.stratega.home;
