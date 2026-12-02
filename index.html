@@ -1020,10 +1020,11 @@ const LABELS = [
   ...["ascolto","scout","stratega","copy","italiano","ad"].map(id => [id, PEOPLE[id].nome, P(PEOPLE[id].home[0]+0.1, PEOPLE[id].home[1]+0.7, 30), PEOPLE[id].col]),
 ];
 LABELS.forEach(([id,t,p,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "zl"; b.style.cssText = pct(p); b.style.setProperty("--c", c); b.innerHTML = `<i></i>${t}`; b.addEventListener("click", () => openCard(id)); ov.appendChild(b); });
-const SETTORI = [
-  ["📚 Conoscenza", P(3.6,2.75,0), "#f4efe6"], ["🧠 Strategia", P(1.6,7.6,0), "#b892e6"], ["[grande]🎬 Regia", P(6.0,9.3,0), "#e88fb4"],
-  ["✏️ Copy", P(0.6,13.85,0), "#7cc79c"], ["✋ Studio<br>di Davide", P(5.95,13.9,0), "#f07470"], ["🎨 Design", P(11.75,13.85,0), "#f0953f"],
-  ["Controlli 🚨", P(16.0,9.25,0), "#e8c94a"], ["🏭 Macchina<br>di produzione", P(13.3,4.75,0), "#e9f23a"], ["📦 Consegna", P(9.3,4.45,0), "#d9a77a"],
+const SETTORI = [ // gli stendardi stanno nel nero attorno alla bottega, accanto alla loro zona; Regia e Strategia restano dentro
+  ["📚 Conoscenza", { x:276, y:38 }, "#f4efe6"], ["📦 Consegna", { x:392, y:86 }, "#d9a77a"],
+  ["🧠 Strategia", P(1.6,7.6,0), "#b892e6"], ["[grande]🎬 Regia", P(6.0,9.3,0), "#e88fb4"],
+  ["✏️ Copy", { x:34, y:246 }, "#7cc79c"], ["✋ Studio<br>di Davide", { x:118, y:296 }, "#f07470"], ["🎨 Design", { x:212, y:340 }, "#f0953f"],
+  ["Controlli 🚨", { x:386, y:328 }, "#e8c94a"], ["🏭 Macchina<br>di produzione", { x:452, y:290 }, "#e9f23a"],
 ];
 SETTORI.forEach(([t0,p,c]) => { let t = t0; const d = document.createElement("span"); d.className = "zs"; d.style.cssText = pct(p); d.style.setProperty("--c", c); if (t.startsWith("[grande]")){ d.classList.add("grande"); t = t.slice(8); } d.innerHTML = t; ov.appendChild(d); });
 const mtagO = document.createElement("span"), mtagH = document.createElement("span");
@@ -1231,60 +1232,39 @@ function drawDesk(id){
   if (o === "tavolo"){ box(cx-0.3,cy-0.2,0.55,0.4,1,"#fff3cf",d.h); for (let k=0;k<3;k++){ const q = P(cx-0.2+k*0.14,cy,d.h+1.2); g.fillStyle = ["#c2463a","#e0b04a","#6f9a4c"][k]; g.beginPath(); g.arc(q.x,q.y,1,0,7); g.fill(); } }
   if (id === "davide"){ box(cx+0.3,cy-0.12,0.3,0.25,4,"#f07470",d.h); }
 }
-function drawPerson(p){
+function drawPerson(p){ // personaggi a quadretti dentro la bottega realistica
   const s = P(p.x, p.y, zAt(p.x, p.y));
-  const k = p.id === "regia" ? 1.35 : (p.id === "stratega" ? 1.3 : 1.12);
+  const u = (p.id === "regia" || p.id === "stratega") ? 4 : 3;   // grandezza di un quadretto, in pixel reali
   const walking = p.path.length > 0, t = NOW/1000;
-  const ph = walking ? t*10 : 0;
-  const bob = walking ? Math.abs(Math.sin(ph))*1.4 : (p.working ? (Math.sin(t*9)+1)*.45 : Math.sin(t*1.6)*.25);
-  g.save(); g.translate(s.x, s.y); g.scale(k,k);
-  g.fillStyle = "rgba(25,14,6,.32)"; g.beginPath(); g.ellipse(0,0,6.2,2.3,0,0,7); g.fill();
-  g.translate(0,-bob);
-  const sw = walking ? Math.sin(ph)*2.1 : 0;
-  g.lineCap = "round";
-  g.strokeStyle = shade(p.hair === "#cfc8bb" ? "#5b4a3c" : p.hair,.95); g.lineWidth = 2.3;
-  g.beginPath(); g.moveTo(-1.5,-6); g.lineTo(-1.5+sw,-0.8); g.moveTo(1.5,-6); g.lineTo(1.5-sw,-0.8); g.stroke();
-  g.fillStyle = "#3b2416"; g.beginPath(); g.ellipse(-1.5+sw+0.6,-0.6,1.6,0.9,0,0,7); g.ellipse(1.5-sw+0.6,-0.6,1.6,0.9,0,0,7); g.fill();
-  // braccia dietro
-  const arm = walking ? -sw*.9 : (p.working ? Math.sin(t*12)*1.2 : 0);
-  g.strokeStyle = shade(p.shirt,.72); g.lineWidth = 2.1;
-  g.beginPath(); g.moveTo(-3.8,-12.6); g.quadraticCurveTo(-5.4,-9.5+arm*.3,-4.6+arm,-7.4); g.stroke();
-  // tunica morbida
-  g.beginPath(); g.moveTo(-4.7,-5.6); g.quadraticCurveTo(-5.4,-11.4,-3.5,-14.2); g.quadraticCurveTo(0,-15.8,3.5,-14.2); g.quadraticCurveTo(5.4,-11.4,4.7,-5.6); g.quadraticCurveTo(0,-4.2,-4.7,-5.6); g.closePath();
-  const tg = g.createLinearGradient(-5,-15,5,-5); tg.addColorStop(0, mix(p.shirt,"#fff6e6",.18)); tg.addColorStop(1, shade(p.shirt,.78));
-  g.fillStyle = tg; g.fill(); g.strokeStyle = shade(p.shirt,.5); g.lineWidth = .55; g.stroke();
-  g.strokeStyle = "#6b3f22"; g.lineWidth = .9; g.beginPath(); g.moveTo(-4.6,-8.6); g.quadraticCurveTo(0,-7.6,4.6,-8.6); g.stroke();
-  // braccio davanti
-  g.strokeStyle = shade(p.shirt,.9); g.lineWidth = 2.1;
-  g.beginPath(); g.moveTo(3.8,-12.6); g.quadraticCurveTo(5.4,-9.5-arm*.3,4.6-arm,-7.4); g.stroke();
-  g.fillStyle = p.skin; g.beginPath(); g.arc(4.6-arm,-7.2,1.1,0,7); g.fill();
-  // testa
-  const hg = g.createRadialGradient(-1.2,-20.6,.5,0,-19,5.2); hg.addColorStop(0, mix(p.skin,"#fff3e6",.35)); hg.addColorStop(1, shade(p.skin,.9));
-  g.fillStyle = hg; g.beginPath(); g.arc(0,-19,4.7,0,7); g.fill(); g.strokeStyle = shade(p.skin,.68); g.lineWidth = .5; g.stroke();
-  g.fillStyle = p.hair; g.beginPath(); g.moveTo(-4.7,-19.2); g.quadraticCurveTo(-4.8,-24.3,0,-24.1); g.quadraticCurveTo(4.8,-24.3,4.7,-19.2); g.quadraticCurveTo(2.6,-22.1,0,-21.7); g.quadraticCurveTo(-2.6,-22.1,-4.7,-19.2); g.fill();
-  const blink = (Math.floor(NOW/90) + p.x*7|0) % 46 === 0;
-  g.fillStyle = "#2b1d14";
-  if (blink){ g.fillRect(-2.4,-18.9,1.6,.4); g.fillRect(0.8,-18.9,1.6,.4); }
-  else { g.beginPath(); g.ellipse(-1.6,-18.7,.7,.95,0,0,7); g.ellipse(1.6,-18.7,.7,.95,0,0,7); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(-1.85,-19,.25,0,7); g.arc(1.35,-19,.25,0,7); g.fill(); }
-  g.fillStyle = "rgba(240,130,110,.45)"; g.beginPath(); g.arc(-2.9,-17.2,.9,0,7); g.arc(2.9,-17.2,.9,0,7); g.fill();
-  g.strokeStyle = "#7a3a28"; g.lineWidth = .45; g.beginPath(); g.arc(0,-17.3,1.1,.2,Math.PI-.2); g.stroke();
+  const bob = walking ? Math.floor(t*8)%2 : (p.working ? Math.floor(t*5)%2 : 0);
+  g.fillStyle = "rgba(25,14,6,.32)"; g.beginPath(); g.ellipse(s.x, s.y, 5.5*u/3, 2*u/3, 0, 0, 7); g.fill();
+  g.save(); g.setTransform(1,0,0,1,0,0);
+  const ox = Math.round(s.x*SC), oy = Math.round(s.y*SC) - bob*u;
+  const px = (x,y,w,h,c) => { g.fillStyle = c; g.fillRect(ox + x*u, oy + y*u, w*u, h*u); };
+  const lg = walking ? Math.floor(t*8)%2 : 0;
+  px(-3,-4-(lg?1:0),2,4,"#3c3631"); px(1,-4-(lg?0:1),2,4,"#3c3631");
+  px(-4,-10,8,6,p.shirt);
+  const sd = shade(p.shirt,.78);
+  px(-5,-9,1,4,sd); px(4,-9,1,4,sd); px(-4,-5,8,1,sd);
+  px(-4,-7,8,1,"#6b3f22");
+  const arm = p.working ? Math.floor(t*6)%2 : 0;
+  px(-5,-5-arm,1,1,p.skin); px(4,-5+arm,1,1,p.skin);
+  px(-3,-16,6,6,p.skin);
+  px(-3,-17,6,2,p.hair); px(-3,-15,1,2,p.hair);
+  const blink = (Math.floor(NOW/90) + Math.round(p.x*7)) % 46 === 0;
+  if (!blink){ px(-2,-13,1,1,"#25221f"); px(1,-13,1,1,"#25221f"); }
+  px(-1,-11,2,1,"#c9826a");
   switch (p.acc){
-    case "headset": g.strokeStyle = "#3a2c22"; g.lineWidth = .7; g.beginPath(); g.arc(0,-19.5,5.1,Math.PI*1.05,-0.05); g.stroke(); g.beginPath(); g.moveTo(4.6,-18.5); g.quadraticCurveTo(4,-15.8,1.6,-15.9); g.stroke(); break;
-    case "headphones": g.strokeStyle = "#5a3a24"; g.lineWidth = .9; g.beginPath(); g.arc(0,-19.8,5.2,Math.PI,0); g.stroke(); g.fillStyle = "#c2463a"; g.beginPath(); g.ellipse(-4.9,-18.6,1.2,1.7,0,0,7); g.ellipse(4.9,-18.6,1.2,1.7,0,0,7); g.fill(); break;
-    case "cap": g.fillStyle = "#c97a2c"; g.beginPath(); g.ellipse(0,-23.2,5.2,1.9,0,0,7); g.fill(); g.beginPath(); g.ellipse(.4,-24.4,3.6,1.8,0,0,7); g.fill(); break;
-    case "tie": g.fillStyle = "#f2e3c2"; g.beginPath(); g.moveTo(-2.4,-14.4); g.lineTo(0,-12.6); g.lineTo(2.4,-14.4); g.quadraticCurveTo(0,-13.6,-2.4,-14.4); g.fill(); g.fillStyle = "#6c4fb0"; g.beginPath(); g.ellipse(0,-23.4,5.4,1.6,0,0,7); g.fill(); g.beginPath(); g.ellipse(0,-24.6,3.4,1.9,0,0,7); g.fill(); break;
-    case "pencil": g.strokeStyle = "#f2efe6"; g.lineWidth = 1.1; g.beginPath(); g.moveTo(3.6,-21.5); g.quadraticCurveTo(6.4,-25.5,7.4,-28); g.stroke(); break;
-    case "glasses": g.strokeStyle = "#3a2c22"; g.lineWidth = .45; g.beginPath(); g.arc(-1.6,-18.7,1.35,0,7); g.moveTo(2.95,-18.7); g.arc(1.6,-18.7,1.35,0,7); g.moveTo(-.25,-18.8); g.lineTo(.25,-18.8); g.stroke(); break;
-    case "beret": g.fillStyle = "#2f4a2a"; g.beginPath(); g.ellipse(-.4,-23.4,5.6,2.1,-.12,0,7); g.fill(); g.fillStyle = "#e0b04a"; g.beginPath(); g.arc(3.2,-24.2,.7,0,7); g.fill(); break;
-    case "hood": g.fillStyle = "#9b2c25"; g.beginPath(); g.ellipse(-.3,-23.2,6,2.3,-.08,0,7); g.fill(); g.beginPath(); g.ellipse(0,-24.6,4.2,2.3,0,0,7); g.fill(); g.fillStyle = "#e0b04a"; g.beginPath(); g.arc(3.4,-24.4,.8,0,7); g.fill(); break;
+    case "headset": px(3,-15,1,3,"#332e29"); px(1,-11,3,1,"#332e29"); break;
+    case "headphones": px(-4,-18,8,1,"#3c3631"); px(-4,-15,1,3,"#c2463a"); px(3,-15,1,3,"#c2463a"); break;
+    case "cap": px(-4,-18,8,2,"#c97a2c"); px(-2,-19,5,1,"#c97a2c"); break;
+    case "tie": px(-4,-18,8,2,"#6c4fb0"); px(-2,-19,5,1,"#6c4fb0"); px(-1,-10,2,1,"#f2e3c2"); break;
+    case "pencil": px(-3,-18,6,1,"#2f4a2a"); px(3,-20,1,3,"#f2efe6"); break;
+    case "glasses": px(-3,-13,6,1,"#25221f"); px(-2,-13,1,1,"#f6e7c8"); px(1,-13,1,1,"#f6e7c8"); break;
+    case "beret": px(-4,-18,7,2,"#2f4a2a"); px(-1,-19,2,1,"#2f4a2a"); px(3,-18,1,1,"#e0b04a"); break;
+    case "hood": px(-4,-18,8,2,"#9b2c25"); px(-2,-19,5,1,"#9b2c25"); px(3,-19,1,1,"#e0b04a"); break;
   }
-  if (p.carry){
-    g.save(); g.translate(5.2,-12.5); g.rotate(Math.sin(t*6)*.08 - .15);
-    g.fillStyle = "#fffaf0"; g.strokeStyle = "#c9a874"; g.lineWidth = .5;
-    g.beginPath(); g.roundRect ? g.roundRect(-2.6,-3.4,5.2,6.8,.8) : g.rect(-2.6,-3.4,5.2,6.8); g.fill(); g.stroke();
-    g.fillStyle = p.carryCol || "#999"; g.fillRect(-1.8,-2.4,3.6,1); g.fillStyle = "#d8c8a8"; g.fillRect(-1.8,-.6,3,.6); g.fillRect(-1.8,.8,3.4,.6);
-    g.restore();
-  }
+  if (p.carry){ px(-2,-25,6,7,"#fffaf0"); const cc = p.carryCol || "#999"; px(-1,-23,4,1,cc); px(-1,-21,3,1,cc); }
   g.restore();
 }
 function drawRobot(r){ // gli automi dell'officina: quando controllano diventano la polizia della bottega
