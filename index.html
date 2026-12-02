@@ -646,9 +646,10 @@ async function convoca(id, why){
   setWho("regia");
   log(`Regia convoca ${p.nome}: convoca.py ${id === "copy" ? "copywriter" : id === "ad" ? "art-director" : id === "italiano" ? "controllo-italiano" : id === "stratega" ? "stratega-dr" : id === "scout" ? "riferimenti" : "ascolto-mercato"}`, "s");
   R().carry = true; R().carryCol = "#e88fb4";
+  say(R(), `Ora mi servi tu, ${p.nome}`, 3200);
   await regiaTo(v);
   R().carry = false;
-  say(R(), why || `Ti porto la convocazione, ${p.nome}`, 1700);
+  say(R(), why || "Ecco la tua convocazione", 1700);
   await sleep(700);
   regiaHome(v).catch(() => {});
   setWho(id);
@@ -752,6 +753,7 @@ const STEPS = [
     todo:[{t:"Scrive in chat cliente, progetto e se è un lancio o un refresh"},{t:"Incolla il link della landing e i documenti nuovi del cliente (excel, matrici)"},{t:"Dice quante creative vuole: 10"}],
     run: async () => {
       setWho("regia"); log("Regia apre il cassetto del cliente nell'archivio clienti");
+      say(R(), "Ora mi serve sapere chi è il cliente e cosa vuole", 3400);
       await walk(R(), [STAIR_TOP, EXIT, [8.3,CORR], [8.3,3.6], [8.3,2.6], [8.25,1.5]]);
       world.archOpen = true;
       await read("regia", [["arch","🔒 tono chiaro, mai prezzi"],["arch","Black Friday: «sconto» e «offerta» solo qui"],[5,"⭐ dati dalla landing, mai dalle regole"]]);
@@ -859,7 +861,7 @@ const STEPS = [
       setWho("regia");
       const at = [14.5, 3.4];
       R().carry = true; R().carryCol = "#f0953f";
-      say(R(), "Porto i prompt alla macchina", 2600);
+      say(R(), "Ora mi servono le immagini: porto i prompt alla macchina", 3200);
       await walk(R(), [STAIR_TOP, EXIT, [12.3,CORR], [12.3,5.4], [14.5,5.4], at]);
       R().carry = false;
       setWho("motore");
@@ -887,7 +889,7 @@ const STEPS = [
   { n:"15", f:"consegnare", rep:"Consegna", t:"Consegna: nomi, registro e PDF", chi:"Regia", cosa:"Dà a ogni file il nome inserzione, aggiorna il registro e impagina il PDF finale.", entra:"il set finito", esce:"headlines.md · PDF finale",
     run: async () => {
       setWho("regia");
-      say(R(), "Vado al banco della consegna", 2400);
+      say(R(), "Ora mi serve preparare la consegna", 3000);
       await walk(R(), [STAIR_TOP, EXIT, [12.3,CORR], [12.3,4.8], [11.0,3.4]]);
       await work("regia", "Do il nome a ogni file", 1700);
       log("headlines.md: una riga per creativa con persona, angolo, quota, tipo, ipotesi");
