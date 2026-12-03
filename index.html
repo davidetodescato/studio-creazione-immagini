@@ -134,8 +134,29 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lgg .lgt{font-family:var(--f-display);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);white-space:nowrap;margin-bottom:3px}
 .lgg .cf{max-width:100%;text-align:left}
 .lgtabs{display:none}
+/* dove si scorre di lato: bordo sfumato e una freccetta sul lato dove c'è altro, spariscono a fine corsa */
+.sxw{position:relative}
+.sxw > .sxe{position:absolute;top:0;bottom:0;width:34px;pointer-events:none;opacity:0;transition:opacity .25s;display:flex;align-items:center;z-index:2}
+.sxw > .sxe.l{left:0;justify-content:flex-start;padding-left:2px;background:linear-gradient(90deg,var(--bg),transparent)}
+.sxw > .sxe.r{right:0;justify-content:flex-end;padding-right:2px;background:linear-gradient(270deg,var(--bg),transparent)}
+.sxw > .sxe::before{content:"";width:7px;height:7px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:rotate(45deg)}
+.sxw > .sxe.l::before{transform:rotate(-135deg)}
+.sxw.sx-l > .sxe.l,.sxw.sx-r > .sxe.r{opacity:1}
+.sxw.sx-r > .sxe.r::before{animation:sxn 1.6s ease-in-out 3}
+@keyframes sxn{50%{translate:3px 0}}
+.sxw.mappa > .sxe{width:44px}
+.sxw.mappa > .sxe.l{background:linear-gradient(90deg,rgba(23,17,15,.55),transparent)}
+.sxw.mappa > .sxe.r{background:linear-gradient(270deg,rgba(23,17,15,.55),transparent)}
+.sxw.mappa > .sxe::before{border-color:var(--ink);width:9px;height:9px}
+/* cose che si toccano: si alzano un poco al passaggio */
+.zl,.cf,.chip,.op{transition:transform .15s,border-color .15s}
+@media (hover:hover){.zl:hover,.cf:hover,.chip:hover,.op:hover{transform:translateY(-1px)}.zl:hover{transform:translate(-50%,calc(-100% - 1px))}}
+.zl:focus-visible,.cf:focus-visible,.chip:focus-visible,.lgtabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@keyframes tocca{0%,100%{box-shadow:0 0 0 0 rgba(243,236,224,0)}50%{box-shadow:0 0 0 3px rgba(243,236,224,.28)}}
+.zl.invito{animation:tocca 1.4s ease-in-out 2}
+@media (prefers-reduced-motion:reduce){.sxw > .sxe::before,.zl.invito{animation:none}}
 @media (max-width:640px){
-  .lgtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px 2px}
+  .lgtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:0 0 2px}
   .lgtabs::-webkit-scrollbar{display:none}
   .lgtabs button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-family:var(--f-display);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
   .lgtabs button i{width:8px;height:8px;border-radius:2px;background:var(--c)}
@@ -368,7 +389,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
   .scroller{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
   .scroller::-webkit-scrollbar{display:none}
   .world{width:820px}
-  .hint{display:block;position:absolute;right:8px;top:8px;background:rgba(37,33,29,.9);border:1px solid var(--line);border-radius:5px;padding:2px 7px;font-size:11px;color:var(--muted);pointer-events:none}
+  .hint{display:block;transition:opacity .4s;position:absolute;right:8px;top:8px;background:rgba(37,33,29,.9);border:1px solid var(--line);border-radius:5px;padding:2px 7px;font-size:11px;color:var(--muted);pointer-events:none}
   .side{padding:28px 14px 14px}
   .side dl{grid-template-columns:minmax(0,1fr);gap:2px}
   .side dd{margin-bottom:6px}
@@ -1043,7 +1064,7 @@ STEPS.forEach((s,i) => {
 // legenda: una riga di confetti per linea, uno per operazione; il passo in corso lampeggia
 const legenda = $("legenda"), cfs = [], lgtabs = document.createElement("div");
 lgtabs.className = "lgtabs"; lgtabs.setAttribute("role","tablist"); legenda.before(lgtabs);
-function lgSel(f){ legenda.querySelectorAll(".lgg").forEach(x => x.classList.toggle("sel", x.dataset.f === f)); lgtabs.querySelectorAll("button").forEach(x => { x.setAttribute("aria-selected", x.dataset.f === f); if (x.dataset.f === f) lgtabs.scrollTo({ left: x.offsetLeft - 16, behavior: "smooth" }); }); }
+function lgSel(f){ legenda.querySelectorAll(".lgg").forEach(x => x.classList.toggle("sel", x.dataset.f === f)); lgtabs.querySelectorAll("button").forEach(x => { x.setAttribute("aria-selected", x.dataset.f === f); if (x.dataset.f === f) lgtabs.scrollTo({ left: x.offsetLeft - lgtabs.offsetLeft - 24, behavior: "smooth" }); }); }
 STEPS.forEach((s,i) => {
   let gr = legenda.lastElementChild;
   if (!gr || gr.dataset.f !== s.f){ gr = document.createElement("div"); gr.className = "lgg"; gr.dataset.f = s.f; gr.style.setProperty("--c", FASE[s.f]); gr.innerHTML = `<span class="lgt">${LINEE[s.f][1]}</span>`; legenda.appendChild(gr);
@@ -1053,6 +1074,17 @@ STEPS.forEach((s,i) => {
 });
 // su telefono i comandi stanno sotto la scena
 { const cb = document.querySelector("header .controls").cloneNode(true); cb.classList.add("basso"); cb.removeAttribute("id"); cb.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); document.querySelector(".main").after(cb); }
+// segnali di scorrimento: bordo sfumato e freccetta dove c'è altro contenuto
+function scorrevole(el, extra){
+  const w = document.createElement("div"); w.className = "sxw" + (extra ? " " + extra : ""); el.before(w); w.appendChild(el);
+  const l = document.createElement("span"), r = document.createElement("span"); l.className = "sxe l"; r.className = "sxe r"; w.append(l, r);
+  const up = () => { const max = el.scrollWidth - el.clientWidth; w.classList.toggle("sx-l", el.scrollLeft > 4); w.classList.toggle("sx-r", max > 4 && el.scrollLeft < max - 4); };
+  el.addEventListener("scroll", up, { passive:true }); addEventListener("resize", up); new ResizeObserver(up).observe(el); up(); return up;
+}
+scorrevole(lgtabs); scorrevole(tl); scorrevole(scroller, "mappa");
+scroller.addEventListener("scroll", () => { const h = document.querySelector(".hint"); if (h && performance.now() - userPan < 800) h.style.opacity = 0; }, { passive:true });
+// le etichette dell'ufficio si aprono: un invito leggero all'inizio
+setTimeout(() => document.querySelectorAll(".zl").forEach((z,k) => setTimeout(() => z.classList.add("invito"), k*90)), 1200);
 let sideMode = "step";
 function setStep(i){
   curStep = i; todoDone = 0;
@@ -1518,19 +1550,19 @@ function drawPiedistallo(){ // la Regia comanda dall'alto: piedistallo di marmo 
 const CONSOLE = [[9.5,5.95,11.0,5.95],[9.5,5.95,9.5,7.45],[11.0,5.95,9.5,7.45]];
 const coloreLinea = {}; // i colori delle linee letti dal CSS, per lo schermo della Regia
 function colLinea(v){ return coloreLinea[v] || (coloreLinea[v] = getComputedStyle(document.documentElement).getPropertyValue(v.slice(4,-1)).trim() || "#e88fb4"); }
-function schermoRegia(ax,ay,bx,by,z,h,th){ // nome della linea in corso, quadratino che lampeggia, scorre se è lungo; sotto «passo N di M»
+function schermoRegia(ax,ay,bx,by,z,h,th){ // nome della linea in corso con quadratino che lampeggia; scorre se è lungo; nei momenti di Davide tutto rosso
   const o = th/2+0.004, a = P(ax+o,ay+o,z+h-1.5), b = P(bx+o,by+o,z+1.5);
-  const x0 = Math.min(a.x,b.x)+2, x1 = Math.max(a.x,b.x)-2, y0 = a.y, y1 = b.y, w = x1-x0;
+  const x0 = Math.min(a.x,b.x)+2, x1 = Math.max(a.x,b.x)-2, y0 = a.y, y1 = b.y, w = x1-x0, hh = y1-y0;
   const s = STEPS[curStep], dav = !!s.dav, col = dav ? colLinea("var(--davide)") : colLinea(FASE[s.f]);
-  g.save(); g.fillStyle = "#17110f"; g.fillRect(x0,y0,w,y1-y0); g.beginPath(); g.rect(x0+1,y0,w-2,y1-y0); g.clip();
-  g.font = "9px VT323, monospace"; g.textBaseline = "top";
-  const nome = dav ? "DAVIDE DECIDE" : LINEE[s.f][1].toUpperCase(), tw = g.measureText(nome).width, spazio = w-10;
-  let tx = x0+9; if (tw > spazio){ tx -= ((NOW/45) % (tw+14)); }
-  g.fillStyle = col; g.fillText(nome, tx, y0+1); if (tw > spazio) g.fillText(nome, tx+tw+14, y0+1);
-  g.fillStyle = "#17110f"; g.fillRect(x0,y0,8,10);
-  if (Math.floor(NOW/500)%2) { g.fillStyle = col; g.fillRect(x0+2.5,y0+3,4,4); }
-  g.font = "6px VT323, monospace"; g.fillStyle = "rgba(243,236,224,.75)";
-  const t2 = `passo ${s.n === "9b" ? "9-bis" : s.n} di ${STEPS.filter(x => x.n !== "9b").length}`; g.fillText(t2, x0+(w-g.measureText(t2).width)/2, y0+9.5);
+  const fondo = dav ? col : "#17110f", ink = dav ? "#2a0f0d" : col;
+  g.save(); g.fillStyle = fondo; g.fillRect(x0,y0,w,hh); g.beginPath(); g.rect(x0+1,y0,w-2,hh); g.clip();
+  g.font = "12px VT323, monospace"; g.textBaseline = "middle";
+  const ym = y0+hh/2+0.5, q = 5, qx = x0+4, tx0 = qx+q+4, spazio = x1-3-tx0;
+  const nome = dav ? "DAVIDE DECIDE" : LINEE[s.f][1].toUpperCase(), tw = g.measureText(nome).width;
+  let tx = tx0; if (tw > spazio){ tx -= ((NOW/45) % (tw+16)); }
+  g.fillStyle = ink; g.fillText(nome, tx, ym); if (tw > spazio) g.fillText(nome, tx+tw+16, ym);
+  g.fillStyle = fondo; g.fillRect(x0,y0,tx0-x0-1.5,hh);
+  if (Math.floor(NOW/500)%2) { g.fillStyle = ink; g.fillRect(qx,ym-q/2-0.5,q,q); }
   g.restore();
 }
 function drawConsole(k){ // i tre grandi schermi della Regia, a triangolo, che si toccano
