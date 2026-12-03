@@ -144,8 +144,15 @@ canvas{display:block;width:100%;height:auto}
 .ov{position:absolute;inset:0;pointer-events:none}
 .zl{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;background:rgba(37,33,29,.86);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:11.5px;line-height:1.3;white-space:nowrap;color:var(--ink)}
 .zl:hover{border-color:var(--ink)}
-.zs{position:absolute;transform:translate(0,-50%);pointer-events:none;font-family:var(--f-display);font-size:12.5px;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;color:#1b1510;background:var(--c);padding:5px 10px 11px;white-space:nowrap;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);display:inline-block;text-align:center}
-.zs.grande{font-size:15px;padding:6px 14px 13px}
+.zs{position:absolute;transform:translate(0,-50%);pointer-events:none;display:inline-flex;flex-direction:column;align-items:center;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}
+.zs::before{content:"";align-self:stretch;margin:0 -5px;height:4px;border-radius:2px;background:radial-gradient(circle at 2px 50%,#e7c46a 1.6px,transparent 2.2px),radial-gradient(circle at calc(100% - 2px) 50%,#e7c46a 1.6px,transparent 2.2px),linear-gradient(#6b4a32,#3b2a1e)}
+.zs .tela{font-style:normal;display:block;margin-top:-1px;padding:4px 9px 9px;font-family:var(--f-body);font-weight:700;font-size:9.5px;line-height:1.25;letter-spacing:.14em;text-transform:uppercase;text-align:center;white-space:nowrap;color:#1d1712;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%,rgba(0,0,0,.14)),var(--c);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.16),inset 0 0 0 3px rgba(255,255,255,.18);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 5px),0 100%)}
+.zs .tela .ld{display:inline-block;width:5px;height:5px;border-radius:50%;margin-left:5px;vertical-align:1px;background:#c8281e;animation:ld .5s steps(1) infinite}
+@keyframes ld{50%{background:#2f6bff}}
+.zs.grande .tela{font-size:11px;padding:5px 12px 11px}
 .vedi{display:flex;flex-direction:column;gap:14px;padding-block:22px 8px;border-top:3px solid #15120f;margin-top:6px}
 .vedi h2{font-family:var(--f-display);font-size:clamp(24px,3vw,32px);margin:0}
 .vedi .lead{margin:0;color:var(--muted);max-width:70ch;font-size:16px}
@@ -1059,12 +1066,12 @@ const LABELS = [
 ];
 LABELS.forEach(([id,t,p,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "zl"; b.style.cssText = pct(p); b.style.setProperty("--c", c); b.innerHTML = `<i></i>${t}`; b.addEventListener("click", () => openCard(id)); ov.appendChild(b); });
 const SETTORI = [ // gli stendardi stanno nel nero attorno alla bottega, accanto alla loro zona; Regia e Strategia restano dentro
-  ["📚 Conoscenza", { x:292, y:24 }, "#f4efe6"], ["📦 Consegna", { x:392, y:86 }, "#d9a77a"],
-  ["🧠 Strategia", P(1.6,7.6,0), "#b892e6"], ["[grande]🎬 Regia", P(6.0,9.3,0), "#e88fb4"],
-  ["✏️ Copy", { x:34, y:246 }, "#7cc79c"], ["✋ Studio<br>di Davide", { x:118, y:296 }, "#f07470"], ["🎨 Design", { x:212, y:340 }, "#f0953f"],
-  ["Controlli 🚨", { x:386, y:328 }, "#e8c94a"], ["🏭 Macchina<br>di produzione", { x:452, y:290 }, "#e9f23a"],
+  ["Conoscenza", { x:292, y:24 }, "#f4efe6"], ["Consegna", { x:392, y:86 }, "#d9a77a"],
+  ["Strategia", P(1.6,7.6,0), "#b892e6"], ["[grande]Regia", P(6.0,9.3,0), "#e88fb4"],
+  ["Copy", { x:34, y:246 }, "#7cc79c"], ["Studio<br>di Davide", { x:118, y:296 }, "#f07470"], ["Design", { x:212, y:340 }, "#f0953f"],
+  ["Controlli<span class=\"ld\"></span>", { x:386, y:328 }, "#e8c94a"], ["Macchina<br>di produzione", { x:452, y:290 }, "#e9f23a"],
 ];
-SETTORI.forEach(([t0,p,c]) => { let t = t0; const d = document.createElement("span"); d.className = "zs"; d.style.cssText = pct(p); d.style.setProperty("--c", c); if (t.startsWith("[grande]")){ d.classList.add("grande"); t = t.slice(8); } d.innerHTML = t; ov.appendChild(d); });
+SETTORI.forEach(([t0,p,c]) => { let t = t0; const d = document.createElement("span"); d.className = "zs"; d.style.cssText = pct(p); d.style.setProperty("--c", c); if (t.startsWith("[grande]")){ d.classList.add("grande"); t = t.slice(8); } d.innerHTML = `<i class="tela">${t}</i>`; ov.appendChild(d); });
 const mpanel = document.createElement("div"), mtagH = document.createElement("span"), mtagO = document.createElement("span");
 mpanel.className = "mpanel"; mtagH.className = "mtag"; mtagO.className = "mtag";
 mpanel.style.cssText = pct(P(16.7,1.0,64)); mpanel.append(mtagH, mtagO); ov.append(mpanel);
@@ -1285,7 +1292,7 @@ function drawDesk(id){
   if (o === "tavolo"){ box(cx-0.3,cy-0.2,0.55,0.4,1,"#fff3cf",d.h); for (let k=0;k<3;k++){ const q = P(cx-0.2+k*0.14,cy,d.h+1.2); g.fillStyle = ["#c2463a","#e0b04a","#6f9a4c"][k]; g.beginPath(); g.arc(q.x,q.y,1,0,7); g.fill(); } }
   if (id === "davide"){ box(cx+0.3,cy-0.12,0.3,0.25,4,"#f07470",d.h); }
 }
-function drawPerson(p){ // personaggi a quadretti dentro la bottega realistica
+function drawPerson(p){ // Davide è l'unico umano; tutti gli altri sono i suoi aiutanti: elfi verdi a quadretti
   const s = P(p.x, p.y, zAt(p.x, p.y));
   const u = SC;   // grandezza di un quadretto, in pixel reali: uguale per tutti
   const walking = p.path.length > 0, t = NOW/1000;
@@ -1294,33 +1301,52 @@ function drawPerson(p){ // personaggi a quadretti dentro la bottega realistica
   g.save(); g.setTransform(1,0,0,1,0,0);
   const ox = Math.round(s.x*SC), oy = Math.round(s.y*SC) - bob*u;
   const px = (x,y,w,h,c) => { g.fillStyle = c; g.fillRect(ox + x*u, oy + y*u, w*u, h*u); };
-  const lg = walking ? Math.floor(t*8)%2 : 0;
-  px(-3,-4-(lg?1:0),2,4,"#3c3631"); px(1,-4-(lg?0:1),2,4,"#3c3631");
-  px(-4,-10,8,6,p.shirt);
-  const sd = shade(p.shirt,.78);
-  px(-5,-9,1,4,sd); px(4,-9,1,4,sd); px(-4,-5,8,1,sd);
-  px(-4,-7,8,1,"#6b3f22");
-  const arm = p.working ? Math.floor(t*6)%2 : 0;
-  px(-5,-5-arm,1,1,p.skin); px(4,-5+arm,1,1,p.skin);
-  px(-3,-16,6,6,p.skin);
-  px(-3,-17,6,2,p.hair); px(-3,-15,1,2,p.hair);
   const blink = (Math.floor(NOW/90) + Math.round(p.x*7)) % 46 === 0;
-  if (!blink){ px(-2,-13,1,1,"#25221f"); px(1,-13,1,1,"#25221f"); }
-  px(-1,-11,2,1,"#c9826a");
-  switch (p.acc){
-    case "headset": px(3,-15,1,3,"#332e29"); px(1,-11,3,1,"#332e29"); break;
-    case "headphones": px(-4,-18,8,1,"#3c3631"); px(-4,-15,1,3,"#c2463a"); px(3,-15,1,3,"#c2463a"); break;
-    case "cap": px(-4,-18,8,2,"#c97a2c"); px(-2,-19,5,1,"#c97a2c"); break;
-    case "tie": px(-4,-18,8,2,"#6c4fb0"); px(-2,-19,5,1,"#6c4fb0"); px(-1,-10,2,1,"#f2e3c2"); break;
-    case "pencil": px(-3,-18,6,1,"#2f4a2a"); px(3,-20,1,3,"#f2efe6"); break;
-    case "glasses": px(-3,-13,6,1,"#25221f"); px(-2,-13,1,1,"#f6e7c8"); px(1,-13,1,1,"#f6e7c8"); break;
-    case "beret": px(-4,-18,7,2,"#2f4a2a"); px(-1,-19,2,1,"#2f4a2a"); px(3,-18,1,1,"#e0b04a"); break;
-    case "hood": px(-4,-18,8,2,"#9b2c25"); px(-2,-19,5,1,"#9b2c25"); px(3,-19,1,1,"#e0b04a"); break;
+  let top;
+  if (p.id === "davide"){
+    const lg = walking ? Math.floor(t*8)%2 : 0;
+    px(-3,-4-(lg?1:0),2,4,"#3c3631"); px(1,-4-(lg?0:1),2,4,"#3c3631");
+    px(-4,-10,8,6,p.shirt);
+    const sd = shade(p.shirt,.78);
+    px(-5,-9,1,4,sd); px(4,-9,1,4,sd); px(-4,-5,8,1,sd);
+    px(-4,-7,8,1,"#6b3f22");
+    const arm = p.working ? Math.floor(t*6)%2 : 0;
+    px(-5,-5-arm,1,1,p.skin); px(4,-5+arm,1,1,p.skin);
+    px(-3,-16,6,6,p.skin);
+    px(-3,-17,6,2,p.hair); px(-3,-15,1,2,p.hair);
+    if (!blink){ px(-2,-13,1,1,"#25221f"); px(1,-13,1,1,"#25221f"); }
+    px(-1,-11,2,1,"#c9826a");
+    // cappello da pittore e tavolozza: il capo della bottega
+    px(-4,-18,8,2,"#2a2230"); px(-5,-17,2,1,"#2a2230"); px(-2,-19,5,1,"#2a2230"); px(0,-20,1,1,"#2a2230");
+    px(5,-7,3,2,"#d9a77a"); px(5,-7,1,1,"#c2463a"); px(7,-7,1,1,"#e0b04a"); px(6,-6,1,1,"#6f9a4c");
+    top = -25;
+  } else {
+    drawElfo(px, p, walking, t, blink);
+    top = -27;
   }
-  if (p.carry){ px(-2,-25,6,7,"#fffaf0"); const cc = p.carryCol || "#999"; px(-1,-23,4,1,cc); px(-1,-21,3,1,cc); }
+  if (p.carry){ px(-2,top,6,7,"#fffaf0"); const cc = p.carryCol || "#999"; px(-1,top+2,4,1,cc); px(-1,top+4,3,1,cc); }
   g.restore();
 }
-function drawRobot(r){ // la polizia della bottega: poliziotti a quadretti (divisa blu ammessa solo qui, come le luci)
+const ELFO = { verde:"#3f9a4a", ombra:"#2b7336", calze:"#e9e1cf", scarpe:"#4a2e1d", rosso:"#c62f28", rossoS:"#93201b", bianco:"#f6f1e6", pelle:"#f0c7a0" };
+function drawElfo(px, p, walking, t, blink, polizia){ // elfo di Natale: casacca verde, orecchie a punta, cappellino rosso col pompon
+  const E = ELFO, lg = walking ? Math.floor(t*8)%2 : 0, pelle = p.skin || E.pelle;
+  px(-3,-3-(lg?1:0),2,2,E.calze); px(1,-3-(lg?0:1),2,2,E.calze);
+  px(-4,-1-(lg?1:0),3,1,E.scarpe); px(-5,-2-(lg?1:0),1,1,E.scarpe); px(1,-1-(lg?0:1),3,1,E.scarpe); px(4,-2-(lg?0:1),1,1,E.scarpe);
+  px(-4,-8,8,5,E.verde); px(-4,-4,8,1,E.ombra);
+  px(-3,-3,1,1,E.verde); px(0,-3,1,1,E.verde); px(2,-3,1,1,E.verde);  // orlo a punte
+  px(-4,-5,8,1,"#2b1d14"); px(-1,-5,2,1,"#e0b04a");                  // cintura
+  px(-3,-8,6,1,p.col || E.rosso);                                     // colletto del colore del reparto
+  const arm = p.working ? Math.floor(t*6)%2 : 0;
+  px(-5,-7,1,3,E.ombra); px(4,-7,1,3,E.ombra); px(-5,-4-arm,1,1,pelle); px(4,-4+arm,1,1,pelle);
+  px(-3,-13,6,5,pelle);
+  px(-4,-12,1,2,pelle); px(-5,-13,1,1,pelle); px(3,-12,1,2,pelle); px(4,-13,1,1,pelle); // orecchie a punta
+  if (!blink){ px(-2,-11,1,1,"#25221f"); px(1,-11,1,1,"#25221f"); }
+  px(-3,-10,1,1,"#e8968a"); px(2,-10,1,1,"#e8968a"); px(-1,-9,2,1,"#b9705a");
+  px(-4,-14,8,1,E.bianco);                                            // bordo di pelliccia
+  px(-3,-16,6,2,E.rosso); px(-3,-16,1,2,E.rossoS); px(-2,-18,4,2,E.rosso); px(-1,-19,3,1,E.rosso); px(1,-20,2,1,E.rosso); px(3,-20,1,1,E.rossoS);
+  if (!polizia) px(4,-21,2,2,E.bianco);                               // pompon
+}
+function drawRobot(r){ // la polizia dei controlli: elfi anche loro, con bandoliera, paletta e pompon lampeggiante
   const s = P(r.x,r.y), run = r.state === "run", ok = r.state === "ok", u = SC;
   const fl = Math.floor(NOW/130)%2, bob = run ? Math.floor(NOW/110)%2 : 0;
   g.fillStyle = "rgba(25,14,6,.32)"; g.beginPath(); g.ellipse(s.x, s.y, 4.6, 1.7, 0, 0, 7); g.fill();
@@ -1328,21 +1354,14 @@ function drawRobot(r){ // la polizia della bottega: poliziotti a quadretti (divi
   g.save(); g.setTransform(1,0,0,1,0,0);
   const ox = Math.round(s.x*SC), oy = Math.round(s.y*SC) - bob*u;
   const px = (x,y,w,h,c) => { g.fillStyle = c; g.fillRect(ox + x*u, oy + y*u, w*u, h*u); };
-  const div = "#26355e", pant = "#1d2742", pelle = "#e9b98f", bianco = "#f2efe6", rosso = "#c8281e", oro = "#e0b04a";
-  px(-3,-1,2,1,"#111"); px(1,-1,2,1,"#111");
-  px(-3,-5,2,4,pant); px(1,-5,2,4,pant); px(-3,-4,1,3,rosso); px(2,-4,1,3,rosso);
-  px(-4,-11,8,6,div); px(-4,-6,8,1,bianco);
-  px(-3,-10,1,1,bianco); px(-2,-9,1,1,bianco); px(-1,-8,1,1,bianco); px(0,-7,1,1,bianco);
-  px(2,-10,1,1,oro);
-  px(-5,-10,1,4,div); px(-5,-6,1,1,pelle);
-  if (run){ // alza la paletta
-    px(4,-12,1,4,div); px(4,-13,1,1,pelle); px(5,-16,1,4,"#3a3330"); px(4,-19,3,3,rosso); px(5,-18,1,1,bianco);
-  } else { px(4,-10,1,4,div); px(4,-6,1,1,pelle); }
-  px(-3,-17,6,6,pelle); px(-2,-14,1,1,"#25221f"); px(1,-14,1,1,"#25221f"); px(-1,-12,2,1,"#5a3a24");
-  px(-4,-20,8,2,pant); px(-4,-18,8,1,rosso); px(0,-17,4,1,"#111"); px(-1,-20,2,1,oro);
-  // lampeggiante sul berretto
-  if (run){ px(-1,-22,2,2, fl ? "#ff3b30" : "#2f6bff"); px(-1,-22,1,1,"#ffffff"); }
-  else px(-1,-21,2,1, ok ? "#4fe36a" : "#4a4440");
+  drawElfo(px, { col:"#f2efe6", working:false }, run, NOW/1000, false, true);
+  const bianco = "#f6f1e6", rosso = "#c8281e";
+  px(-3,-8,1,1,bianco); px(-2,-7,1,1,bianco); px(-1,-6,1,1,bianco); px(0,-5,1,1,bianco); // bandoliera
+  px(2,-7,1,1,"#e0b04a");                                                              // distintivo
+  if (run){ px(5,-12,1,4,"#3a3330"); px(4,-15,3,3,rosso); px(5,-14,1,1,bianco); }      // alza la paletta
+  // il pompon è il lampeggiante: rosso e blu mentre controlla (unico blu ammesso), verde se passa
+  const led = run ? (fl ? "#ff3b30" : "#2f6bff") : (ok ? "#4fe36a" : "#8a817a");
+  px(4,-21,2,2,led); if (run) px(4,-21,1,1,"#ffffff");
   g.restore();
 }
 function fatine(){ // lucine che volano solo mentre Higgsfield genera
