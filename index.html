@@ -123,6 +123,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cell .k{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
 .cell .v{font-family:var(--f-display);font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cell .n{font-size:12px;color:var(--muted)}
+.c-passo{box-shadow:inset 0 0 0 2px var(--lc,transparent);transition:box-shadow .3s}
+.c-who{background:var(--lc,var(--panel));transition:background .3s}
+.c-who .k,.c-who .n{color:rgba(27,21,16,.72)}
+.c-who .v{color:#1b1510}
+.legenda h3{font-family:var(--f-display);font-size:18px;margin:0 0 8px;font-weight:500}
+.legl{display:flex;flex-wrap:wrap;gap:10px 18px}
+.lgg{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.lgg .lgt{font-family:var(--f-display);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin-right:2px}
+.cf{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px 3px 7px;font-size:12px;line-height:1.3;color:var(--ink);cursor:pointer}
+.cf i{width:8px;height:8px;border-radius:2px;background:var(--c);flex:0 0 auto}
+.cf b{font-family:var(--f-display);font-weight:500;color:var(--muted)}
+.cf:hover{border-color:var(--c)}
+.cf.on{border-color:var(--c);background:var(--panel2)}
+.cf.on i{animation:cfb .6s steps(1) infinite}
+.cf.done{opacity:.55}
+@keyframes cfb{50%{opacity:.15}}
+.controls.basso{display:none}
 .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0}
 
 .timeline{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
@@ -322,6 +339,9 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
 .scroller,.world{position:relative}
 .hint{display:none}
 @media (max-width:640px){
+  header .controls{display:none}
+  .controls.basso{display:flex}
+  .loghead .controls.mini{display:none}
   .wrap{padding-block:14px 40px;gap:12px}
   .sub{font-size:14px}
   .btn,.seg button{min-height:40px;padding:9px 12px}
@@ -369,8 +389,8 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
   </header>
 
   <section class="board" aria-label="Tabellone del set">
-    <div class="cell"><div class="k">Passo</div><div class="v" id="b-step">1</div><div class="n" id="b-stepn">Conosci il cliente</div></div>
-    <div class="cell"><div class="k">Al lavoro</div><div class="v" id="b-who">Regia</div><div class="n" id="b-whon">orchestratore</div></div>
+    <div class="cell c-passo" id="c-passo"><div class="k">Passo</div><div class="v" id="b-step">1</div><div class="n" id="b-stepn">Conosci il cliente</div></div>
+    <div class="cell c-who" id="c-who"><div class="k">Al lavoro</div><div class="v" id="b-who">Regia</div><div class="n" id="b-whon">orchestratore</div></div>
     <div class="cell"><div class="k">Set</div><div class="v">10 creative</div><div class="n"><span class="dot" style="background:var(--foreplay)"></span>5 dal magazzino · <span class="dot" style="background:var(--libere)"></span>5 libere</div></div>
     <div class="cell"><div class="k">Immagini</div><div class="v" id="b-img">0 / 10</div><div class="n">max 1 rigenerazione a creativa</div></div>
     <div class="cell"><div class="k">Costo</div><div class="v" id="b-cr">0,00 €</div><div class="n" id="b-crn">Higgsfield · 0,07 € a creativa</div></div>
@@ -392,6 +412,8 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
     <aside class="side" id="side" aria-live="polite"></aside>
   </div>
 
+
+  <section class="legenda" aria-labelledby="leg-t"><h3 id="leg-t">Le linee e le loro operazioni</h3><div class="legl" id="legenda"></div></section>
 
   <div class="loghead"><div><h3>Registro dell'ufficio</h3><span>ogni riga è un'azione del flusso vero</span></div>
     <div class="controls mini">
@@ -1003,12 +1025,24 @@ STEPS.forEach((s,i) => {
   }
   grp.querySelector(".tlc").appendChild(b); chips.push(b);
 });
+// legenda: una riga di confetti per linea, uno per operazione; il passo in corso lampeggia
+const legenda = $("legenda"), cfs = [];
+STEPS.forEach((s,i) => {
+  let gr = legenda.lastElementChild;
+  if (!gr || gr.dataset.f !== s.f){ gr = document.createElement("div"); gr.className = "lgg"; gr.dataset.f = s.f; gr.style.setProperty("--c", FASE[s.f]); gr.innerHTML = `<span class="lgt">${LINEE[s.f][1]}</span>`; legenda.appendChild(gr); }
+  const c = document.createElement("button"); c.type = "button"; c.className = "cf"; c.style.setProperty("--c", s.dav ? "var(--davide)" : FASE[s.f]);
+  c.innerHTML = `<i></i><b>${s.n === "9b" ? "9-bis" : s.n}</b>${s.t}`; c.addEventListener("click", () => jumpTo(i)); gr.appendChild(c); cfs.push(c);
+});
+// su telefono i comandi stanno sotto la scena
+{ const cb = document.querySelector("header .controls").cloneNode(true); cb.classList.add("basso"); cb.removeAttribute("id"); cb.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); document.querySelector(".main").after(cb); }
 let sideMode = "step";
 function setStep(i){
   curStep = i; todoDone = 0;
   chips.forEach((c,k) => { c.classList.toggle("on", k === i); c.classList.toggle("done", k < i); if (k === i) tl.scrollLeft = c.offsetLeft - tl.offsetLeft - tl.clientWidth/2 + c.clientWidth/2; });
   const s = STEPS[i];
   $("b-step").textContent = s.n === "9b" ? "9-bis" : s.n; $("b-stepn").textContent = s.t;
+  const lc = s.dav ? "var(--davide)" : FASE[s.f]; $("c-passo").style.setProperty("--lc", lc); $("c-who").style.setProperty("--lc", lc);
+  cfs.forEach((c,k) => { c.classList.toggle("on", k === i); c.classList.toggle("done", k < i); });
   log(`── Passo ${s.n === "9b" ? "9-bis" : s.n} · ${s.t} · ${s.chi}`, "s");
   if (sideMode === "step") renderStepCard();
 }
@@ -1138,7 +1172,7 @@ document.querySelectorAll("[data-px]").forEach(el => {
 function syncPlay(){ document.querySelectorAll(".js-play").forEach(b => { b.textContent = ended ? "Fine" : paused ? "Play" : "Pausa"; b.disabled = ended; }); }
 document.querySelectorAll(".js-play").forEach(b => b.addEventListener("click", () => { if (ended) return; paused = !paused; syncPlay(); }));
 document.querySelectorAll(".js-restart").forEach(b => b.addEventListener("click", () => { logEl.innerHTML = ""; jumpTo(0); }));
-document.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", () => { speed = +b.dataset.sp; document.querySelectorAll("[data-sp]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }));
+document.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", () => { speed = +b.dataset.sp; document.querySelectorAll("[data-sp]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.sp === b.dataset.sp))); }));
 
 /* ---------- disegno ---------- */
 /* ---------- la bottega: disegno morbido (la logica della simulazione non cambia) ----------
