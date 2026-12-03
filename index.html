@@ -1292,7 +1292,7 @@ function drawDesk(id){
   if (o === "tavolo"){ box(cx-0.3,cy-0.2,0.55,0.4,1,"#fff3cf",d.h); for (let k=0;k<3;k++){ const q = P(cx-0.2+k*0.14,cy,d.h+1.2); g.fillStyle = ["#c2463a","#e0b04a","#6f9a4c"][k]; g.beginPath(); g.arc(q.x,q.y,1,0,7); g.fill(); } }
   if (id === "davide"){ box(cx+0.3,cy-0.12,0.3,0.25,4,"#f07470",d.h); }
 }
-function drawPerson(p){ // Davide è l'unico umano; tutti gli altri sono i suoi aiutanti: elfi verdi a quadretti
+function drawPerson(p){ // Davide è l'unico umano; tutti gli altri sono i suoi aiutanti: elfi dalla pelle verde, a quadretti
   const s = P(p.x, p.y, zAt(p.x, p.y));
   const u = SC;   // grandezza di un quadretto, in pixel reali: uguale per tutti
   const walking = p.path.length > 0, t = NOW/1000;
@@ -1327,24 +1327,28 @@ function drawPerson(p){ // Davide è l'unico umano; tutti gli altri sono i suoi 
   if (p.carry){ px(-2,top,6,7,"#fffaf0"); const cc = p.carryCol || "#999"; px(-1,top+2,4,1,cc); px(-1,top+4,3,1,cc); }
   g.restore();
 }
-const ELFO = { verde:"#3f9a4a", ombra:"#2b7336", calze:"#e9e1cf", scarpe:"#4a2e1d", rosso:"#c62f28", rossoS:"#93201b", bianco:"#f6f1e6", pelle:"#f0c7a0" };
-function drawElfo(px, p, walking, t, blink, polizia){ // elfo di Natale: casacca verde, orecchie a punta, cappellino rosso col pompon
-  const E = ELFO, lg = walking ? Math.floor(t*8)%2 : 0, pelle = p.skin || E.pelle;
-  px(-3,-3-(lg?1:0),2,2,E.calze); px(1,-3-(lg?0:1),2,2,E.calze);
-  px(-4,-1-(lg?1:0),3,1,E.scarpe); px(-5,-2-(lg?1:0),1,1,E.scarpe); px(1,-1-(lg?0:1),3,1,E.scarpe); px(4,-2-(lg?0:1),1,1,E.scarpe);
-  px(-4,-8,8,5,E.verde); px(-4,-4,8,1,E.ombra);
-  px(-3,-3,1,1,E.verde); px(0,-3,1,1,E.verde); px(2,-3,1,1,E.verde);  // orlo a punte
-  px(-4,-5,8,1,"#2b1d14"); px(-1,-5,2,1,"#e0b04a");                  // cintura
-  px(-3,-8,6,1,p.col || E.rosso);                                     // colletto del colore del reparto
+const ELFO = { pelle:"#8fcf6a", pelleS:"#6aa84b", cappello:"#8b6bb8", cappelloS:"#6a4f93", maglia:"#c9473d", magliaS:"#9c3029", calzoni:"#5b4a3a", scarpe:"#5a3a22", bianco:"#f3ece0" };
+function drawElfo(px, p, walking, t, blink, polizia){ // gli aiutanti: elfi dalla pelle verde, orecchie grandi e cappello lungo e floscio
+  const E = ELFO, lg = walking ? Math.floor(t*8)%2 : 0;
+  // gambe verdi magre e scarpe a punta
+  px(-2,-3-(lg?1:0),1,2,E.pelle); px(1,-3-(lg?0:1),1,2,E.pelle);
+  px(-3,-1-(lg?1:0),2,1,E.scarpe); px(-4,-2-(lg?1:0),1,1,E.scarpe); px(1,-1-(lg?0:1),2,1,E.scarpe); px(3,-2-(lg?0:1),1,1,E.scarpe);
+  // calzoncini e maglia rossa con lo scollo a V
+  px(-3,-5,6,2,E.calzoni);
+  px(-3,-9,6,4,E.maglia); px(-3,-6,6,1,E.magliaS); px(-1,-9,2,1,E.pelle); px(0,-8,1,1,E.pelle);
   const arm = p.working ? Math.floor(t*6)%2 : 0;
-  px(-5,-7,1,3,E.ombra); px(4,-7,1,3,E.ombra); px(-5,-4-arm,1,1,pelle); px(4,-4+arm,1,1,pelle);
-  px(-3,-13,6,5,pelle);
-  px(-4,-12,1,2,pelle); px(-5,-13,1,1,pelle); px(3,-12,1,2,pelle); px(4,-13,1,1,pelle); // orecchie a punta
-  if (!blink){ px(-2,-11,1,1,"#25221f"); px(1,-11,1,1,"#25221f"); }
-  px(-3,-10,1,1,"#e8968a"); px(2,-10,1,1,"#e8968a"); px(-1,-9,2,1,"#b9705a");
-  px(-4,-14,8,1,E.bianco);                                            // bordo di pelliccia
-  px(-3,-16,6,2,E.rosso); px(-3,-16,1,2,E.rossoS); px(-2,-18,4,2,E.rosso); px(-1,-19,3,1,E.rosso); px(1,-20,2,1,E.rosso); px(3,-20,1,1,E.rossoS);
-  if (!polizia) px(4,-21,2,2,E.bianco);                               // pompon
+  px(-4,-8,1,3,E.maglia); px(3,-8,1,3,E.maglia); px(-4,-5-arm,1,1,E.pelle); px(3,-5+arm,1,1,E.pelle);
+  // testa verde, orecchie grandi a punta, nasone
+  px(-3,-14,6,5,E.pelle); px(-3,-10,6,1,E.pelleS);
+  px(-5,-13,2,2,E.pelle); px(-6,-14,1,1,E.pelle); px(3,-13,2,2,E.pelle); px(5,-14,1,1,E.pelle);
+  if (!blink){ px(-2,-12,1,1,"#ffffff"); px(1,-12,1,1,"#ffffff"); px(-2,-12,1,1,"#1d1d1d"); px(1,-12,1,1,"#1d1d1d"); }
+  px(-1,-11,2,1,E.pelleS); px(0,-10,1,1,"#3f6b2e");
+  // cappello lungo che si piega di lato, col pompon del colore del reparto
+  const C = polizia ? "#2b4f9e" : E.cappello, CS = polizia ? "#1d3672" : E.cappelloS;   // la polizia ha il cappello blu (blu ammesso solo ai controlli)
+  px(-3,-15,6,1,CS); px(-3,-17,6,2,C); px(-2,-18,5,1,C); px(0,-19,4,1,C);
+  px(3,-18,3,1,CS); px(5,-17,2,1,C); px(6,-16,1,1,CS);
+  if (polizia){ px(-3,-15,6,1,"#e0b04a"); px(-1,-17,2,1,"#e0b04a"); }                  // fascia e stemma d'oro
+  if (!polizia) px(6,-15,2,2,p.col || E.bianco);
 }
 function drawRobot(r){ // la polizia dei controlli: elfi anche loro, con bandoliera, paletta e pompon lampeggiante
   const s = P(r.x,r.y), run = r.state === "run", ok = r.state === "ok", u = SC;
@@ -1356,12 +1360,12 @@ function drawRobot(r){ // la polizia dei controlli: elfi anche loro, con bandoli
   const px = (x,y,w,h,c) => { g.fillStyle = c; g.fillRect(ox + x*u, oy + y*u, w*u, h*u); };
   drawElfo(px, { col:"#f2efe6", working:false }, run, NOW/1000, false, true);
   const bianco = "#f6f1e6", rosso = "#c8281e";
-  px(-3,-8,1,1,bianco); px(-2,-7,1,1,bianco); px(-1,-6,1,1,bianco); px(0,-5,1,1,bianco); // bandoliera
+  px(-3,-9,1,1,bianco); px(-2,-8,1,1,bianco); px(-1,-7,1,1,bianco); px(0,-6,1,1,bianco); // bandoliera
   px(2,-7,1,1,"#e0b04a");                                                              // distintivo
   if (run){ px(5,-12,1,4,"#3a3330"); px(4,-15,3,3,rosso); px(5,-14,1,1,bianco); }      // alza la paletta
   // il pompon è il lampeggiante: rosso e blu mentre controlla (unico blu ammesso), verde se passa
   const led = run ? (fl ? "#ff3b30" : "#2f6bff") : (ok ? "#4fe36a" : "#8a817a");
-  px(4,-21,2,2,led); if (run) px(4,-21,1,1,"#ffffff");
+  px(6,-15,2,2,led); if (run) px(6,-15,1,1,"#ffffff");
   g.restore();
 }
 function fatine(){ // lucine che volano solo mentre Higgsfield genera
