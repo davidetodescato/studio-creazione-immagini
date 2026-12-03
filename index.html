@@ -97,7 +97,7 @@
   --f-mono:"VT323", ui-monospace, "Cascadia Mono", monospace;
   color-scheme:dark;
 }
-html,body{background:var(--bg)}
+html,body{background:var(--bg);margin:0;padding:0}
 body{color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
 .wrap{max-width:1320px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
@@ -249,7 +249,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
 @media (max-width:900px){.ops{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.ops{grid-template-columns:minmax(0,1fr)}}
 
-.log{background:#191613;border:1px solid var(--line);border-radius:10px;padding:10px 14px;height:140px;overflow-y:auto;font-family:var(--f-mono);font-size:18px;line-height:1.25;color:#e0dad5}
+.log{background:#191613;border:1px solid var(--line);border-radius:10px;padding:10px 14px;height:190px;overflow-y:auto;font-family:var(--f-mono);font-size:18px;line-height:1.25;color:#e0dad5}
 .log div{white-space:pre-wrap;word-break:break-word}
 .log .s{color:var(--muted)}
 .log .stop{color:var(--davide)}
@@ -607,10 +607,10 @@ const euro = v => v.toFixed(2).replace(".", ",") + " €";
 const people = {};
 for (const [id, p] of Object.entries(PEOPLE)) people[id] = Object.assign({ id, x:p.home[0], y:p.home[1], path:[], carry:false, working:false, bubble:null, arr:null }, p);
 const RCx = 10.2, RCy = 6.8; // dove sta la Regia: tutti i banchi la guardano
-const deskOf = id => { const [hx,hy] = PEOPLE[id].home, big = id === "stratega", dx = RCx-hx, dy = RCy-hy, L = Math.hypot(dx,dy) || 1, ux = dx/L, uy = dy/L, off = big ? 0.85 : 0.7;
+const deskOf = id => { const [hx,hy] = PEOPLE[id].home, big = false, dx = RCx-hx, dy = RCy-hy, L = Math.hypot(dx,dy) || 1, ux = dx/L, uy = dy/L, off = big ? 0.85 : 0.7;
   const cx = hx+ux*off, cy = hy+uy*off;
-  if (Math.abs(ux) > Math.abs(uy)){ const w = big ? 0.9 : 0.7, d = big ? 2.4 : 1.3; return { x:cx-w/2, y:cy-d/2, w, d, h:13, axis:"x", sign:Math.sign(ux) }; }
-  const w = big ? 2.4 : 1.3, d = big ? 0.9 : 0.7; return { x:cx-w/2, y:cy-d/2, w, d, h:13, axis:"y", sign:Math.sign(uy) }; };
+  if (Math.abs(ux) > Math.abs(uy)){ const w = 0.8, d = 1.3; return { x:cx-w/2, y:cy-d/2, w, d, h:13, axis:"x", sign:Math.sign(ux) }; }
+  const w = 1.3, d = 0.8; return { x:cx-w/2, y:cy-d/2, w, d, h:13, axis:"y", sign:Math.sign(uy) }; };
 const visitOf = id => { const [hx,hy] = PEOPLE[id].home, dx = RCx-hx, dy = RCy-hy, L = Math.hypot(dx,dy) || 1; let px = -dy/L, py = dx/L;
   const a = [hx+px*1.05, hy+py*1.05], b = [hx-px*1.05, hy-py*1.05]; return Math.abs(a[1]-8.9) <= Math.abs(b[1]-8.9) ? a : b; };
 const robots = ROBOTS.map((r,k) => Object.assign({ x:16.5+(k%2)*0.95, y:5.7+Math.floor(k/2)*0.85, state:"idle", bubble:null }, r));
@@ -1287,7 +1287,7 @@ function drawDesk(id){
 }
 function drawPerson(p){ // personaggi a quadretti dentro la bottega realistica
   const s = P(p.x, p.y, zAt(p.x, p.y));
-  const u = (p.id === "regia" || p.id === "stratega") ? Math.round(SC*1.4) : SC;   // grandezza di un quadretto, in pixel reali
+  const u = SC;   // grandezza di un quadretto, in pixel reali: uguale per tutti
   const walking = p.path.length > 0, t = NOW/1000;
   const bob = walking ? Math.floor(t*8)%2 : (p.working ? Math.floor(t*5)%2 : 0);
   g.fillStyle = "rgba(25,14,6,.32)"; g.beginPath(); g.ellipse(s.x, s.y, 5.5*u/3, 2*u/3, 0, 0, 7); g.fill();
