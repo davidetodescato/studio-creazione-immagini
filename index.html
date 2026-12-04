@@ -207,8 +207,11 @@ canvas{display:block;width:100%;height:auto}
   outline:1px dashed rgba(29,23,18,.28);outline-offset:-4px;
   clip-path:polygon(0 0,100% 0,100% 100%,75% calc(100% - 4px),50% 100%,25% calc(100% - 4px),0 100%)}
 .zs .tela::before{content:"";width:4px;height:4px;transform:rotate(45deg);background:#1d1712;opacity:.55;flex:0 0 4px}
-.zs .tela .ld{display:inline-block;width:5px;height:5px;border-radius:50%;margin-left:2px;background:#c8281e;animation:ld .5s steps(1) infinite}
-@keyframes ld{50%{background:#2f6bff}}
+.zs .tela .ld{display:inline-flex;gap:2px;margin-left:3px}
+.zs .tela .ld b{width:5px;height:5px;border-radius:50%;background:#5a2420;animation:ldr .52s steps(1) infinite}
+.zs .tela .ld b+b{background:#1f2d5c;animation-name:ldb}
+@keyframes ldr{0%{background:#ff3b30;box-shadow:0 0 4px #ff3b30}50%{background:#5a2420;box-shadow:none}}
+@keyframes ldb{0%{background:#1f2d5c;box-shadow:none}50%{background:#2f6bff;box-shadow:0 0 4px #2f6bff}}
 .zs.grande .tela{font-size:9px;padding:4px 9px 9px}
 .skills{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-family:var(--f-mono);font-size:16px;line-height:1;color:var(--muted)}
 .skills .skt{color:var(--ink);font-family:var(--f-body);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
@@ -226,9 +229,40 @@ canvas{display:block;width:100%;height:auto}
 .aprib span{color:var(--arancio);font-weight:700}
 .aprib:hover{border-color:var(--arancio)}
 .aprib:focus-visible,.dr-x:focus-visible{outline:2px solid var(--arancio);outline-offset:2px}
-.fasi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.fasi li{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;padding:12px;min-width:0}
-.fn{font-family:var(--f-display);font-size:30px;line-height:1;color:var(--c)}
+.fasi{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:dense;gap:14px;perspective:900px}
+.fasi li{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;padding:16px 16px 14px;border-radius:14px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 13%,var(--panel)) 0,var(--panel) 55%);
+  border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));
+  box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 4px 0 #15120f,0 8px 18px rgba(0,0,0,.25);
+  transition:transform .28s cubic-bezier(.2,.9,.3,1.25),box-shadow .28s ease,border-color .28s ease}
+.fasi li::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px);background-size:8px 8px;opacity:.8}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .fasi li:hover,.fasi li:focus-within{transform:translateY(-8px) scale(1.025) rotateX(2deg);z-index:2;border-color:var(--c);
+    box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 0 #15120f,0 26px 40px rgba(0,0,0,.45),0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+  .fasi li:hover .fn{transform:translateY(-2px) rotate(-4deg)}
+  .fasi li:hover .trk i.qui{animation:qui .9s steps(2) infinite}
+}
+@keyframes qui{50%{filter:brightness(1.5)}}
+.fasi .l1{grid-column:span 5}.fasi .l2{grid-column:span 7}
+.fasi .l3{grid-column:span 4}.fasi .l4{grid-column:span 8}
+.fasi .l5{grid-column:span 5}.fasi .l6{grid-column:span 7}
+.fasi .l7{grid-column:span 12}
+.ftop{display:flex;align-items:center;gap:10px}
+.fn{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;background:var(--c);color:#1d1712;font-family:var(--f-display);font-size:19px;line-height:1;border-radius:4px;
+  box-shadow:inset -3px -3px 0 rgba(0,0,0,.25),inset 3px 3px 0 rgba(255,255,255,.3),0 2px 0 #15120f;transition:transform .28s cubic-bezier(.2,.9,.3,1.25)}
+.fl{font-family:var(--f-mono);font-size:15px;color:var(--c);letter-spacing:.02em}
+.trk{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.trk i{position:relative;width:14px;height:14px;border-radius:2px;background:#24201c;border:1px solid #15120f;font-style:normal;font-family:var(--f-mono);font-size:10px;line-height:12px;text-align:center;color:#6e655c}
+.trk i.fatto{background:#4a423b;color:#a89f95}
+.trk i.qui{background:var(--c);color:#1d1712;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25),0 0 6px color-mix(in srgb,var(--c) 60%,transparent)}
+.trk i.dav::after{content:"";position:absolute;top:-4px;left:50%;width:4px;height:4px;margin-left:-2px;background:var(--davide);border-radius:1px}
+.trk .tk{margin-left:6px;font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.fpas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.fpas li{all:unset;display:flex;gap:8px;align-items:baseline;font-size:13.5px;line-height:1.3}
+.fpas li b{flex:0 0 22px;font-family:var(--f-mono);font-size:15px;color:var(--c)}
+.fpas li.dav b{color:var(--davide)}
+.fasi .fdopo{font-family:var(--f-mono);font-size:14px;color:var(--muted);margin:0}
+.fasi .fdopo span{color:var(--ink)}
 .fc{display:flex;flex-direction:column;gap:8px;flex:1}
 .fc h3{margin:0;font-family:var(--f-display);font-size:19px}
 .fc p{margin:0;font-size:14.5px}
@@ -237,7 +271,7 @@ canvas{display:block;width:100%;height:auto}
 .fc dd{margin:0}
 .fb{display:flex;flex-direction:column;gap:6px;margin-top:auto}
 .fb .aprib{font-size:13.5px}
-@media (max-width:1100px){.fasi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.fasi{grid-template-columns:repeat(2,minmax(0,1fr))}.fasi li{grid-column:span 1!important;grid-row:auto!important}.fasi .l7{grid-column:1/-1!important}}
 @media (max-width:640px){.fasi{grid-template-columns:minmax(0,1fr)}}
 .drawer{position:fixed;inset:0;z-index:50}
 .dr-bg{position:absolute;inset:0;background:rgba(10,8,6,.55)}
@@ -486,43 +520,43 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
       <button type="button" class="aprib" data-pan="controlli">Clicca per vedere come lavorano i controlli <span>→</span></button>
     </div>
     <ol class="fasi">
-      <li style="--c:var(--brief)"><div class="fn">1</div><div class="fc">
+      <li class="l1" style="--c:var(--brief)" data-linea="1"><div class="fc">
         <h3>Brief</h3>
         <p>Davide chiede il set. La Regia riprende da dove era rimasta: stato del set, cliente, esiti del giro prima e landing, poi scrive il brief.</p>
         <dl><dt>Chi</dt><dd>Davide, Regia</dd><dt>Esce</dt><dd>il brief</dd></dl>
         <div class="fb"><button type="button" class="aprib" data-fase="brief">Clicca per vedere i passi 1-2 <span>→</span></button><button type="button" class="aprib" data-pan="conoscenza">Clicca per vedere cosa sa già lo Studio <span>→</span></button></div>
       </div></li>
-      <li style="--c:var(--strategia)"><div class="fn">2</div><div class="fc">
+      <li class="l2" style="--c:var(--strategia)" data-linea="2"><div class="fc">
         <h3>Strategia</h3>
         <p>L'archivista prende le strutture dal magazzino delle winner. Lo stratega decide la direzione e le parole di ogni creativa. La Regia controlla che tutto torni.</p>
         <dl><dt>Chi</dt><dd>Archivista del design, Ascolto del mercato, Stratega, Regia</dd><dt>Esce</dt><dd>la griglia del set</dd></dl>
         <div class="fb"><button type="button" class="aprib" data-fase="strategia">Clicca per vedere i passi 3-5 <span>→</span></button></div>
       </div></li>
-      <li style="--c:var(--idea)"><div class="fn">3</div><div class="fc">
+      <li class="l3" style="--c:var(--idea)" data-linea="3"><div class="fc">
         <h3>Idea</h3>
         <p>L'art director, capo del reparto creativo, dà un'idea a ogni creativa prima che si scriva una parola. Le libere le pensa per prime, da zero.</p>
         <dl><dt>Chi</dt><dd>Art director</dd><dt>Esce</dt><dd>l'idea di ogni creativa</dd></dl>
         <div class="fb"><button type="button" class="aprib" data-fase="idea">Clicca per vedere il passo 6 <span>→</span></button></div>
       </div></li>
-      <li style="--c:var(--testi)"><div class="fn">4</div><div class="fc">
+      <li class="l4" style="--c:var(--testi)" data-linea="4"><div class="fc">
         <h3>Testi</h3>
         <p>Il copywriter scrive dentro l'idea, libere comprese. La polizia controlla promesse, parole vietate e italiano. Davide approva testi e idee: prima di lui non si genera nessuna immagine.</p>
         <dl><dt>Chi</dt><dd>Copywriter, Polizia dei contenuti, Davide</dd><dt>Esce</dt><dd>testi e idee approvati</dd></dl>
         <div class="fb"><button type="button" class="aprib" data-fase="testi">Clicca per vedere i passi 7-9 <span>→</span></button></div>
       </div></li>
-      <li style="--c:var(--grafica)"><div class="fn">5</div><div class="fc">
+      <li class="l5" style="--c:var(--grafica)" data-linea="5"><div class="fc">
         <h3>Grafica</h3>
         <p>Il designer impagina e scrive i prompt. L'art director controlla che immagine e testo dicano la stessa cosa; la Regia misura i prompt.</p>
         <dl><dt>Chi</dt><dd>Designer, Art director, Regia</dd><dt>Esce</dt><dd>prompt controllati</dd></dl>
         <div class="fb"><button type="button" class="aprib" data-fase="grafica">Clicca per vedere i passi 10-11 <span>→</span></button></div>
       </div></li>
-      <li style="--c:var(--produzione)"><div class="fn">6</div><div class="fc">
+      <li class="l6" style="--c:var(--produzione)" data-linea="6"><div class="fc">
         <h3>Produzione</h3>
         <p>Nove apprendisti dipingono il set in parallelo. Gli script leggono il testo, incollano foto e logo veri. Una creativa che non passa non si rigenera da sola: va a Davide «da guardare».</p>
         <dl><dt>Chi</dt><dd>Apprendisti della produzione, Polizia dei controlli</dd><dt>Esce</dt><dd>10 immagini controllate</dd></dl>
         <div class="fb"><button type="button" class="aprib" data-fase="produzione">Clicca per vedere il passo 12 <span>→</span></button><button type="button" class="aprib" data-tessera="motore">Clicca per vedere la produzione e i costi <span>→</span></button></div>
       </div></li>
-      <li style="--c:var(--chiusura)"><div class="fn">7</div><div class="fc">
+      <li class="l7" style="--c:var(--chiusura)" data-linea="7"><div class="fc">
         <h3>Consegna</h3>
         <p>La Regia dà i nomi e aggiorna il registro. Davide guarda il set nella cartella e decide; le nuove versioni le chiede solo lui.</p>
         <dl><dt>Chi</dt><dd>Regia, Davide</dd><dt>Esce</dt><dd>il set finito, pronto per Meta</dd></dl>
@@ -628,7 +662,7 @@ const PEOPLE = { // face: verso chi guarda il banco (di norma la Regia; copywrit
   copy:    { nome:"Copywriter", ruolo:"Opus", col:"#7cc79c", home:[1.9,12.2], obj:"macchina", face:[4.4,9.9] },
   designer:{ nome:"Designer", ruolo:"Opus", col:"#f0953f", home:[7.4,10.8], obj:"tavolo", face:[4.4,9.9] },
   italiano:{ nome:"Controllo italiano", ruolo:"Sonnet", col:"#e8c94a", home:[14.4,7.6], obj:"vocabolario" },
-  davide:  { nome:"Davide", ruolo:"decide", col:"#f07470", home:[16.1,1.9], shirt:"#f07470", hair:"#3a2a20", skin:"#eec29c" },
+  davide:  { nome:"Davide", ruolo:"decide", col:"#f07470", home:[16.5,12.0], face:[10.5,14.2], shirt:"#f07470", hair:"#3a2a20", skin:"#eec29c" },
 };
 const CARDS = {
   regia: { eyebrow:"Direzione di produzione", c:"var(--consegnare)", nome:"Regia", role:"Orchestratore: organizza e controlla. Non scrive testi e non disegna.",
@@ -698,7 +732,7 @@ const robots = ROBOTS.map((r,k) => Object.assign({ x:16.5+(k%2)*0.95, y:5.7+Math
 const robotById = Object.fromEntries(robots.map(r => [r.id, r]));
 const SHELF = i => ({ x:1+i*1.08, y:0.05, w:1.0, d:0.5 });
 const APP = []; // la produzione: nove apprendisti al cavalletto, tre file da tre
-for (let r=0;r<3;r++) for (let c=0;c<3;c++) APP.push({ x:13.9+c*1.4, y:10.75+r*1.12, k:r*3+c });
+for (let r=0;r<3;r++) for (let c=0;c<3;c++) APP.push({ x:14.0+c*1.4, y:1.25+r*1.1, k:r*3+c });
 const world = { archOpen:false, boardFlash:0, engine:"higgsfield", machineRun:false, frames:0, credits:0, davLit:false };
 let particles = [];
 
@@ -740,7 +774,7 @@ function follow(){
   const max = scroller.scrollWidth - scroller.clientWidth;
   if (max <= 2 || performance.now() - userPan < 4000) return;
   const a = people[focusId];
-  const p = a ? P(a.x, a.y, 16) : focusId === "officina" ? P(16.9,7.1) : focusId === "motore" ? P(15.3,11.8) : P(10.2,6.8);
+  const p = a ? P(a.x, a.y, 16) : focusId === "officina" ? P(16.9,7.1) : focusId === "motore" ? P(15.4,2.4) : P(10.2,6.8);
   const target = Math.max(0, Math.min(max, p.x / W * scroller.scrollWidth - scroller.clientWidth / 2));
   const d = target - scroller.scrollLeft;
   if (Math.abs(d) > 1) scroller.scrollLeft += RM ? d : d * 0.08;
@@ -807,9 +841,9 @@ async function robot(id, text, logText){
   r.state = "ok"; refreshBoard();
   await sleep(250);
 }
-const DAV_IN = [15.2, 3.45], DAV_PIEDI = 4.7; // la Regia sale le scale della pedana di Davide
-async function toDavide(){ await walk(R(), [STAIR_TOP, EXIT, [12.2,CORR], [12.2,DAV_PIEDI], [DAV_IN[0],DAV_PIEDI], DAV_IN]); }
-async function fromDavide(){ await walk(R(), [[DAV_IN[0],DAV_PIEDI], [12.2,DAV_PIEDI], [12.2,CORR], EXIT, STAIR_TOP, PEOPLE.regia.home]); }
+const DAV_IN = [15.2, 12.6], DAV_Y = 12.6; // la Regia sale le scale della pedana di Davide, dal lato della sala
+async function toDavide(){ await walk(R(), [STAIR_TOP, EXIT, [12.4,CORR], [12.4,DAV_Y], DAV_IN]); }
+async function fromDavide(){ await walk(R(), [[12.4,DAV_Y], [12.4,CORR], EXIT, STAIR_TOP, PEOPLE.regia.home]); }
 async function askDavide(q, a){
   setWho("regia");
   await toDavide();
@@ -996,7 +1030,7 @@ const STEPS = [
       setWho("regia");
       R().carry = true; R().carryCol = "#e9f23a";
       say(R(), "Porto i prompt agli apprendisti", 3000);
-      await walk(R(), [STAIR_TOP, EXIT, [12.1,CORR], [12.1,12.5], [12.9,12.5]]);
+      await walk(R(), [STAIR_TOP, EXIT, [12.4,CORR], [12.4,4.75], [13.6,4.75], [13.6,4.1]]);
       R().carry = false;
       setWho("motore");
       world.machineRun = true;
@@ -1010,7 +1044,7 @@ const STEPS = [
       }
       world.machineRun = false;
       log(`10 immagini in output/W49/W49-v1 · costo del set ${euro(10 * euroCreativa(world.engine))}`, "mo");
-      await walk(R(), [[12.1,12.5], [12.1,CORR], EXIT, STAIR_TOP, PEOPLE.regia.home]);
+      await walk(R(), [[13.6,4.75], [12.4,4.75], [12.4,CORR], EXIT, STAIR_TOP, PEOPLE.regia.home]);
       await robot("ocr", "OCR contro il copy", "testo letto sull'immagine uguale al copy validato");
       log("C04 non passa: il testo letto non è quello validato. Si corregge il prompt e la C04 va a Davide «da guardare»", "rb");
       await robot("logo", "export 1440×1800", "foto reali incollate, export 1440×1800");
@@ -1035,10 +1069,10 @@ const STEPS = [
       log("C04: Davide chiede una nuova versione → output/W49/W49-v2", "mo");
       log("Gusto: 8 approvate segnate «piace» · C09 segnata «non piace»: «troppo simile alla C02»", "bk");
       log("Banca del cliente: 10 testi approvati, 2 col motivo di Davide", "bk");
-      await fly(P(16.1,1.9,29), P(SHELF(5).x+0.5,0.55,32), AREAS[5].col);
-      await fly(P(16.1,1.9,29), P(8.1,0.8,30), "#f07470");
+      await fly(P(16.5,12.0,29), P(SHELF(5).x+0.5,0.55,32), AREAS[5].col);
+      await fly(P(16.5,12.0,29), P(8.1,0.8,30), "#f07470");
       log("Una winner col design forte va sulla lavagna del magazzino", "bk");
-      await fly(P(16.1,1.9,29), P(0.05,5.6,34), "#f0953f");
+      await fly(P(16.5,12.0,29), P(0.05,5.6,34), "#f0953f");
       log("Al giro dopo si riparte dal passo 1, con gli esiti nuovi");
     } }
 ];
@@ -1177,9 +1211,9 @@ OPS.forEach(([nome, col, desc, items]) => {
 const ov = $("ov");
 const pct = (p) => `left:${(p.x/W*100).toFixed(2)}%;top:${(p.y/H*100).toFixed(2)}%`;
 const LABELS = [
-  ["officina","Polizia dei controlli",P(17.0,8.7,30),"#e8c94a"],
-  ["motore","Produzione",P(15.3,13.4,36),"#e9f23a"],
-  ["davide","Davide",P(16.25,2.6,53),"#f07470"],["foreplay","Magazzino winner",P(0,5.0,56),"#f4efe6"],
+  ["officina","Polizia dei contenuti",P(15.6,5.3,34),"#e8c94a"],
+  ["motore","Produzione",P(16.4,1.0,58),"#e9f23a"],
+  ["davide","Davide",P(16.6,12.8,53),"#f07470"],["foreplay","Magazzino winner",P(0,5.0,56),"#f4efe6"],
   ["regia","Regia",P(10.0,6.5,48),"#e88fb4"],
   ["scout", PEOPLE.scout.nome, P(1.5,7.3,8), PEOPLE.scout.col],
   ...["ascolto","stratega","ad","copy","designer","italiano"].map(id => [id, PEOPLE[id].nome, P(PEOPLE[id].home[0]+0.1, PEOPLE[id].home[1]+0.7, 30), PEOPLE[id].col]),
@@ -1188,13 +1222,13 @@ LABELS.forEach(([id,t,p,c]) => { const b = document.createElement("button"); b.t
 const SETTORI = [ // gli stendardi stanno nel nero attorno alla bottega, accanto al loro reparto; Regia e Strategia restano dentro
   ["Conoscenza", { x:292, y:24 }, "#f4efe6"], ["Consegna", { x:392, y:86 }, "#d9a77a"],
   ["Strategia", P(1.6,7.6,0), "#b892e6"], ["[grande]Regia", P(7.2,9.0,0), "#e88fb4"],
-  ["Reparto<br>creativo", { x:22, y:262 }, "#e46b9b"], ["Studio<br>di Davide", { x:500, y:206 }, "#f07470"],
-  ["Polizia<span class=\"ld\"></span>", { x:470, y:300 }, "#e8c94a"], ["Produzione", { x:420, y:354 }, "#e9f23a"],
+  ["Reparto<br>creativo", { x:22, y:262 }, "#e46b9b"], ["Produzione", { x:468, y:128 }, "#e9f23a"],
+  ["Polizia dei contenuti<span class=\"ld\"><b></b><b></b></span>", { x:424, y:300 }, "#e8c94a"], ["Studio<br>di Davide", { x:420, y:354 }, "#f07470"],
 ];
 SETTORI.forEach(([t0,p,c]) => { let t = t0; const d = document.createElement("span"); d.className = "zs"; d.style.cssText = pct(p); d.style.setProperty("--c", c); if (t.startsWith("[grande]")){ d.classList.add("grande"); t = t.slice(8); } d.innerHTML = `<i class="tela">${t}</i>`; ov.appendChild(d); });
 const mpanel = document.createElement("div"), mtagH = document.createElement("span"), mtagO = document.createElement("span");
 mpanel.className = "mpanel"; mtagH.className = "mtag"; mtagO.className = "mtag";
-mpanel.style.cssText = pct(P(18,13.7,26)); mpanel.append(mtagH, mtagO); ov.append(mpanel);
+mpanel.style.cssText = pct(P(17.7,2.7,38)); mpanel.append(mtagH, mtagO); ov.append(mpanel);
 function syncEngine(){
   const hf = world.engine === "higgsfield";
   mtagO.innerHTML = '<i class="led"></i>API OpenAI';
@@ -1227,7 +1261,7 @@ function syncBubbles(){
 }
 const dim = $("dim");
 function showDim(on){
-  const p = P(16.1, 1.9, 20);
+  const p = P(16.5, 12.0, 20);
   dim.style.background = `radial-gradient(circle at ${(p.x/W*100).toFixed(1)}% ${(p.y/H*100).toFixed(1)}%, transparent 0 14%, rgba(14,12,10,.62) 26%)`;
   dim.style.opacity = on ? "1" : "0";
 }
@@ -1285,12 +1319,12 @@ function sky(y0,y1,z0,z1,zs){ // finestra ad arco sul muro sinistro, cielo di tr
 }
 const RC = [10.2, 6.8], RR = 1.8;   // centro e raggio della macchina della Regia
 const PED = { x0:8.7, x1:11.7, y0:5.3, y1:8.3, h:9 }, STAIR = { x0:9.6, x1:10.8, y1:9.0 };
-const DPED = { x0:14.4, x1:18, y0:0.3, y1:3.9, h:9 }, DST = { x0:14.7, x1:15.7, y1:4.6 }; // pedana di Davide nel suo angolo e le sue scale
+const DPED = { x0:14.4, x1:18, y0:10.2, y1:13.8, h:9 }, DST = { x0:13.5, y0:12.1, y1:13.1 }; // pedana di Davide nell'angolo davanti, scale verso la sala
 function zAt(x, y){ // l'altezza del pavimento: in cima al piedistallo, sulle scale o a terra
   if (x >= PED.x0 && x <= PED.x1 && y >= PED.y0 && y <= PED.y1) return PED.h;
   if (x >= STAIR.x0 && x <= STAIR.x1 && y > PED.y1 && y < STAIR.y1){ const k = Math.min(2, Math.floor((y-PED.y1)/(STAIR.y1-PED.y1)*3)); return PED.h*(3-k)/4; }
   if (x >= DPED.x0 && x <= DPED.x1 && y >= DPED.y0 && y <= DPED.y1) return DPED.h;
-  if (x >= DST.x0 && x <= DST.x1 && y > DPED.y1 && y < DST.y1){ const k = Math.min(2, Math.floor((y-DPED.y1)/(DST.y1-DPED.y1)*3)); return DPED.h*(3-k)/4; }
+  if (y >= DST.y0 && y <= DST.y1 && x > DST.x0 && x < DPED.x0){ const k = Math.min(2, Math.floor((DPED.x0-x)/(DPED.x0-DST.x0)*3)); return DPED.h*(3-k)/4; }
   return 0;
 }
 function cornerL(x, y, dx, dy, col){ // divisorio ad angolo: due muretti e una colonnina
@@ -1332,7 +1366,7 @@ function drawFondo(){
   quad(0,0,8.9,2.4, "#d8c8a8");            // biblioteca
   quad(0,3.6,1.7,7.6, "#d8c8a8");          // lavagna
   quad(13.0,5.0,18,9.2, "#6d5e52");        // polizia dei controlli
-  quad(12.6,9.9,18,14, "#5b4554");         // produzione
+  quad(13.1,0,18,4.6, "#5b4554");          // produzione
   rug(2.2,3.2,7.9,8.2,"#b892e6","#b57a4e");   // strategia
   rug(0.4,9.0,8.4,13.8,"#e46b9b","#b57a4e");  // reparto creativo
   rug(9.2,0.3,12.9,4.4,"#d9a77a","#b57a4e");  // consegna
@@ -1344,11 +1378,14 @@ function polizia(t){ return Math.floor(NOW/140 + t) % 2 ? "#ff3b30" : "#2f6bff";
 function sirena(x,y,z){
   const on = controlloInCorso();
   box(x-0.14,y-0.14,0.28,0.28,2,"#4b4038",z);
-  const c = P(x,y,z+5), col = on ? polizia(0) : "#8e3a33";
-  if (on){ const gl = g.createRadialGradient(c.x,c.y,0,c.x,c.y,18); gl.addColorStop(0, col === "#ff3b30" ? "rgba(255,59,48,.55)" : "rgba(47,107,255,.55)"); gl.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.arc(c.x,c.y,18,0,7); g.fill(); }
-  g.fillStyle = col; g.strokeStyle = "#2b1a16"; g.lineWidth = .6;
-  g.beginPath(); g.ellipse(c.x,c.y+0.5,3.2,3.6,0,Math.PI,0); g.lineTo(c.x+3.2,c.y+1.5); g.lineTo(c.x-3.2,c.y+1.5); g.closePath(); g.fill(); g.stroke();
-  g.fillStyle = "rgba(255,255,255,.6)"; g.beginPath(); g.ellipse(c.x-1,c.y-1.2,.8,1.2,0,0,7); g.fill();
+  const c = P(x,y,z+5), tic = Math.floor(NOW/260) % 2; // due lampade: la rossa e la blu si accendono a turno
+  [[-2.4,"255,59,48","#ff3b30","#6e2620",tic === 0],[2.4,"47,107,255","#2f6bff","#1f2d5c",tic === 1]].forEach(([dx,rgb,acc,spe,acceso]) => {
+    const lit = on && acceso, cx = c.x+dx;
+    if (lit){ const gl = g.createRadialGradient(cx,c.y,0,cx,c.y,15); gl.addColorStop(0,`rgba(${rgb},.6)`); gl.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.arc(cx,c.y,15,0,7); g.fill(); }
+    g.fillStyle = lit ? acc : spe; g.strokeStyle = "#2b1a16"; g.lineWidth = .6;
+    g.beginPath(); g.ellipse(cx,c.y+0.5,2.1,3,0,Math.PI,0); g.lineTo(cx+2.1,c.y+1.5); g.lineTo(cx-2.1,c.y+1.5); g.closePath(); g.fill(); g.stroke();
+    if (lit){ g.fillStyle = "rgba(255,255,255,.65)"; g.beginPath(); g.ellipse(cx-0.7,c.y-1,.5,.9,0,0,7); g.fill(); }
+  });
 }
 function nastro(x0,y0,x1,y1){ // nastro giallo e nero da cantiere, su paletti
   const L = Math.hypot(x1-x0,y1-y0), n = Math.max(1, Math.round(L/0.2));
@@ -1360,9 +1397,13 @@ function nastro(x0,y0,x1,y1){ // nastro giallo e nero da cantiere, su paletti
 function paletto(x,y,k){
   box(x-0.05,y-0.05,0.1,0.1,9,"#3a3330");
   const on = controlloInCorso(), c = P(x,y,10.2);
-  const col = on ? polizia(k) : (Math.floor(NOW/420 + k) % 2 ? "#ffb000" : "#6b4a10");
-  if (on || col === "#ffb000"){ const gl = g.createRadialGradient(c.x,c.y,0,c.x,c.y,6); gl.addColorStop(0, col === "#2f6bff" ? "rgba(47,107,255,.6)" : (col === "#ff3b30" ? "rgba(255,59,48,.6)" : "rgba(255,176,0,.55)")); gl.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.arc(c.x,c.y,6,0,7); g.fill(); }
-  g.fillStyle = col; g.beginPath(); g.arc(c.x,c.y,1.2,0,7); g.fill();
+  if (!on){ const col = Math.floor(NOW/420 + k) % 2 ? "#ffb000" : "#6b4a10";
+    if (col === "#ffb000"){ const gl = g.createRadialGradient(c.x,c.y,0,c.x,c.y,6); gl.addColorStop(0,"rgba(255,176,0,.55)"); gl.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.arc(c.x,c.y,6,0,7); g.fill(); }
+    g.fillStyle = col; g.beginPath(); g.arc(c.x,c.y,1.2,0,7); g.fill(); return; }
+  const tic = (Math.floor(NOW/260) + k) % 2; // in controllo: una lucina rossa e una blu, a turno
+  [[-1.5,"255,59,48","#ff3b30","#5a2420",tic === 0],[1.5,"47,107,255","#2f6bff","#1f2d5c",tic === 1]].forEach(([dx,rgb,acc,spe,lit]) => {
+    if (lit){ const gl = g.createRadialGradient(c.x+dx,c.y,0,c.x+dx,c.y,6); gl.addColorStop(0,`rgba(${rgb},.6)`); gl.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.arc(c.x+dx,c.y,6,0,7); g.fill(); }
+    g.fillStyle = lit ? acc : spe; g.beginPath(); g.arc(c.x+dx,c.y,1.1,0,7); g.fill(); });
 }
 function luciControlli(){ // piccole luci blu e rosse che volano solo durante un controllo
   if (!controlloInCorso()) return;
@@ -1497,7 +1538,7 @@ function drawRobot(r){ // la polizia dei controlli: elfi anche loro, con bandoli
 function fatine(){ // lucine che volano sopra gli apprendisti solo mentre Higgsfield genera
   if (!(world.machineRun && world.engine === "higgsfield")) return;
   for (let k=0;k<9;k++){
-    const a = NOW/700 + k*0.7, c = P(13.9 + (k%3)*1.4 + Math.sin(a*1.3)*0.4, 10.1 + Math.floor(k/3)*1.12 + Math.cos(a)*0.3, 32 + Math.sin(a*2.1)*6);
+    const a = NOW/700 + k*0.7, c = P(14.0 + (k%3)*1.4 + Math.sin(a*1.3)*0.4, 0.6 + Math.floor(k/3)*1.1 + Math.cos(a)*0.3, 32 + Math.sin(a*2.1)*6);
     const col = k%3 === 1 ? "246,163,192" : "245,232,106";
     const gl = g.createRadialGradient(c.x,c.y,0,c.x,c.y,7); gl.addColorStop(0,`rgba(255,252,230,.95)`); gl.addColorStop(.35,`rgba(${col},.8)`); gl.addColorStop(1,`rgba(${col},0)`);
     g.fillStyle = gl; g.beginPath(); g.arc(c.x,c.y,7,0,7); g.fill();
@@ -1539,11 +1580,11 @@ function drawPedanaDavide(){ // Davide decide dal suo angolo, rialzato come la R
   box(DPED.x0-0.08,DPED.y0,w+0.08,d+0.08,1.1,"#e8d3b0",DPED.h-0.4);
   quad(DPED.x0+0.25,DPED.y0+0.25,DPED.x1-0.05,DPED.y1-0.25,"#a8463c",DPED.h+0.72);
   quad(DPED.x0+0.4,DPED.y0+0.4,DPED.x1-0.2,DPED.y1-0.4,"#c85a4e",DPED.h+0.73);
-  quad(DST.x0+0.3,DPED.y1-0.6,DST.x1-0.3,DPED.y1+0.08,"#b5322a",DPED.h+0.75);
-  for (const [x,y] of [[DPED.x0+0.14,DPED.y0+0.2],[DPED.x0+0.14,DPED.y1-0.14],[DPED.x1-0.2,DPED.y1-0.14]]) box(x-0.05,y-0.05,0.1,0.1,8,"#b48a3c",DPED.h+0.7);
+  quad(DPED.x0-0.08,DST.y0+0.3,DPED.x0+0.6,DST.y1-0.3,"#b5322a",DPED.h+0.75);
+  for (const [x,y] of [[DPED.x0+0.14,DPED.y0+0.2],[DPED.x1-0.2,DPED.y0+0.2],[DPED.x0+0.14,DPED.y1-0.14],[DPED.x1-0.2,DPED.y1-0.14]]) box(x-0.05,y-0.05,0.1,0.1,8,"#b48a3c",DPED.h+0.7);
 }
-function scalinoDavide(k){ const y0 = DPED.y1 + k*(DST.y1-DPED.y1)/3, y1 = y0 + (DST.y1-DPED.y1)/3, h = DPED.h*(3-k)/4;
-  box(DST.x0,y0,DST.x1-DST.x0,y1-y0,h,"#e4dccd"); quad(DST.x0+0.3,y0,DST.x1-0.3,y1,"#b5322a",h+0.05); }
+function scalinoDavide(k){ const t = (DPED.x0-DST.x0)/3, x1 = DPED.x0 - k*t, x0 = x1 - t, h = DPED.h*(3-k)/4;
+  box(x0,DST.y0,t,DST.y1-DST.y0,h,"#e4dccd"); quad(x0,DST.y0+0.3,x1,DST.y1-0.3,"#b5322a",h+0.05); }
 function plant(x,y){ // limone in vaso di cotto
   ombra(x,y,0.45,0.45,4,.3);
   box(x,y,0.42,0.42,6,"#b0603a");
@@ -1661,13 +1702,13 @@ function render(){
   add(13.0+5.0+0.2, () => sirena(13.0,5.0,8)); add(13.0+9.2+0.9, () => sirena(13.0,9.2,8)); add(17.95+9.2+0.9, () => sirena(17.95,9.2,8)); add(17.95+5.0+0.2, () => sirena(17.95,5.0,8));
   add(26.0, luciControlli);
   // produzione: nove apprendisti al cavalletto, tre file da tre, con un varco verso la Regia
-  for (let j=9.9;j<14;j+=1.05){ const e = Math.min(14,j+1.05); if (j > 11.5 && j < 12.5) continue; add(12.6+(j+e)/2-0.1, () => lowWall(12.6,j,12.6,e,8,"#7a5a6a"), true); }
-  add(12.6+9.9+0.5, () => column(12.6,9.9,13,"#c9a8b8"), true); add(12.6+11.95+0.5, () => column(12.6,11.95,13,"#c9a8b8"), true); add(12.6+13.0+0.5, () => column(12.6,13.0,13,"#c9a8b8"), true);
+  for (let j=0.1;j<3.6;j+=0.875){ const e = Math.min(3.6,j+0.875); add(13.1+(j+e)/2-0.1, () => lowWall(13.1,j,13.1,e,8,"#7a5a6a"), true); }
+  add(13.1+1.8+0.5, () => column(13.1,1.8,13,"#c9a8b8"), true); add(13.1+3.6+0.5, () => column(13.1,3.6,13,"#c9a8b8"), true);
   APP.forEach(a => { add(a.x+a.y-0.16, () => drawCavalletto(a)); add(a.x+a.y, () => drawApprendista(a)); });
   add(27.2, fatine);
   // studio di Davide: pedana rialzata nel suo angolo, con le scale verso la sala
   add(DPED.x0+DPED.y0+0.6, drawPedanaDavide, true);
-  for (let k=0;k<3;k++) add(DST.x0+0.5+DPED.y1+k*0.25+0.3, () => scalinoDavide(k), true);
+  for (let k=0;k<3;k++) add(DPED.x0-0.5-k*0.3+DST.y1, () => scalinoDavide(k), true);
   // banco della Consegna, con i pacchi pronti
   add(10.0+0.9+1.6+0.4, () => { const dd = { x:10.0, y:1.6, w:1.9, d:0.75 }; ombra(dd.x,dd.y,dd.w,dd.d,5,.3); box(dd.x,dd.y,dd.w,dd.d,11,"#a86c3c"); [["#e88fb4",10.15],["#7cc79c",10.65],["#f0953f",11.2]].forEach(([c,x]) => box(x,1.7,0.38,0.42,5,c,11)); }, true);
   add(9.7+3.3+0.4, () => { ombra(9.4,3.0,0.7,0.6,4,.3); box(9.4,3.0,0.7,0.6,7,"#c9a36b"); box(9.45,3.05,0.6,0.5,0.5,"#8a5a33",7); }, true);
@@ -1753,6 +1794,26 @@ function apriPannello(tipo, fase, bottone){
 function chiudiPannello(torna = true){ if (drawer.hidden) return; drawer.hidden = true; document.body.classList.remove("noscroll"); if (torna && daDove) daDove.focus(); }
 $("dl-davide").innerHTML = ["1","2","9","13"].map(n => rigaPasso(STEPS[idx(n)])).join("");
 $("dl-controlli").innerHTML = STEPS.filter(s => ["5","8","11","12"].includes(s.n)).map(rigaPasso).join("");
+/* le card in fondo: numero, binario dei 13 passi e passi della linea, presi dalla stessa sequenza della scena */
+(() => {
+  const chiavi = Object.keys(LINEE);
+  document.querySelectorAll(".fasi > li[data-linea]").forEach(li => {
+    const k = +li.dataset.linea - 1, f = chiavi[k], ss = STEPS.filter(s => s.f === f), nn = ss.map(s => +s.n), da = Math.min(...nn), a = Math.max(...nn);
+    const fc = li.querySelector(".fc"), h3 = fc.querySelector("h3");
+    const top = document.createElement("div"); top.className = "ftop";
+    top.innerHTML = `<span class="fn">${k+1}</span><span class="fl">${LINEE[f][0]} · ${da === a ? `passo ${da}` : `passi ${da}-${a}`}</span>`;
+    fc.prepend(top);
+    const trk = document.createElement("div"); trk.className = "trk"; trk.setAttribute("aria-hidden", "true");
+    trk.innerHTML = STEPS.map(s => `<i class="${+s.n < da ? "fatto" : nn.includes(+s.n) ? "qui" : ""}${s.dav ? " dav" : ""}">${s.n}</i>`).join("") + `<span class="tk">${da === 1 ? "si parte" : a === STEPS.length ? "si chiude" : `${da-1} fatti`}</span>`;
+    h3.after(trk);
+    const ul = document.createElement("ul"); ul.className = "fpas";
+    ul.innerHTML = ss.map(s => `<li class="${s.dav ? "dav" : ""}"><b>${s.n}</b><span>${s.t}</span></li>`).join("");
+    trk.after(ul);
+    const dopo = document.createElement("p"); dopo.className = "fdopo";
+    dopo.innerHTML = k < chiavi.length-1 ? `Poi → <span>${LINEE[chiavi[k+1]][1]}</span>` : `Poi → <span>al giro dopo si riparte dal passo 1</span>`;
+    fc.querySelector(".fb").before(dopo);
+  });
+})();
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-pan],[data-fase],[data-tessera],[data-passo],[data-chiudi]"); if (!b) return;
   if (b.hasAttribute("data-chiudi")) return chiudiPannello();
