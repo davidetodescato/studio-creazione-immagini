@@ -92,7 +92,7 @@
 :root{
   --bg:#25211d; --panel:#332e29; --panel2:#413a33; --ink:#efe9dc; --muted:#bdb6af; --line:#544b44;
   --brief:#e8c15a; --strategia:#b892e6; --idea:#e46b9b; --testi:#7cc79c; --grafica:#f0953f; --produzione:#e9f23a; --chiusura:#d9a77a;
-  --capire:#e8c15a; --decidere:#b892e6; --scrivere:#7cc79c; --disegnare:#f0953f; --arancio:#f0953f; --consegnare:#e88fb4; --davide:#f07470; --foreplay:#f4efe6; --libere:#5fcf7a; --higgsfield:#e9f23a; --attivo:#4fe36a;
+  --capire:#e8c15a; --decidere:#b892e6; --scrivere:#7cc79c; --disegnare:#f0953f; --arancio:#f0953f; --consegnare:#e88fb4; --davide:#f07470; --controlli:#e8473d; --foreplay:#f4efe6; --libere:#5fcf7a; --higgsfield:#e9f23a; --attivo:#4fe36a;
   --f-display:"Pixelify Sans", "Courier New", monospace;
   --f-body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono:"VT323", ui-monospace, "Cascadia Mono", monospace;
@@ -130,7 +130,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--panel2);color:var(--ink)}
 .seg .lab{padding:7px 10px;font-size:12px;color:var(--muted);background:var(--bg);text-transform:uppercase;letter-spacing:.08em;align-self:center}
 
-.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .cell{background:var(--panel);padding:10px 12px;min-width:0}
 .cell .k{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
 .cell .v{font-family:var(--f-display);font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -139,6 +139,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .c-who{background:var(--lc,var(--panel));transition:background .3s}
 .c-who .k,.c-who .n{color:rgba(27,21,16,.72)}
 .c-who .v{color:#1b1510}
+.c-ck{background:var(--controlli)}
+.c-ck .k,.c-ck .n{color:rgba(27,21,16,.75)}
+.c-ck .v{color:#1b1510}
 .legenda h3{font-family:var(--f-display);font-size:18px;margin:0 0 8px;font-weight:500}
 .legl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0}
 .lgg{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:0 12px;border-left:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
@@ -188,6 +191,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cf.done{opacity:.55}
 @keyframes cfb{50%{opacity:.15}}
 .controls.basso{display:none}
+.main > .controls.basso{margin:0}
 .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0}
 
 .timeline{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
@@ -232,12 +236,6 @@ canvas{display:block;width:100%;height:auto}
 .sk.on .led{background:var(--attivo);box-shadow:0 0 6px 1px var(--attivo)}
 .side .frase{font-family:var(--f-display);font-size:16px;line-height:1.25;margin:0;color:var(--ink)}
 .side .sks{display:flex;flex-wrap:wrap;gap:4px 10px;font-family:var(--f-mono);font-size:15px}
-.luci{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:7px 10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
-.luci span{display:inline-flex;align-items:center;gap:6px}
-.luci i{display:inline-flex;gap:2px}
-.lg-mac{width:22px;height:5px;border-radius:1px;background:repeating-linear-gradient(90deg,#f6ff6a 0 3px,#9aa024 3px 5px)}
-.lg-pol{width:22px;height:5px;border-radius:1px;background:repeating-linear-gradient(90deg,#ff4a3d 0 7px,#4d86ff 7px 14px)}
-.lg-glo{width:9px;height:9px;border-radius:50%;background:#e9dcb4;box-shadow:0 0 0 1px #4a3320,0 0 5px 1px #b892e6}
 .vedi{display:flex;flex-direction:column;gap:14px;padding-block:22px 8px;border-top:3px solid #15120f;margin-top:6px}
 .vedi h2{font-family:var(--f-display);font-size:clamp(24px,3vw,32px);margin:0}
 .vedi .lead{margin:0;color:var(--muted);max-width:70ch;font-size:16px}
@@ -449,12 +447,15 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
 .card.light{background:#fffdf6;color:#1f1b17;border:3px solid #15120f;border-radius:0;box-shadow:6px 6px 0 #0f0d0b}
 .card.light .foot{color:#6b625a}
 
-@media (max-width:1040px){.main{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1040px){.main{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.board .c-ck{grid-column:1/-1}}
 .scroller,.world{position:relative}
 .hint{display:none}
 @media (max-width:640px){
   header .controls{display:none}
-  .controls.basso{display:flex}
+  .controls.basso{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+  .controls.basso .seg{display:flex;min-width:0}
+  .controls.basso .seg button{flex:1 1 0;min-width:0;padding-inline:6px}
+  .controls.basso .seg .lab{flex:0 0 auto;padding-inline:8px;font-size:11px}
   .loghead .controls.mini{display:none}
   .wrap{padding-block:14px 40px;gap:12px}
   .sub{font-size:14px}
@@ -515,9 +516,8 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
     <div class="cell c-passo" id="c-passo"><div class="k">Passo</div><div class="v" id="b-step">1</div><div class="n" id="b-stepn">Conosci il cliente</div></div>
     <div class="cell c-who" id="c-who"><div class="k">Al lavoro</div><div class="v" id="b-who">Regia</div><div class="n" id="b-whon">orchestratore</div></div>
     <div class="cell"><div class="k">Set</div><div class="v">10 creative</div><div class="n"><span class="dot" style="background:var(--foreplay)"></span>5 dal magazzino · <span class="dot" style="background:var(--libere)"></span>5 libere</div></div>
-    <div class="cell"><div class="k">Immagini</div><div class="v" id="b-img">0 / 10</div><div class="n">le nuove versioni le chiede Davide</div></div>
     <div class="cell"><div class="k">Costo</div><div class="v" id="b-cr">0,00 €</div><div class="n" id="b-crn">Higgsfield · 0,07 € a creativa</div></div>
-    <div class="cell"><div class="k">Controlli attivi</div><div class="v" id="b-ck">0 / 8</div><div class="n">script senza AI, costo zero</div></div>
+    <div class="cell c-ck"><div class="k">Controlli attivi</div><div class="v" id="b-ck">0 / 8</div><div class="n">script senza AI, costo zero</div></div>
   </section>
 
   <nav class="timeline" id="timeline" aria-label="Passi del flusso"></nav>
@@ -533,7 +533,6 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
       <span class="hint" aria-hidden="true">↔ scorri l'ufficio</span>
       <button class="stamp" id="stamp" type="button" hidden><span id="stampt">Timbra</span><small id="stampsub">testi validati</small></button>
       <button class="salta" id="salta" type="button" hidden>Salta l'inizio ›</button>
-      <p class="luci" aria-label="Cosa dicono le luci"><span><i class="lg-mac" aria-hidden="true"></i>LED giallo: la produzione lavora</span><span><i class="lg-pol" aria-hidden="true"></i>rosso e blu: la polizia controlla</span><span><i class="lg-glo" aria-hidden="true"></i>lucine sul mappamondo: l'ascolto del mercato</span></p>
     </div>
     <aside class="side" id="side" aria-live="polite"></aside>
   </div>
@@ -830,7 +829,6 @@ function follow(){
 }
 function setWho(id){ focusId = id; const p = people[id], o = OTHER[id]; $("b-who").textContent = p ? p.nome : o[0]; $("b-whon").textContent = p ? p.ruolo : (id === "motore" ? (world.engine === "higgsfield" ? "Higgsfield" : "API OpenAI") : o[1]); }
 function refreshBoard(){
-  $("b-img").textContent = `${world.frames} / 10`;
   $("b-cr").textContent = euro(world.frames * euroCreativa(world.engine));
   $("b-crn").textContent = world.engine === "higgsfield" ? `Higgsfield · ${euro(euroCreativa("higgsfield"))} a creativa` : `API OpenAI di riserva · ${euro(euroCreativa("openai"))} a creativa`;
   $("b-ck").textContent = `${robots.filter(r => r.state === "ok").length} / 8`;
@@ -1251,7 +1249,7 @@ SKILLS.forEach(n => { const e = document.createElement("span"); e.className = "s
 const skillsDi = s => ["discovery", ...(s.sk || [])];
 function syncSkills(s){ const on = skillsDi(s); SKILLS.forEach(n => skMap[n].classList.toggle("on", on.includes(n))); }
 // su telefono i comandi stanno sotto la scena
-{ const cb = document.querySelector("header .controls").cloneNode(true); cb.classList.add("basso"); cb.removeAttribute("id"); cb.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); document.querySelector(".main").after(cb); }
+{ const cb = document.querySelector("header .controls").cloneNode(true); cb.classList.add("basso"); cb.removeAttribute("id"); cb.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); document.getElementById("stage").after(cb); } // sul telefono: subito sotto la scena, prima della tessera
 // segnali di scorrimento: bordo sfumato e freccetta dove c'è altro contenuto
 function scorrevole(el, extra){
   const w = document.createElement("div"); w.className = "sxw" + (extra ? " " + extra : ""); el.before(w); w.appendChild(el);
