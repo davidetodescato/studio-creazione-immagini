@@ -328,6 +328,15 @@ body.noscroll{overflow:hidden}
 .dim{position:absolute;inset:0;pointer-events:none;transition:opacity .4s}
 .stamp{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);pointer-events:auto;background:var(--davide);color:#1d0f0f;border:0;border-radius:8px;padding:10px 16px;font-family:var(--f-display);font-size:17px;box-shadow:0 3px 0 #8f3633}
 .stamp small{display:block;font-family:var(--f-body);font-size:11px;opacity:.85}
+.stamp.via{background:var(--libere);color:#0f1d12;box-shadow:0 3px 0 #2f7a43,0 0 0 4px rgba(95,207,122,.25);animation:viapulse 1.6s ease-in-out infinite}
+@keyframes viapulse{50%{box-shadow:0 3px 0 #2f7a43,0 0 0 9px rgba(95,207,122,0)}}
+.bubble.via{background:var(--libere);color:#0f1d12}
+.bubble.via::after{border-top-color:var(--libere)}
+.salta{position:absolute;left:10px;top:10px;z-index:3;background:rgba(37,33,29,.85);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:12px}
+.salta:hover,.salta:focus-visible{color:var(--ink);border-color:var(--arancio)}
+.stage .ov .zl,.stage .ov .zs,.stage .ov .mpanel{transition:opacity .6s}
+.stage.inizio .ov .zl,.stage.inizio .ov .zs,.stage.inizio .ov .mpanel{opacity:.12}
+@media (prefers-reduced-motion:reduce){.stamp.via{animation:none}}
 
 /* il pannello di lato è un foglio di Note in pixel art: carta bianca, banda gialla in alto */
 .side{--paper:#fffdf6;--pink:#1f1b17;--pmuted:#6b625a;--pline:#e4dccf;--notes:#f6c515;
@@ -522,7 +531,8 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
       <div class="ov" id="ov"></div>
       </div></div>
       <span class="hint" aria-hidden="true">↔ scorri l'ufficio</span>
-      <button class="stamp" id="stamp" type="button" hidden>Timbra<small id="stampsub">testi validati</small></button>
+      <button class="stamp" id="stamp" type="button" hidden><span id="stampt">Timbra</span><small id="stampsub">testi validati</small></button>
+      <button class="salta" id="salta" type="button" hidden>Salta l'inizio ›</button>
       <p class="luci" aria-label="Cosa dicono le luci"><span><i class="lg-mac" aria-hidden="true"></i>LED giallo: la produzione lavora</span><span><i class="lg-pol" aria-hidden="true"></i>rosso e blu: la polizia controlla</span><span><i class="lg-glo" aria-hidden="true"></i>lucine sul mappamondo: l'ascolto del mercato</span></p>
     </div>
     <aside class="side" id="side" aria-live="polite"></aside>
@@ -762,13 +772,15 @@ const deskOf = id => { const q = PEOPLE[id], [hx,hy] = q.home, [tx,ty] = q.face 
 const visitOf = id => { const q = PEOPLE[id], [hx,hy] = q.home, [tx,ty] = q.face || [RCx,RCy], dx = tx-hx, dy = ty-hy, L = Math.hypot(dx,dy) || 1; let px = -dy/L, py = dx/L;
   const a = [hx+px*1.05, hy+py*1.05], b = [hx-px*1.05, hy-py*1.05]; return Math.abs(a[1]-8.9) <= Math.abs(b[1]-8.9) ? a : b; };
 const robots = ROBOTS.map((r,k) => Object.assign({ x:16.5+(k%2)*0.95, y:5.7+Math.floor(k/2)*0.85, state:"idle", bubble:null }, r));
+robots.forEach(r => { r.hx = r.x; r.hy = r.y; });
 const robotById = Object.fromEntries(robots.map(r => [r.id, r]));
 const SHELF = i => ({ x:1+i*1.08, y:0.05, w:1.0, d:0.5 });
 const APP = []; // la produzione: nove apprendisti al cavalletto, tre file da tre
 for (let r=0;r<3;r++) for (let c=0;c<3;c++) APP.push({ x:14.0+c*1.4, y:1.25+r*1.1, k:r*3+c });
 const GLOBO = { x:4.85, y:5.95 }; // mappamondo dell'ascolto del mercato, alle spalle dello stratega
 const LAV = { x0:3.0, x1:6.7, y:3.55 }; // la lavagna bianca dello stratega, in fondo alla stanza davanti alla libreria, larga quasi tutta la parete
-const world = { lav:0, lavT:null, globo:false, archOpen:false, boardFlash:0, engine:"higgsfield", machineRun:false, frames:0, credits:0, davLit:false };
+const PORTA = { x:10.4 }; // l'ingresso della bottega, sul muretto davanti
+const world = { luceT:null, lav:0, lavT:null, globo:false, archOpen:false, boardFlash:0, engine:"higgsfield", machineRun:false, frames:0, credits:0, davLit:false };
 let particles = [];
 
 /* ---------- motore del tempo (pausa, velocità, salti) ---------- */
@@ -778,9 +790,11 @@ let waiters = [];
 function sleep(ms){ return new Promise((res, rej) => waiters.push({ left:ms, res, rej })); }
 function walk(p, pts){ return new Promise((res, rej) => { p.path = pts.map(([x,y]) => ({x,y})); p.arr = { res, rej }; }); }
 function fly(from, to, col){ return new Promise((res, rej) => particles.push({ from, to, col, t:0, res, rej })); }
-let stampWait = null;
+let stampWait = null, movers = [];
+function muovi(o, pts, v){ o.walking = true; return new Promise((res, rej) => movers.push({ o, pts:pts.map(p => [...p]), v, res, rej })); }
 function cancelAll(){
   RUN++;
+  movers.forEach(m => { m.o.walking = false; m.rej(CANCEL); }); movers = [];
   waiters.forEach(w => w.rej(CANCEL)); waiters = [];
   Object.values(people).forEach(p => { if (p.arr) p.arr.rej(CANCEL); p.arr = null; p.path = []; });
   particles.forEach(pt => pt.rej(CANCEL)); particles = [];
@@ -798,7 +812,7 @@ function log(text, cls=""){
   while (logEl.children.length > 80) logEl.firstChild.remove();
   logEl.scrollTop = logEl.scrollHeight;
 }
-function say(who, text, ms=1800){ who.bubble = { text, until: NOW + ms }; }
+function say(who, text, ms=1800, verde=false){ who.bubble = { text, until: NOW + ms, verde }; }
 const $ = id => document.getElementById(id);
 const OTHER = { officina:["Polizia dei contenuti","script senza AI"], motore:["Produzione","GPT Image 2.6"] };
 /* sul telefono l'ufficio si scorre di lato e la vista segue chi sta lavorando */
@@ -919,7 +933,7 @@ async function davideStop(what, verdict, sub){
   say(people.davide, n10 ? "Controllo testi e idee nel PDF" : "Guardo il set nella cartella", 4200);
   log(n10 ? "Davide controlla testi e idee nel PDF, in due sezioni" : "Davide guarda il set nella cartella output/W49/W49-v1", "stop");
   log(`STOP · l'ufficio aspetta Davide: ${what}`, "stop");
-  const st = $("stamp"); $("stampsub").textContent = sub; st.hidden = false;
+  const st = $("stamp"); st.classList.remove("via"); $("stampt").textContent = "Timbra"; $("stampsub").textContent = sub; st.hidden = false;
   const pr = new Promise((res, rej) => { stampWait = { res, rej }; });
   tickTodo(1150, () => !stampWait).then(() => sleep(1400)).then(() => doStamp(), () => {});
   await pr;
@@ -931,21 +945,76 @@ async function davideStop(what, verdict, sub){
   fromDavide().catch(() => {});
   await sleep(500);
 }
+const D_FUORI = [PORTA.x,15.1], D_DENTRO = [PORTA.x,13.3];
+let saltaInizio = false;
+function percorsoDentro(h){ // dalla porta al proprio posto, passando dai corridoi
+  if (h[0] > 13 && h[1] < 4.7) return [D_DENTRO,[PORTA.x,CORR],[12.4,CORR],[12.4,4.75],[13.6,4.75],[13.6,4.1],h];      // produzione
+  if (h[0] > 12.9) return [D_DENTRO,[PORTA.x,CORR],[12.4,CORR],[12.4,h[1]],h];                                       // polizia
+  if (h[1] > 9.3) return [D_DENTRO,[9.0,13.3],[9.0,h[1]],h];                                                         // reparto creativo
+  if (h[0] < 1.7) return [D_DENTRO,[PORTA.x,CORR],[2.2,CORR],[2.2,5.6],[0.95,5.6],h];                                // archivista nella nicchia
+  return [D_DENTRO,[PORTA.x,CORR],[h[0],CORR],h];                                                                    // strategia
+}
+async function inizio(){
+  const stage = $("stage"), salta = saltaInizio || RM; saltaInizio = false;
+  setWho("davide");
+  if (!salta){
+    stage.classList.add("inizio"); $("salta").hidden = false;
+    for (const p of Object.values(people)) p.fuori = true;
+    robots.forEach(r => r.fuori = true); APP.forEach(a => a.fuori = true);
+    world.luceT = -1;
+    log("La bottega è chiusa: le luci sono spente", "s");
+    await sleep(3000);
+    world.luceT = NOW; log("Si accendono le luci", "s");
+    await sleep(500);
+    const dv = people.davide; dv.fuori = false; [dv.x,dv.y] = D_FUORI;
+    log("Arriva Davide", "stop");
+    const arrivo = walk(dv, [D_DENTRO,[PORTA.x,12.6],[13.2,12.6],DAV_IN,PEOPLE.davide.home]);
+    await sleep(2000);
+    world.davLit = true; showDim(true);
+    log("Entrano gli apprendisti, uno dietro l'altro", "s");
+    const fila = [];
+    const ordine = ["regia","scout","ascolto","stratega","ad","copy","designer","italiano"];
+    const entra = async (o, h, comePersona) => {
+      o.fuori = false;
+      if (comePersona){ [o.x,o.y] = D_FUORI; o.vel = 2.2; const pts = o.id === "regia" ? [D_DENTRO,[PORTA.x,CORR],EXIT,STAIR_TOP,h] : percorsoDentro(h); fila.push(walk(o, pts).then(() => { o.vel = 1; })); }
+      else fila.push(muovi(o, [D_FUORI, ...percorsoDentro(h)], 2.2));
+      await sleep(115);
+    };
+    for (const id of ordine) await entra(people[id], PEOPLE[id].home, true);
+    for (const r of robots){ r.x = D_FUORI[0]; r.y = D_FUORI[1]; await entra(r, [r.hx,r.hy], false); }
+    for (const a of APP){ a.cur = { x:D_FUORI[0], y:D_FUORI[1] }; a.fuori = false; await entra(a.cur, [a.x,a.y], false); }
+    await Promise.all([arrivo, ...fila]);
+    APP.forEach(a => a.cur = null);
+    $("salta").hidden = true;
+  }
+  stage.classList.remove("inizio");
+  // lo stop verde: Davide chiede il set e aspetta di dare il via
+  world.davLit = true; showDim(true);
+  people.davide.bubble = { text:"Ho bisogno di un refresh di 10 creative per Black Friday", until:Infinity, verde:true };
+  log("Davide: «Ho bisogno di un refresh di 10 creative per Black Friday»", "stop");
+  log("STOP · l'ufficio aspetta il via di Davide", "stop");
+  const st = $("stamp"); st.classList.add("via"); $("stampt").textContent = "Via"; $("stampsub").textContent = "Davide fa partire il lavoro"; st.hidden = false;
+  const pr = new Promise((res, rej) => { stampWait = { res, rej }; });
+  tickTodo(1000, () => !stampWait).catch(() => {});
+  await pr;
+  todoAll();
+  st.hidden = true; st.classList.remove("via"); $("stampt").textContent = "Timbra";
+  showDim(false); world.davLit = false;
+  if (paused){ paused = false; syncPlay(); }
+  say(people.davide, "Via!", 1400, true);
+  log("Davide dà il via: si parte", "stop");
+  say(R(), "Ricevuto: parto io", 1600);
+  await sleep(900);
+}
+$("salta").addEventListener("click", () => { saltaInizio = true; logEl.innerHTML = ""; jumpTo(0); });
 function doStamp(){ if (stampWait){ const s = stampWait; stampWait = null; s.res(); } }
 $("stamp").addEventListener("click", doStamp);
 
 /* ---------- i passi (dalla skill discovery) ---------- */
 const STEPS = [
-  { n:"1", f:"brief", rep:"Davide", t:"Davide chiede un refresh", fr:"Procedi con un refresh di 10 creative del progetto Black Friday", chi:"Davide", cosa:"Davide scrive in chat cosa vuole: cliente, progetto, quante creative, se è un lancio o un refresh. Il lavoro parte da qui.", entra:"la richiesta di Davide", esce:"la richiesta, alla lettera",
+  { n:"1", f:"brief", rep:"Davide", t:"Davide chiede il set e dà il via", fr:"Ho bisogno di un refresh di 10 creative per Black Friday", chi:"Davide", cosa:"Davide arriva per primo e apre la bottega. Scrive in chat cosa vuole: cliente, progetto, quante creative, se è un lancio o un refresh. Niente si muove finché non dà il via.", entra:"la richiesta di Davide", esce:"la richiesta, alla lettera, e il via",
     todo:[{t:"Scrive in chat cliente, progetto e se è un lancio o un refresh"},{t:"Incolla il link della landing e i documenti nuovi del cliente"},{t:"Dice quante creative vuole: 10"}],
-    run: async () => {
-      setWho("davide");
-      say(people.davide, "Procedi con un refresh di 10 creative del progetto Black Friday", 3800);
-      log("Davide: «Procedi con un refresh di 10 creative del progetto Black Friday»", "stop");
-      await tickTodo(900);
-      say(R(), "Ricevuto: parto io", 1600);
-      await sleep(900);
-    } },
+    run: async () => { await inizio();     } },
   { n:"2", f:"brief", rep:"Regia", t:"Regia riprende da dove era rimasta", fr:"Dove eravamo rimasti su Black Friday?", chi:"Regia, Davide e uno script", cosa:"La Regia legge lo stato del set, apre il cassetto del cliente, chiede a Davide com'è andato il giro prima e rilegge la landing. Poi scrive il brief in quattro parti: di chi parliamo, stato del set, tipo di refresh, cosa colpire.", entra:"STATO.md · _cliente.md · _progetto.md · landing · esiti", esce:"0-brief.md · 0-esiti.md",
     todo:[{t:"Apre Gestione inserzioni di Meta sul giro prima"},{t:"Per ogni creativa dice se ha vinto, perso o non ha speso"},{t:"Aggiunge il perché quando lo sa: la Regia lo copia alla lettera"}],
     run: async () => {
@@ -1120,7 +1189,11 @@ const idx = n => STEPS.findIndex(s => s.n === n);
 /* ---------- regia del replay ---------- */
 function resetTo(i){
   cancelAll();
-  for (const p of Object.values(people)){ [p.x,p.y] = p.home; p.carry = false; p.working = false; p.bubble = null; }
+  for (const p of Object.values(people)){ [p.x,p.y] = p.home; p.carry = false; p.working = false; p.bubble = null; p.fuori = false; p.vel = 1; }
+  robots.forEach(r => { r.x = r.hx; r.y = r.hy; r.fuori = false; r.walking = false; });
+  APP.forEach(a => { a.cur = null; a.fuori = false; });
+  world.luceT = null; $("stage").classList.remove("inizio"); $("salta").hidden = true;
+  $("stamp").classList.remove("via"); $("stampt").textContent = "Timbra";
   robots.forEach(r => { r.state = idx(ROBOT_STEP[r.id]) < i ? "ok" : "idle"; r.bubble = null; });
   world.archOpen = i > 0; world.globo = false; world.lav = i > 3 ? 1 : 0; world.lavT = null; world.boardFlash = 0; world.machineRun = false; world.davLit = false; showDim(false); $("stamp").hidden = true;
   world.frames = i > idx("12") ? 10 : 0;
@@ -1293,7 +1366,8 @@ function syncBubbles(){
     let el = bubbleEls.get(a);
     const live = a.bubble && a.bubble.until > NOW;
     if (!live){ if (el){ el.remove(); bubbleEls.delete(a); } continue; }
-    if (!el){ el = document.createElement("div"); el.className = "bubble" + (a.id === "davide" ? " dav" : ""); ov.appendChild(el); bubbleEls.set(a, el); }
+    if (!el){ el = document.createElement("div"); ov.appendChild(el); bubbleEls.set(a, el); }
+    const cls = "bubble" + (a.bubble.verde ? " via" : a.id === "davide" ? " dav" : ""); if (el.className !== cls) el.className = cls;
     if (el.textContent !== a.bubble.text) el.textContent = a.bubble.text;
     const p = P(a.x, a.y, (a.nome && !a.cosa ? (a.id === "stratega" ? 42 : (a.id === "regia" ? 40 : 32)) : 22) + zAt(a.x, a.y));
     el.style.left = (p.x/W*100) + "%"; el.style.top = (p.y/H*100) + "%";
@@ -1577,6 +1651,7 @@ function drawDesk(id){
   if (id === "davide"){ box(cx+0.3,cy-0.12,0.3,0.25,4,"#f07470",H); }
 }
 function drawPerson(p){ // Davide è l'unico umano; tutti gli altri sono i suoi apprendisti: elfi dalla pelle verde, a quadretti
+  if (p.fuori) return;
   const s = P(p.x, p.y, zAt(p.x, p.y));
   const u = SC;   // grandezza di un quadretto, in pixel reali: uguale per tutti
   const walking = p.path.length > 0, t = NOW/1000;
@@ -1635,8 +1710,9 @@ function drawElfo(px, p, walking, t, blink, polizia){ // gli apprendisti: elfi d
   if (!polizia) px(6,-15,2,2,p.col || E.bianco);
 }
 function drawRobot(r){ // la polizia dei contenuti: elfi anche loro, con bandoliera, paletta e pompon lampeggiante
+  if (r.fuori) return;
   const s = P(r.x,r.y), run = r.state === "run", ok = r.state === "ok", u = SC;
-  const fl = Math.floor(NOW/130)%2, bob = run ? Math.floor(NOW/110)%2 : 0;
+  const fl = Math.floor(NOW/130)%2, bob = run || r.walking ? Math.floor(NOW/110)%2 : 0;
   g.fillStyle = "rgba(25,14,6,.32)"; g.beginPath(); g.ellipse(s.x, s.y, 4.6, 1.7, 0, 0, 7); g.fill();
   if (run){ const c = P(r.x, r.y, 21); const gl = g.createRadialGradient(c.x,c.y,0,c.x,c.y,13); gl.addColorStop(0, fl ? "rgba(255,59,48,.55)" : "rgba(47,107,255,.55)"); gl.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.arc(c.x,c.y,13,0,7); g.fill(); }
   g.save(); g.setTransform(1,0,0,1,0,0);
@@ -1680,12 +1756,13 @@ function drawCavalletto(a){ // il cavalletto con la tela, accanto all'apprendist
   }
 }
 function drawApprendista(a){ // gli apprendisti della produzione: elfi col pennello, uno per tela
-  const s = P(a.x,a.y), u = SC, lavora = world.machineRun && !(world.frames > a.k);
+  if (a.fuori) return;
+  const c = a.cur || a, s = P(c.x,c.y), u = SC, lavora = world.machineRun && !(world.frames > a.k);
   g.fillStyle = "rgba(25,14,6,.32)"; g.beginPath(); g.ellipse(s.x,s.y,4.6,1.7,0,0,7); g.fill();
   g.save(); g.setTransform(1,0,0,1,0,0);
   const bob = lavora ? Math.floor(NOW/170 + a.k)%2 : 0, ox = Math.round(s.x*SC), oy = Math.round(s.y*SC) - bob*u;
   const px = (x,y,w,h,c) => { g.fillStyle = c; g.fillRect(ox + x*u, oy + y*u, w*u, h*u); };
-  drawElfo(px, { col:"#e9f23a", working:lavora }, false, NOW/1000 + a.k, (Math.floor(NOW/90) + a.k*13) % 46 === 0);
+  drawElfo(px, { col:"#e9f23a", working:lavora }, !!(a.cur && a.cur.walking), NOW/1000 + a.k, (Math.floor(NOW/90) + a.k*13) % 46 === 0);
   const arm = lavora ? Math.floor(NOW/150 + a.k)%2 : 0;
   px(4,-10-arm,1,4,"#6e4222"); px(4,-11-arm,1,1, lavora ? TINTE[a.k] : "#d8c8a8");
   g.restore();
@@ -1825,7 +1902,7 @@ function render(){
   for (let j=0.1;j<4.6;j+=0.75){ const e = Math.min(4.6,j+0.75), o = ledP; ledP += 4; add(13.1+(j+e)/2-0.1, () => nastro(13.1,j,13.1,e), true); add(13.1+(j+e)/2-0.05, () => ledMacchina(13.1,j,13.1,e,o)); }
   for (let i=14.3;i<18;i+=0.75){ const e = Math.min(18,i+0.75), o = ledP; ledP += 4; add((i+e)/2+4.6-0.2, () => nastro(i,4.6,e,4.6), true); add((i+e)/2+4.6-0.15, () => ledMacchina(i,4.6,e,4.6,o)); }
   [[13.1,0.15],[13.1,2.35],[13.1,4.6],[14.3,4.6],[16.15,4.6],[17.95,4.6]].forEach(([x,y],k) => add(x+y+0.15, () => palettoGiallo(x,y,k)));
-  APP.forEach(a => { add(a.x+a.y-0.16, () => drawCavalletto(a)); add(a.x+a.y, () => drawApprendista(a)); });
+  APP.forEach(a => { add(a.x+a.y-0.16, () => drawCavalletto(a)); const c = a.cur || a; add(c.x+c.y, () => drawApprendista(a)); });
   add(27.2, fatine);
   add(GLOBO.x+GLOBO.y+0.1, drawGlobo);
   // studio di Davide: pedana rialzata nel suo angolo, con le scale verso la sala
@@ -1845,6 +1922,12 @@ function render(){
   ["stratega","ad","copy","designer","italiano","davide"].forEach(id => { const d = deskOf(id); add(d.x+d.w/2+d.y+d.d/2, () => drawDesk(id)); });
   // la lavagna dello Stratega, alla sua sinistra: una penna volante la scrive mentre lui decide
   add(LAV.x0+LAV.y+1.2, drawLavagna);
+  // l'ingresso della bottega: muretto davanti con un solo varco, in mezzo alle due piante tonde
+  add(PORTA.x-0.8+13.9, () => lowWall(9.35,14,PORTA.x-0.55,14,7,"#cdb894"), true);
+  add(PORTA.x+0.9+13.9, () => lowWall(PORTA.x+0.55,14,11.5,14,7,"#cdb894"), true);
+  add(PORTA.x+13.2, () => { quad(PORTA.x-0.55,13.78,PORTA.x+0.55,14.12,"#bfb3a0"); quad(PORTA.x-0.48,13.82,PORTA.x+0.48,14.08,"#d8ccb6"); quad(PORTA.x-0.38,13.05,PORTA.x+0.38,13.62,"#7a4a2e"); quad(PORTA.x-0.3,13.12,PORTA.x+0.3,13.55,"#a5603a"); }, true);
+  add(PORTA.x-0.55+14.0+0.3, () => column(PORTA.x-0.62,14,15,"#d8c8a8")); add(PORTA.x+0.62+14.0+0.3, () => column(PORTA.x+0.62,14,15,"#d8c8a8"));
+  add(PORTA.x+0.62+14.0+0.4, () => { box(PORTA.x-0.8,13.82,1.6,0.36,3,"#d8c8a8",17.5); box(PORTA.x-0.2,13.8,0.4,0.04,1.6,"#b48a3c",18.2); }); // l'architrave di pietra con la chiave d'oro
   add(0.9+14.0, () => plant(0.5,13.4)); add(9.0+13.6, () => plant(8.9,13.4)); add(8.9+3.2, () => plant(8.75,3.0)); add(12.0+13.7, () => plant(11.9,13.5));
   Object.values(people).forEach(p => add(p.x+p.y, () => drawPerson(p)));
   if (!FONDO) costruisciFondo(fermi);
@@ -1862,6 +1945,15 @@ function render(){
     g.fillStyle = "#d8c8a8"; g.fillRect(-2.6,-.6,4.6,.7); g.fillRect(-2.6,1.2,3.6,.7);
     g.restore();
   }
+  const buio = buioOra(); // la bottega al buio prima che arrivi Davide; le luci si accendono a scatti, come lampade una dopo l'altra
+  if (buio > 0){ g.fillStyle = `rgba(10,8,7,${buio.toFixed(3)})`; g.fillRect(0,0,W,H); }
+}
+function buioOra(){
+  if (world.luceT === null) return 0;
+  if (world.luceT === -1) return .86;
+  const t = NOW - world.luceT, tappe = [[0,.86],[90,.6],[180,.78],[300,.5],[420,.6],[560,.3],[720,.12],[900,0]];
+  if (t >= 900){ world.luceT = null; return 0; }
+  let v = .86; for (const [ms,a] of tappe) if (t >= ms) v = a; return v;
 }
 
 
@@ -1872,7 +1964,7 @@ function update(dt){
   if (waiters.length){ const done = []; waiters.forEach(w => { w.left -= k; if (w.left <= 0) done.push(w); }); waiters = waiters.filter(w => !done.includes(w)); done.forEach(w => w.res()); }
   for (const p of Object.values(people)){
     if (!p.path.length) continue;
-    let step = k*0.0034;
+    let step = k*0.0034*(p.vel || 1);
     while (step > 0 && p.path.length){
       const tg = p.path[0], dx = tg.x-p.x, dy = tg.y-p.y, dist = Math.hypot(dx,dy);
       if (dist <= step){ p.x = tg.x; p.y = tg.y; p.path.shift(); step -= dist; }
@@ -1880,6 +1972,12 @@ function update(dt){
     }
     if (!p.path.length && p.arr){ const a = p.arr; p.arr = null; a.res(); }
   }
+  if (movers.length){ const done = [];
+    for (const m of movers){ let step = k*0.0034*m.v; const o = m.o;
+      while (step > 0 && m.pts.length){ const [tx,ty] = m.pts[0], dx = tx-o.x, dy = ty-o.y, dist = Math.hypot(dx,dy);
+        if (dist <= step){ o.x = tx; o.y = ty; m.pts.shift(); step -= dist; } else { o.x += dx/dist*step; o.y += dy/dist*step; step = 0; } }
+      if (!m.pts.length) done.push(m); }
+    movers = movers.filter(m => !done.includes(m)); done.forEach(m => { m.o.walking = false; m.res(); }); }
   if (particles.length){ const done = []; particles.forEach(pt => { pt.t += k/850; if (pt.t >= 1) done.push(pt); }); particles = particles.filter(pt => !done.includes(pt)); done.forEach(pt => pt.res()); }
 }
 let last = performance.now();
