@@ -689,11 +689,11 @@ const ROBOTS = [
 const PEOPLE = { // face: verso chi guarda il banco (di norma la Regia; copywriter e designer guardano l'art director, il loro capo)
   regia:   { nome:"Regia", ruolo:"orchestratore", col:"#e88fb4", home:[10.0,6.5] },
   scout:   { nome:"Archivista design", ruolo:"script", col:"#f4efe6", home:[0.95,6.3], nodesk:true },
-  ascolto: { nome:"Ascolto del mercato", ruolo:"Sonnet", col:"#e8c15a", home:[4.45,6.35], nodesk:true }, // ascolta il mondo dal mappamondo, non da una scrivania
-  stratega:{ nome:"Stratega", ruolo:"Fable", col:"#9b7fd8", home:[6.4,6.2] },
-  ad:      { nome:"Art director", ruolo:"capo · Opus", col:"#e46b9b", home:[1.25,11.5], face:[6,11.5], obj:"lampadina" }, // in cima al triangolo, verso la sala
-  copy:    { nome:"Copywriter", ruolo:"Opus", col:"#7cc79c", home:[4.6,12.65], obj:"macchina", face:[1.25,11.5] },
-  designer:{ nome:"Designer", ruolo:"Opus", col:"#f0953f", home:[4.6,10.35], obj:"tavolo", face:[1.25,11.5] },
+  ascolto: { nome:"Ascolto del mercato", ruolo:"Sonnet", col:"#e8c15a", home:[4.0,6.6], nodesk:true }, // ascolta il mondo dal mappamondo, non da una scrivania
+  stratega:{ nome:"Stratega", ruolo:"Fable", col:"#9b7fd8", home:[6.1,6.15] },
+  ad:      { nome:"Art director", ruolo:"capo · Opus", col:"#e46b9b", home:[1.35,11.4], face:[6,11.4], obj:"lampadina" }, // in cima al triangolo, verso la sala
+  copy:    { nome:"Copywriter", ruolo:"Opus", col:"#7cc79c", home:[5.2,13.05], obj:"macchina", face:[1.35,11.4] },
+  designer:{ nome:"Designer", ruolo:"Opus", col:"#f0953f", home:[5.2,9.85], obj:"tavolo", face:[1.35,11.4] },
   italiano:{ nome:"Controllo italiano", ruolo:"Sonnet", col:"#e8c94a", home:[14.4,7.6], obj:"vocabolario" },
   davide:  { nome:"Davide", ruolo:"decide", col:"#f07470", home:[16.5,12.0], face:[10.5,14.2], shirt:"#f07470", hair:"#3a2a20", skin:"#eec29c" },
 };
@@ -766,8 +766,8 @@ const robotById = Object.fromEntries(robots.map(r => [r.id, r]));
 const SHELF = i => ({ x:1+i*1.08, y:0.05, w:1.0, d:0.5 });
 const APP = []; // la produzione: nove apprendisti al cavalletto, tre file da tre
 for (let r=0;r<3;r++) for (let c=0;c<3;c++) APP.push({ x:14.0+c*1.4, y:1.25+r*1.1, k:r*3+c });
-const GLOBO = { x:5.3, y:6.05 }; // mappamondo dell'ascolto del mercato, alle spalle dello stratega
-const LAV = { x0:2.6, x1:5.5, y:7.75 }; // la lavagna bianca dello stratega, alla sua sinistra, larga quasi tutta la riga
+const GLOBO = { x:4.85, y:5.95 }; // mappamondo dell'ascolto del mercato, alle spalle dello stratega
+const LAV = { x0:3.0, x1:6.7, y:3.55 }; // la lavagna bianca dello stratega, in fondo alla stanza davanti alla libreria, larga quasi tutta la parete
 const world = { lav:0, lavT:null, globo:false, archOpen:false, boardFlash:0, engine:"higgsfield", machineRun:false, frames:0, credits:0, davLit:false };
 let particles = [];
 
@@ -1252,10 +1252,10 @@ const LABELS = [
   ["officina","Polizia dei contenuti",P(15.6,5.3,34),"#e8c94a"],
   ["motore","Produzione",P(18,3.1,28),"#e9f23a"],
   ["davide","Davide",P(16.6,12.8,53),"#f07470"],["foreplay","Magazzino winner",P(0,5.0,56),"#f4efe6"],
-  ["regia","Regia",P(10.0,6.5,48),"#e88fb4"],
-  ["scout", PEOPLE.scout.nome, P(0.95,6.3,46), PEOPLE.scout.col], ["ascolto", PEOPLE.ascolto.nome, P(3.9,5.0,30), PEOPLE.ascolto.col],
-  ["stratega", PEOPLE.stratega.nome, P(7.6,6.3,24), PEOPLE.stratega.col],
-  ["designer", PEOPLE.designer.nome, P(6.2,11.0,12), PEOPLE.designer.col],
+  ["regia","Regia",P(10.6,6.2,48),"#e88fb4"],
+  ["scout", PEOPLE.scout.nome, P(0.95,6.3,46), PEOPLE.scout.col], ["ascolto", PEOPLE.ascolto.nome, P(2.3,7.7,6), PEOPLE.ascolto.col],
+  ["stratega", PEOPLE.stratega.nome, P(7.3,6.1,24), PEOPLE.stratega.col],
+  ["designer", PEOPLE.designer.nome, P(6.9,10.6,0), PEOPLE.designer.col],
   ...["ad","copy","italiano"].map(id => [id, PEOPLE[id].nome, P(PEOPLE[id].home[0]+0.1, PEOPLE[id].home[1]+0.7, 30), PEOPLE[id].col]),
 ];
 LABELS.forEach(([id,t,p,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "zl"; b.style.cssText = pct(p); b.style.setProperty("--c", c); b.innerHTML = `<i></i>${t}`; b.addEventListener("click", () => openCard(id)); ov.appendChild(b); });
@@ -1845,7 +1845,7 @@ function render(){
   ["stratega","ad","copy","designer","italiano","davide"].forEach(id => { const d = deskOf(id); add(d.x+d.w/2+d.y+d.d/2, () => drawDesk(id)); });
   // la lavagna dello Stratega, alla sua sinistra: una penna volante la scrive mentre lui decide
   add(LAV.x0+LAV.y+1.2, drawLavagna);
-  add(0.9+14.0, () => plant(0.5,13.4)); add(9.0+13.6, () => plant(8.9,13.4)); add(8.9+3.2, () => plant(8.75,3.0)); add(12.0+13.7, () => plant(11.9,13.5)); add(5.3+9.0, () => plant(5.3,8.75));
+  add(0.9+14.0, () => plant(0.5,13.4)); add(9.0+13.6, () => plant(8.9,13.4)); add(8.9+3.2, () => plant(8.75,3.0)); add(12.0+13.7, () => plant(11.9,13.5));
   Object.values(people).forEach(p => add(p.x+p.y, () => drawPerson(p)));
   if (!FONDO) costruisciFondo(fermi);
   drawFloorWalls();
