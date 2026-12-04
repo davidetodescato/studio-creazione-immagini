@@ -103,7 +103,18 @@ body{color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
 .wrap{max-width:1320px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
 h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1;margin:0;letter-spacing:.5px;text-wrap:balance}
-.sub{color:var(--muted);margin:6px 0 0;max-width:62ch}
+.sub{color:var(--muted);margin:10px 0 0;max-width:70ch;font-size:15.5px;line-height:1.55}
+header > div:first-child{display:flex;flex-direction:column;min-width:0;flex:1 1 560px}
+.occhiello{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font-family:var(--f-mono);font-size:16px;letter-spacing:.04em;color:var(--arancio)}
+.occhiello .dot{width:8px;height:8px;background:var(--attivo);box-shadow:0 0 6px var(--attivo);border-radius:1px;animation:vivo 1.6s steps(2) infinite}
+@keyframes vivo{50%{opacity:.35}}
+.apertura{margin:14px 0 0;max-width:46ch;font-family:var(--f-body);font-size:clamp(18px,2vw,22px);line-height:1.4;font-weight:600;color:var(--ink);text-wrap:pretty}
+.apertura b{color:var(--arancio)}
+.numeri{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.numeri li{display:flex;align-items:baseline;gap:8px;padding:8px 14px 9px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;box-shadow:0 3px 0 #15120f}
+.numeri b{font-family:var(--f-display);font-size:28px;line-height:1;color:var(--c)}
+.numeri span{font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.occhiello .dot{animation:none}}
 .sub b{color:var(--ink)}
 h1 .acc{color:var(--arancio)}
 .sub b{box-shadow:inset 0 -.38em 0 rgba(240,149,63,.28)}
@@ -221,6 +232,12 @@ canvas{display:block;width:100%;height:auto}
 .sk.on .led{background:var(--attivo);box-shadow:0 0 6px 1px var(--attivo)}
 .side .frase{font-family:var(--f-display);font-size:16px;line-height:1.25;margin:0;color:var(--ink)}
 .side .sks{display:flex;flex-wrap:wrap;gap:4px 10px;font-family:var(--f-mono);font-size:15px}
+.luci{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:7px 10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.luci span{display:inline-flex;align-items:center;gap:6px}
+.luci i{display:inline-flex;gap:2px}
+.lg-mac{width:22px;height:5px;border-radius:1px;background:repeating-linear-gradient(90deg,#f6ff6a 0 3px,#9aa024 3px 5px)}
+.lg-pol{width:22px;height:5px;border-radius:1px;background:repeating-linear-gradient(90deg,#ff4a3d 0 7px,#4d86ff 7px 14px)}
+.lg-glo{width:9px;height:9px;border-radius:50%;background:#e9dcb4;box-shadow:0 0 0 1px #4a3320,0 0 5px 1px #b892e6}
 .vedi{display:flex;flex-direction:column;gap:14px;padding-block:22px 8px;border-top:3px solid #15120f;margin-top:6px}
 .vedi h2{font-family:var(--f-display);font-size:clamp(24px,3vw,32px);margin:0}
 .vedi .lead{margin:0;color:var(--muted);max-width:70ch;font-size:16px}
@@ -230,17 +247,17 @@ canvas{display:block;width:100%;height:auto}
 .aprib:hover{border-color:var(--arancio)}
 .aprib:focus-visible,.dr-x:focus-visible{outline:2px solid var(--arancio);outline-offset:2px}
 .fasi{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:dense;gap:14px;perspective:900px}
-.fasi li{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;padding:16px 16px 14px;border-radius:14px;
+.fasi > li{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;padding:16px 16px 14px;border-radius:14px;
   background:linear-gradient(160deg,color-mix(in srgb,var(--c) 13%,var(--panel)) 0,var(--panel) 55%);
   border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));
   box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 4px 0 #15120f,0 8px 18px rgba(0,0,0,.25);
   transition:transform .28s cubic-bezier(.2,.9,.3,1.25),box-shadow .28s ease,border-color .28s ease}
-.fasi li::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px);background-size:8px 8px;opacity:.8}
+.fasi > li::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px);background-size:8px 8px;opacity:.3}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .fasi li:hover,.fasi li:focus-within{transform:translateY(-8px) scale(1.025) rotateX(2deg);z-index:2;border-color:var(--c);
+  .fasi > li:hover,.fasi > li:focus-within{transform:translateY(-8px) scale(1.025) rotateX(2deg);z-index:2;border-color:var(--c);
     box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 0 #15120f,0 26px 40px rgba(0,0,0,.45),0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
-  .fasi li:hover .fn{transform:translateY(-2px) rotate(-4deg)}
-  .fasi li:hover .trk i.qui{animation:qui .9s steps(2) infinite}
+  .fasi > li:hover .fn{transform:translateY(-2px) rotate(-4deg)}
+  .fasi > li:hover .trk i.qui{animation:qui .9s steps(2) infinite}
 }
 @keyframes qui{50%{filter:brightness(1.5)}}
 .fasi .l1{grid-column:span 5}.fasi .l2{grid-column:span 7}
@@ -258,9 +275,15 @@ canvas{display:block;width:100%;height:auto}
 .trk i.dav::after{content:"";position:absolute;top:-4px;left:50%;width:4px;height:4px;margin-left:-2px;background:var(--davide);border-radius:1px}
 .trk .tk{margin-left:6px;font-family:var(--f-mono);font-size:14px;color:var(--muted)}
 .fpas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
-.fpas li{all:unset;display:flex;gap:8px;align-items:baseline;font-size:13.5px;line-height:1.3}
-.fpas li b{flex:0 0 22px;font-family:var(--f-mono);font-size:15px;color:var(--c)}
-.fpas li.dav b{color:var(--davide)}
+.fpas li{all:unset;display:block}
+.fpas button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:8px;align-items:baseline;padding:3px 6px;margin:0 -6px;border-radius:4px;font-size:13.5px;line-height:1.3;color:var(--ink);cursor:pointer}
+.fpas button b{flex:0 0 22px;font-family:var(--f-mono);font-size:15px;color:var(--c)}
+.fpas li.dav button b{color:var(--davide)}
+.fpas button em{margin-left:auto;font-style:normal;font-family:var(--f-mono);font-size:13px;color:var(--arancio);opacity:0;transition:opacity .2s;white-space:nowrap}
+.fpas button:hover,.fpas button:focus-visible{background:rgba(255,255,255,.06)}
+.fpas button:hover em,.fpas button:focus-visible em{opacity:1}
+.fpas button:focus-visible{outline:2px solid var(--arancio);outline-offset:1px}
+@media (hover:none){.fpas button em{opacity:.8}}
 .fasi .fdopo{font-family:var(--f-mono);font-size:14px;color:var(--muted);margin:0}
 .fasi .fdopo span{color:var(--ink)}
 .fc{display:flex;flex-direction:column;gap:8px;flex:1}
@@ -271,7 +294,7 @@ canvas{display:block;width:100%;height:auto}
 .fc dd{margin:0}
 .fb{display:flex;flex-direction:column;gap:6px;margin-top:auto}
 .fb .aprib{font-size:13.5px}
-@media (max-width:1100px){.fasi{grid-template-columns:repeat(2,minmax(0,1fr))}.fasi li{grid-column:span 1!important;grid-row:auto!important}.fasi .l7{grid-column:1/-1!important}}
+@media (max-width:1100px){.fasi{grid-template-columns:repeat(2,minmax(0,1fr))}.fasi > li{grid-column:span 1!important;grid-row:auto!important}.fasi .l7{grid-column:1/-1!important}}
 @media (max-width:640px){.fasi{grid-template-columns:minmax(0,1fr)}}
 .drawer{position:fixed;inset:0;z-index:50}
 .dr-bg{position:absolute;inset:0;background:rgba(10,8,6,.55)}
@@ -426,6 +449,8 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
   .loghead .controls.mini{display:none}
   .wrap{padding-block:14px 40px;gap:12px}
   .sub{font-size:14px}
+  .apertura{font-size:17px}
+  .numeri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.numeri li{flex-direction:column;gap:3px;padding:7px 9px}.numeri b{font-size:22px}.numeri span{font-size:12px;line-height:1.25}
   .btn,.seg button{min-height:40px;padding:9px 12px}
   .seg .lab{padding:9px 8px}
   .board{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -450,8 +475,15 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
 <div class="wrap">
   <header>
     <div>
+      <p class="occhiello"><span class="dot" aria-hidden="true"></span>Simulazione dal vivo · Meta Ads</p>
       <h1>Studio <span class="acc">Creazione Immagini</span></h1>
-      <p class="sub">Qui si vede come lo Studio crea un <b>set di immagini pubblicitarie per Meta</b>, dal brief del cliente al set finito. <b>Davide decide in due momenti</b>: approva testi e idee, poi guarda il set finito nella cartella. Tutto il resto lo fanno gli aiutanti della bottega: un art director che guida copywriter e designer, la polizia dei controlli e nove apprendisti che dipingono il set.</p>
+      <p class="apertura">Questa è la simulazione dello studio di creazione di immagini pubblicitarie <b>su misura</b> che ho creato per il <b>refresh delle campagne su Meta</b>.</p>
+      <p class="sub">Qui si vede il processo per intero, dal brief del cliente al set finito. Davide mantiene sempre il potere: in un primo passaggio <b>approva testi e idee</b>, poi <b>valida il set finito</b> nella cartella. Tutto il resto lo fanno gli apprendisti della bottega: un art director che guida copywriter e designer, la polizia dei contenuti e nove apprendisti che dipingono il set.</p>
+      <ul class="numeri" aria-label="Lo Studio in tre numeri">
+        <li style="--c:var(--arancio)"><b>13</b><span>passi</span></li>
+        <li style="--c:var(--davide)"><b>2</b><span>decisioni di Davide</span></li>
+        <li style="--c:var(--libere)"><b>0</b><span>rigenerazioni automatiche</span></li>
+      </ul>
     </div>
     <div class="controls">
       <button class="btn primary js-play" id="play" type="button">Pausa</button>
@@ -485,12 +517,13 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
   <div class="main">
     <div class="stage" id="stage">
       <div class="scroller" id="scroller"><div class="world">
-      <canvas id="cv" width="1120" height="744" role="img" aria-label="Bottega rinascimentale vista dall'alto: la Regia sul piedistallo al centro, Davide rialzato nel suo angolo, Strategia, reparto creativo con art director, copywriter e designer, polizia dei controlli, nove apprendisti al cavalletto, biblioteca e magazzino delle winner"></canvas>
+      <canvas id="cv" width="1120" height="744" role="img" aria-label="Bottega rinascimentale vista dall'alto: la Regia sul piedistallo al centro, Davide rialzato nel suo angolo, Strategia, reparto creativo con art director, copywriter e designer, polizia dei contenuti, nove apprendisti al cavalletto, biblioteca e magazzino delle winner"></canvas>
       <div class="dim" id="dim" style="opacity:0"></div>
       <div class="ov" id="ov"></div>
       </div></div>
       <span class="hint" aria-hidden="true">↔ scorri l'ufficio</span>
       <button class="stamp" id="stamp" type="button" hidden>Timbra<small id="stampsub">testi validati</small></button>
+      <p class="luci" aria-label="Cosa dicono le luci"><span><i class="lg-mac" aria-hidden="true"></i>LED giallo: la produzione lavora</span><span><i class="lg-pol" aria-hidden="true"></i>rosso e blu: la polizia controlla</span><span><i class="lg-glo" aria-hidden="true"></i>lucine sul mappamondo: l'ascolto del mercato</span></p>
     </div>
     <aside class="side" id="side" aria-live="polite"></aside>
   </div>
@@ -513,7 +546,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
 
   <section class="vedi" aria-labelledby="vedi-t">
     <h2 id="vedi-t">Cosa stai vedendo</h2>
-    <p class="lead">Un set di 10 creatività nasce in 13 passi, divisi in 7 linee. Ogni linea ha un colore: lo stesso della sequenza sopra la scena e dello schermo della Regia.</p>
+    <p class="lead">Un set di 10 creatività nasce in 13 passi, divisi in 7 linee. Ogni linea ha un colore: lo stesso della sequenza sopra la scena e dello schermo della Regia. Tocca un passo per guardarlo nella scena.</p>
     <div class="apri">
       <button type="button" class="aprib" data-pan="chi">Clicca per vedere chi lavora nello Studio <span>→</span></button>
       <button type="button" class="aprib" data-pan="davide">Clicca per vedere quando decide Davide <span>→</span></button>
@@ -524,43 +557,43 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
         <h3>Brief</h3>
         <p>Davide chiede il set. La Regia riprende da dove era rimasta: stato del set, cliente, esiti del giro prima e landing, poi scrive il brief.</p>
         <dl><dt>Chi</dt><dd>Davide, Regia</dd><dt>Esce</dt><dd>il brief</dd></dl>
-        <div class="fb"><button type="button" class="aprib" data-fase="brief">Clicca per vedere i passi 1-2 <span>→</span></button><button type="button" class="aprib" data-pan="conoscenza">Clicca per vedere cosa sa già lo Studio <span>→</span></button></div>
+        <div class="fb"><button type="button" class="aprib" data-pan="conoscenza">Clicca per vedere cosa sa già lo Studio <span>→</span></button></div>
       </div></li>
       <li class="l2" style="--c:var(--strategia)" data-linea="2"><div class="fc">
         <h3>Strategia</h3>
         <p>L'archivista prende le strutture dal magazzino delle winner. Lo stratega decide la direzione e le parole di ogni creativa. La Regia controlla che tutto torni.</p>
         <dl><dt>Chi</dt><dd>Archivista del design, Ascolto del mercato, Stratega, Regia</dd><dt>Esce</dt><dd>la griglia del set</dd></dl>
-        <div class="fb"><button type="button" class="aprib" data-fase="strategia">Clicca per vedere i passi 3-5 <span>→</span></button></div>
+        
       </div></li>
       <li class="l3" style="--c:var(--idea)" data-linea="3"><div class="fc">
         <h3>Idea</h3>
         <p>L'art director, capo del reparto creativo, dà un'idea a ogni creativa prima che si scriva una parola. Le libere le pensa per prime, da zero.</p>
         <dl><dt>Chi</dt><dd>Art director</dd><dt>Esce</dt><dd>l'idea di ogni creativa</dd></dl>
-        <div class="fb"><button type="button" class="aprib" data-fase="idea">Clicca per vedere il passo 6 <span>→</span></button></div>
+        
       </div></li>
       <li class="l4" style="--c:var(--testi)" data-linea="4"><div class="fc">
         <h3>Testi</h3>
         <p>Il copywriter scrive dentro l'idea, libere comprese. La polizia controlla promesse, parole vietate e italiano. Davide approva testi e idee: prima di lui non si genera nessuna immagine.</p>
         <dl><dt>Chi</dt><dd>Copywriter, Polizia dei contenuti, Davide</dd><dt>Esce</dt><dd>testi e idee approvati</dd></dl>
-        <div class="fb"><button type="button" class="aprib" data-fase="testi">Clicca per vedere i passi 7-9 <span>→</span></button></div>
+        
       </div></li>
       <li class="l5" style="--c:var(--grafica)" data-linea="5"><div class="fc">
         <h3>Grafica</h3>
         <p>Il designer impagina e scrive i prompt. L'art director controlla che immagine e testo dicano la stessa cosa; la Regia misura i prompt.</p>
         <dl><dt>Chi</dt><dd>Designer, Art director, Regia</dd><dt>Esce</dt><dd>prompt controllati</dd></dl>
-        <div class="fb"><button type="button" class="aprib" data-fase="grafica">Clicca per vedere i passi 10-11 <span>→</span></button></div>
+        
       </div></li>
       <li class="l6" style="--c:var(--produzione)" data-linea="6"><div class="fc">
         <h3>Produzione</h3>
         <p>Nove apprendisti dipingono il set in parallelo. Gli script leggono il testo, incollano foto e logo veri. Una creativa che non passa non si rigenera da sola: va a Davide «da guardare».</p>
-        <dl><dt>Chi</dt><dd>Apprendisti della produzione, Polizia dei controlli</dd><dt>Esce</dt><dd>10 immagini controllate</dd></dl>
-        <div class="fb"><button type="button" class="aprib" data-fase="produzione">Clicca per vedere il passo 12 <span>→</span></button><button type="button" class="aprib" data-tessera="motore">Clicca per vedere la produzione e i costi <span>→</span></button></div>
+        <dl><dt>Chi</dt><dd>Apprendisti della produzione, Polizia dei contenuti</dd><dt>Esce</dt><dd>10 immagini controllate</dd></dl>
+        <div class="fb"><button type="button" class="aprib" data-tessera="motore">Clicca per vedere la produzione e i costi <span>→</span></button></div>
       </div></li>
       <li class="l7" style="--c:var(--chiusura)" data-linea="7"><div class="fc">
         <h3>Consegna</h3>
         <p>La Regia dà i nomi e aggiorna il registro. Davide guarda il set nella cartella e decide; le nuove versioni le chiede solo lui.</p>
         <dl><dt>Chi</dt><dd>Regia, Davide</dd><dt>Esce</dt><dd>il set finito, pronto per Meta</dd></dl>
-        <div class="fb"><button type="button" class="aprib" data-fase="consegna">Clicca per vedere il passo 13 <span>→</span></button></div>
+        
       </div></li>
     </ol>
   </section>
@@ -585,7 +618,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
       <section class="pan" data-p="controlli" hidden>
         <p class="dr-l">I controlli non usano l'intelligenza artificiale: sono script che misurano in pochi secondi, a costo zero. Il gusto resta a Davide. Il controllo dell'italiano lavora con loro, nella polizia dei contenuti.</p>
         <ul class="dl" id="dl-controlli"></ul>
-        <div class="fb"><button type="button" class="aprib" data-tessera="officina">Apri la tessera della Polizia dei controlli <span>→</span></button><button type="button" class="aprib" data-tessera="italiano">Apri la tessera del Controllo italiano <span>→</span></button></div>
+        <div class="fb"><button type="button" class="aprib" data-tessera="officina">Apri la tessera della Polizia dei contenuti <span>→</span></button><button type="button" class="aprib" data-tessera="italiano">Apri la tessera del Controllo italiano <span>→</span></button></div>
       </section>
       <section class="pan" data-p="conoscenza" hidden>
         <p class="dr-l">Prima di lavorare, ogni reparto legge quello che lo Studio sa già. A fine giro ci scrive quello che ha imparato.</p>
@@ -656,11 +689,11 @@ const ROBOTS = [
 const PEOPLE = { // face: verso chi guarda il banco (di norma la Regia; copywriter e designer guardano l'art director, il loro capo)
   regia:   { nome:"Regia", ruolo:"orchestratore", col:"#e88fb4", home:[10.0,6.5] },
   scout:   { nome:"Archivista design", ruolo:"script", col:"#f4efe6", home:[0.95,6.3], nodesk:true },
-  ascolto: { nome:"Ascolto del mercato", ruolo:"Sonnet", col:"#e8c15a", home:[3.2,4.4], obj:"cuffie" },
+  ascolto: { nome:"Ascolto del mercato", ruolo:"Sonnet", col:"#e8c15a", home:[3.55,5.55], nodesk:true }, // ascolta il mondo dal mappamondo, non da una scrivania
   stratega:{ nome:"Stratega", ruolo:"Fable", col:"#9b7fd8", home:[6.4,6.2], obj:"lavagna" },
-  ad:      { nome:"Art director", ruolo:"capo · Opus", col:"#e46b9b", home:[4.4,9.9], obj:"lampadina" },
-  copy:    { nome:"Copywriter", ruolo:"Opus", col:"#7cc79c", home:[1.9,12.2], obj:"macchina", face:[4.4,9.9] },
-  designer:{ nome:"Designer", ruolo:"Opus", col:"#f0953f", home:[7.4,10.8], obj:"tavolo", face:[4.4,9.9] },
+  ad:      { nome:"Art director", ruolo:"capo · Opus", col:"#e46b9b", home:[3.2,9.5], obj:"lampadina" }, // in cima al triangolo, verso la sala
+  copy:    { nome:"Copywriter", ruolo:"Opus", col:"#7cc79c", home:[4.1,13.2], obj:"macchina", face:[3.2,9.5] },
+  designer:{ nome:"Designer", ruolo:"Opus", col:"#f0953f", home:[7.1,10.3], obj:"tavolo", face:[3.2,9.5] },
   italiano:{ nome:"Controllo italiano", ruolo:"Sonnet", col:"#e8c94a", home:[14.4,7.6], obj:"vocabolario" },
   davide:  { nome:"Davide", ruolo:"decide", col:"#f07470", home:[16.5,12.0], face:[10.5,14.2], shirt:"#f07470", hair:"#3a2a20", skin:"#eec29c" },
 };
@@ -681,7 +714,7 @@ const CARDS = {
     rows:[["Modello","Claude Opus"],["Quando","Una volta per set, dopo che Davide ha validato testi e idee."],["Riceve","1-idea.md dall'art director e i testi validati."],["Consegna","concept-doc.md: impaginazione, gerarchia tipografica, palette, color correction e prompt JSON, sotto il tetto di parole. Prima le libere."],["Mai","Cambiare l'idea, toccare i testi, scegliere i riferimenti."]] },
   italiano: { eyebrow:"Passo 8 · 🚨 Polizia dei contenuti", c:"#e8c94a", nome:"Controllo dell'italiano", role:"Editor di lingua italiana",
     rows:[["Modello","Claude Sonnet"],["Quando","Su ogni testo, prima che Davide lo veda."],["Riceve","Le stringhe che vanno sull'immagine e nel post."],["Consegna","Un verdetto per riga: OK oppure SBAGLIATA, col motivo e la riscrittura."],["Mai","Giudicare il marketing."]] },
-  officina: { eyebrow:"🚨 Polizia dei controlli", c:"#e8c94a", nome:"Polizia dei controlli", role:"Gli script dei controlli: senza AI che misurano in pochi secondi, a costo zero. Quando uno lavora, si accende il lampeggiante.",
+  officina: { eyebrow:"🚨 Polizia dei contenuti", c:"#e8c94a", nome:"Polizia dei contenuti", role:"Gli script dei controlli: senza AI che misurano in pochi secondi, a costo zero. Quando uno lavora, si accende il lampeggiante.",
     rows:[["Chi","37 script Python e Node"],["Passi","2, 5, 8, 11, 12"],["Consegna","OK, AVVISO o NON PASSA, con i numeri."],["Mai","Giudicare il gusto: resta a Davide."]],
     list: ROBOTS.map(r => `<code>${r.nome}</code> ${r.cosa}`) },
   motore: { eyebrow:"Passo 12 · Produzione", c:"#e9f23a", nome:"Produzione", role:"Nove apprendisti dipingono il set in parallelo · GPT Image 2.6 Sunburst · 1536×1920 · qualità high",
@@ -733,7 +766,8 @@ const robotById = Object.fromEntries(robots.map(r => [r.id, r]));
 const SHELF = i => ({ x:1+i*1.08, y:0.05, w:1.0, d:0.5 });
 const APP = []; // la produzione: nove apprendisti al cavalletto, tre file da tre
 for (let r=0;r<3;r++) for (let c=0;c<3;c++) APP.push({ x:14.0+c*1.4, y:1.25+r*1.1, k:r*3+c });
-const world = { archOpen:false, boardFlash:0, engine:"higgsfield", machineRun:false, frames:0, credits:0, davLit:false };
+const GLOBO = { x:4.35, y:4.75 }; // mappamondo dell'ascolto del mercato, dietro a sinistra dello stratega
+const world = { globo:false, archOpen:false, boardFlash:0, engine:"higgsfield", machineRun:false, frames:0, credits:0, davLit:false };
 let particles = [];
 
 /* ---------- motore del tempo (pausa, velocità, salti) ---------- */
@@ -765,7 +799,7 @@ function log(text, cls=""){
 }
 function say(who, text, ms=1800){ who.bubble = { text, until: NOW + ms }; }
 const $ = id => document.getElementById(id);
-const OTHER = { officina:["Polizia dei controlli","script senza AI"], motore:["Produzione","GPT Image 2.6"] };
+const OTHER = { officina:["Polizia dei contenuti","script senza AI"], motore:["Produzione","GPT Image 2.6"] };
 /* sul telefono l'ufficio si scorre di lato e la vista segue chi sta lavorando */
 const scroller = $("scroller");
 let focusId = "regia", userPan = -1e9;
@@ -943,7 +977,9 @@ const STEPS = [
   { n:"4", f:"strategia", rep:"Strategia", t:"Lo stratega decide direzione e parole", fr:"Stiamo preparando i contenuti su misura per te", chi:"Ascolto del mercato, Stratega", cosa:"Se serve, l'ascolto raccoglie come parlano i clienti finali. Lo stratega consulta il refresh precedente, poi per ogni creativa decide persona, problema, angolo, la DIREZIONE e quante parole (±30%).", entra:"brief · esiti · riferimenti · landing", esce:"voce-dei-clienti.md · archivio-strategico.md · 0-griglia.md",
     run: async () => {
       await convoca("ascolto", "Mi servono le parole dei clienti");
+      world.globo = true;
       await work("ascolto", "Ascolto recensioni e forum", 1700);
+      world.globo = false;
       await deliver("ascolto", "voce-dei-clienti.md");
       await convoca("stratega");
       say(people.stratega, "Stiamo preparando i contenuti su misura per te", 2600);
@@ -1085,7 +1121,7 @@ function resetTo(i){
   cancelAll();
   for (const p of Object.values(people)){ [p.x,p.y] = p.home; p.carry = false; p.working = false; p.bubble = null; }
   robots.forEach(r => { r.state = idx(ROBOT_STEP[r.id]) < i ? "ok" : "idle"; r.bubble = null; });
-  world.archOpen = i > 0; world.boardFlash = 0; world.machineRun = false; world.davLit = false; showDim(false); $("stamp").hidden = true;
+  world.archOpen = i > 0; world.globo = false; world.boardFlash = 0; world.machineRun = false; world.davLit = false; showDim(false); $("stamp").hidden = true;
   world.frames = i > idx("12") ? 10 : 0;
   world.credits = world.engine === "higgsfield" ? world.frames * 3.5 : 0;
   refreshBoard();
@@ -1166,8 +1202,9 @@ function setStep(i){
   if (sideMode === "step") renderStepCard();
 }
 const side = $("side");
+let cardAperta = null;
 function renderStepCard(){
-  sideMode = "step";
+  sideMode = "step"; cardAperta = null;
   const s = STEPS[curStep];
   side.style.setProperty("--c", s.dav ? "var(--davide)" : FASE[s.f]);
   side.innerHTML = `<div class="eyebrow">Passo ${s.n} di ${STEPS.length} · ${LINEE[s.f][1]} · ${s.rep}</div><h2>${s.t}</h2><p class="frase">«${s.fr}»</p><p class="role">${s.chi}</p>
@@ -1177,7 +1214,7 @@ function renderStepCard(){
 }
 function openCard(id){
   const c = CARDS[id]; if (!c) return;
-  sideMode = "card";
+  sideMode = "card"; cardAperta = id;
   side.style.setProperty("--c", c.c);
   side.innerHTML = `<button class="back" type="button" id="back">← torna al passo in corso</button>
     <div class="eyebrow">${c.eyebrow}</div><h2>${c.nome}</h2><p class="role">${c.role}</p>
@@ -1193,7 +1230,7 @@ const OPS = [
   ["🎬 Regia", "#e88fb4", "Organizza e controlla: non scrive e non disegna", [["regia","Regia","orchestratore · Opus"]]],
   ["🧠 Strategia", "#b892e6", "Strutture, persone, direzione", [["scout","Archivista del design","script"],["ascolto","Ascolto del mercato","Sonnet"],["stratega","Stratega","Fable"]]],
   ["🎨 Reparto creativo", "#e46b9b", "L'art director guida testi e grafica", [["ad","Art director","capo · Opus"],["copy","Copywriter","Opus"],["designer","Designer","Opus"]]],
-  ["🚨 Polizia dei controlli", "#e8c94a", "Script senza AI e controllo dell'italiano", [["officina","Script dei controlli","37 script"],["italiano","Controllo italiano","Sonnet"]]],
+  ["🚨 Polizia dei contenuti", "#e8c94a", "Script senza AI e controllo dell'italiano", [["officina","Script dei controlli","37 script"],["italiano","Controllo italiano","Sonnet"]]],
   ["🏭 Produzione", "#e9f23a", "Nove apprendisti dipingono il set", [["motore","Produzione","Higgsfield · OpenAI di riserva"]]],
   ["📦 Consegna", "#d9a77a", "Nomi, registro, gusto", [["consegna","Consegna","fatta dalla Regia"]]],
   ["📚 Conoscenza", "#f4efe6", "Cosa sappiamo: si legge e cresce", [["brain","Il mestiere","regole e manuali"],["foreplay","Magazzino winner","design per tutti"],["gusto","Il gusto","piace · non piace"],["archivio","Cassetto cliente","conoscenza · lavori"]]],
@@ -1212,23 +1249,23 @@ const ov = $("ov");
 const pct = (p) => `left:${(p.x/W*100).toFixed(2)}%;top:${(p.y/H*100).toFixed(2)}%`;
 const LABELS = [
   ["officina","Polizia dei contenuti",P(15.6,5.3,34),"#e8c94a"],
-  ["motore","Produzione",P(16.4,1.0,58),"#e9f23a"],
+  ["motore","Produzione",P(18,3.1,28),"#e9f23a"],
   ["davide","Davide",P(16.6,12.8,53),"#f07470"],["foreplay","Magazzino winner",P(0,5.0,56),"#f4efe6"],
   ["regia","Regia",P(10.0,6.5,48),"#e88fb4"],
-  ["scout", PEOPLE.scout.nome, P(1.5,7.3,8), PEOPLE.scout.col],
-  ...["ascolto","stratega","ad","copy","designer","italiano"].map(id => [id, PEOPLE[id].nome, P(PEOPLE[id].home[0]+0.1, PEOPLE[id].home[1]+0.7, 30), PEOPLE[id].col]),
+  ["scout", PEOPLE.scout.nome, P(0.95,6.3,46), PEOPLE.scout.col], ["ascolto", PEOPLE.ascolto.nome, P(2.7,5.3,24), PEOPLE.ascolto.col],
+  ...["stratega","ad","copy","designer","italiano"].map(id => [id, PEOPLE[id].nome, P(PEOPLE[id].home[0]+0.1, PEOPLE[id].home[1]+0.7, 30), PEOPLE[id].col]),
 ];
 LABELS.forEach(([id,t,p,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "zl"; b.style.cssText = pct(p); b.style.setProperty("--c", c); b.innerHTML = `<i></i>${t}`; b.addEventListener("click", () => openCard(id)); ov.appendChild(b); });
 const SETTORI = [ // gli stendardi stanno nel nero attorno alla bottega, accanto al loro reparto; Regia e Strategia restano dentro
   ["Conoscenza", { x:292, y:24 }, "#f4efe6"], ["Consegna", { x:392, y:86 }, "#d9a77a"],
-  ["Strategia", P(1.6,7.6,0), "#b892e6"], ["[grande]Regia", P(7.2,9.0,0), "#e88fb4"],
-  ["Reparto<br>creativo", { x:22, y:262 }, "#e46b9b"], ["Produzione", { x:468, y:128 }, "#e9f23a"],
-  ["Polizia dei contenuti<span class=\"ld\"><b></b><b></b></span>", { x:424, y:300 }, "#e8c94a"], ["Studio<br>di Davide", { x:420, y:354 }, "#f07470"],
+  ["Strategia", { x:40, y:100 }, "#b892e6"], ["[grande]Regia", P(7.2,9.0,0), "#e88fb4"],
+  ["Reparto<br>creativo", { x:22, y:262 }, "#e46b9b"], ["Produzione", { x:468, y:98 }, "#e9f23a"],
+  ["Polizia<br>dei contenuti<span class=\"ld\"><b></b><b></b></span>", { x:424, y:300 }, "#e8c94a"], ["Studio<br>di Davide", { x:420, y:354 }, "#f07470"],
 ];
 SETTORI.forEach(([t0,p,c]) => { let t = t0; const d = document.createElement("span"); d.className = "zs"; d.style.cssText = pct(p); d.style.setProperty("--c", c); if (t.startsWith("[grande]")){ d.classList.add("grande"); t = t.slice(8); } d.innerHTML = `<i class="tela">${t}</i>`; ov.appendChild(d); });
 const mpanel = document.createElement("div"), mtagH = document.createElement("span"), mtagO = document.createElement("span");
 mpanel.className = "mpanel"; mtagH.className = "mtag"; mtagO.className = "mtag";
-mpanel.style.cssText = pct(P(17.7,2.7,38)); mpanel.append(mtagH, mtagO); ov.append(mpanel);
+mpanel.style.cssText = pct(P(16.6,0.7,70)); mpanel.append(mtagH, mtagO); ov.append(mpanel);
 function syncEngine(){
   const hf = world.engine === "higgsfield";
   mtagO.innerHTML = '<i class="led"></i>API OpenAI';
@@ -1365,7 +1402,7 @@ function drawFondo(){
   quad(0,0,18,14, fg);
   quad(0,0,8.9,2.4, "#d8c8a8");            // biblioteca
   quad(0,3.6,1.7,7.6, "#d8c8a8");          // lavagna
-  quad(13.0,5.0,18,9.2, "#6d5e52");        // polizia dei controlli
+  quad(13.0,5.0,18,9.2, "#6d5e52");        // polizia dei contenuti
   quad(13.1,0,18,4.6, "#5b4554");          // produzione
   rug(2.2,3.2,7.9,8.2,"#b892e6","#b57a4e");   // strategia
   rug(0.4,9.0,8.4,13.8,"#e46b9b","#b57a4e");  // reparto creativo
@@ -1394,16 +1431,61 @@ function nastro(x0,y0,x1,y1){ // nastro giallo e nero da cantiere, su paletti
     if (y0 === y1) faceY(x0+(x1-x0)*a, x0+(x1-x0)*b, y0, 5.5, 8, col); else faceX(x0, y0+(y1-y0)*a, y0+(y1-y0)*b, 5.5, 8, col);
   }
 }
-function paletto(x,y,k){
+function paletto(x,y,k){ // paletto della polizia: una lucina rossa e una blu che si alternano sempre; più forti durante i controlli
   box(x-0.05,y-0.05,0.1,0.1,9,"#3a3330");
-  const on = controlloInCorso(), c = P(x,y,10.2);
-  if (!on){ const col = Math.floor(NOW/420 + k) % 2 ? "#ffb000" : "#6b4a10";
-    if (col === "#ffb000"){ const gl = g.createRadialGradient(c.x,c.y,0,c.x,c.y,6); gl.addColorStop(0,"rgba(255,176,0,.55)"); gl.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.arc(c.x,c.y,6,0,7); g.fill(); }
-    g.fillStyle = col; g.beginPath(); g.arc(c.x,c.y,1.2,0,7); g.fill(); return; }
-  const tic = (Math.floor(NOW/260) + k) % 2; // in controllo: una lucina rossa e una blu, a turno
+  const on = controlloInCorso(), c = P(x,y,10.2), tic = (Math.floor(NOW/(on ? 260 : 520)) + k) % 2;
   [[-1.5,"255,59,48","#ff3b30","#5a2420",tic === 0],[1.5,"47,107,255","#2f6bff","#1f2d5c",tic === 1]].forEach(([dx,rgb,acc,spe,lit]) => {
-    if (lit){ const gl = g.createRadialGradient(c.x+dx,c.y,0,c.x+dx,c.y,6); gl.addColorStop(0,`rgba(${rgb},.6)`); gl.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.arc(c.x+dx,c.y,6,0,7); g.fill(); }
+    if (lit){ const r = on ? 7 : 4.5, gl = g.createRadialGradient(c.x+dx,c.y,0,c.x+dx,c.y,r); gl.addColorStop(0,`rgba(${rgb},${on ? .65 : .4})`); gl.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.arc(c.x+dx,c.y,r,0,7); g.fill(); }
     g.fillStyle = lit ? acc : spe; g.beginPath(); g.arc(c.x+dx,c.y,1.1,0,7); g.fill(); });
+}
+function palettoGiallo(x,y,k){ // paletto della macchina: puntino giallo che lampeggia piano
+  box(x-0.05,y-0.05,0.1,0.1,9.5,"#3a3330");
+  const c = P(x,y,10.7), a = RM ? 1 : (Math.sin(NOW/520 + k*1.3)+1)/2;
+  if (a > .35){ const gl = g.createRadialGradient(c.x,c.y,0,c.x,c.y,6); gl.addColorStop(0,`rgba(255,196,40,${(.55*a).toFixed(2)})`); gl.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.arc(c.x,c.y,6,0,7); g.fill(); }
+  g.fillStyle = a > .35 ? "#ffc428" : "#6b4a10"; g.beginPath(); g.arc(c.x,c.y,1.3,0,7); g.fill();
+}
+function ledPunti(x0,y0,x1,y1,z,col){ // una fila di LED lungo un lato, col colore deciso per ogni LED
+  const n = Math.max(2, Math.round(Math.hypot(x1-x0,y1-y0)/0.17));
+  for (let k=0;k<n;k++){ const t = (k+0.5)/n, c = P(x0+(x1-x0)*t, y0+(y1-y0)*t, z), [cc,glow] = col(k);
+    if (glow){ g.fillStyle = glow; g.fillRect(c.x-2.2,c.y-1.8,4.4,3.6); }
+    g.fillStyle = cc; g.fillRect(c.x-0.9,c.y-0.75,1.8,1.5); }
+}
+function ledPolizia(x0,y0,x1,y1,o){ // striscia LED a terra della polizia: tratti rossi e blu fermi, si illuminano durante i controlli
+  const on = controlloInCorso();
+  if (y0 === y1) faceY(x0,x1,y0+0.06,0,2.2,"#1d1916"); else faceX(x0+0.06,y0,y1,0,2.2,"#1d1916");
+  ledPunti(x0,y0,x1,y1,1.2, k => { const rosso = Math.floor((o+k)/3) % 2 === 0;
+    return on ? (rosso ? ["#ff4a3d","rgba(255,59,48,.35)"] : ["#4d86ff","rgba(47,107,255,.35)"]) : (rosso ? ["#7a2c26",null] : ["#2a3a6a",null]); });
+}
+function ledMacchina(x0,y0,x1,y1,o){ // striscia LED sul nastro della macchina: spenta a riposo, la luce corre mentre la produzione lavora
+  const on = world.machineRun;
+  ledPunti(x0,y0,x1,y1,8.7, k => { if (!on) return ["#4b4a24",null];
+    const ph = (((o+k) - Math.floor(NOW/60)) % 9 + 9) % 9, acceso = RM || ph < 3;
+    return acceso ? ["#f6ff6a","rgba(233,242,58,.4)"] : ["#9aa024",null]; });
+}
+function drawGlobo(){ // il mappamondo dell'ascolto del mercato: gira veloce, traballa e ha le lucine intorno quando lavora
+  const on = world.globo || cardAperta === "ascolto", G = GLOBO;
+  ombra(G.x-0.3,G.y-0.2,0.6,0.5,5,.3);
+  box(G.x-0.28,G.y-0.28,0.56,0.56,1.5,"#6e4222"); box(G.x-0.07,G.y-0.07,0.14,0.14,14,"#8a5a33",1.5); box(G.x-0.22,G.y-0.22,0.44,0.44,1.2,"#6e4222",15);
+  const trem = on && !RM ? Math.sin(NOW/38)*0.09 : 0, c = P(G.x,G.y,27), r = 10;
+  g.save(); g.translate(c.x, c.y+r); g.rotate(trem); g.translate(-c.x, -(c.y+r));
+  g.strokeStyle = "#b48a3c"; g.lineWidth = 1.2; g.beginPath(); g.arc(c.x,c.y,r+1.8,-Math.PI*0.62,Math.PI*0.62+0.4,true); g.stroke(); // l'arco d'ottone
+  g.save(); g.beginPath(); g.arc(c.x,c.y,r,0,7); g.clip();
+  g.fillStyle = "#e9dcb4"; g.fillRect(c.x-r,c.y-r,2*r,2*r);                         // oceano color pergamena: mappamondo antico
+  const giro = RM ? 0 : NOW * (on ? 0.012 : 0.0012), L = 2*r*2.2;
+  const terre = [[0,-3,4,3,"#7aa35a"],[6,2.5,3.2,4,"#8f7a4a"],[12,-4.5,2.6,2,"#7aa35a"],[17,2,3.6,2.8,"#6f9450"],[3,6,2.2,1.5,"#8f7a4a"]];
+  for (const [ox,oy,w,h,col] of terre) for (const sh of [0,-L]){ const x = c.x - r + ((ox*1.5 + giro) % L + L) % L + sh; g.fillStyle = col; g.fillRect(Math.round(x),Math.round(c.y+oy-h/2),w*1.6,h*1.4); }
+  g.fillStyle = "rgba(255,255,255,.35)"; g.beginPath(); g.ellipse(c.x-2.6,c.y-3,2,1.4,-.6,0,7); g.fill();
+  g.fillStyle = "rgba(40,24,10,.22)"; g.beginPath(); g.arc(c.x+3,c.y+2,r,0,7); g.fill();
+  g.restore();
+  g.strokeStyle = "#4a3320"; g.lineWidth = .7; g.beginPath(); g.arc(c.x,c.y,r,0,7); g.stroke();
+  g.restore();
+  if (!on) return;
+  for (let k=0;k<6;k++){ // lucine della Strategia che girano sopra, come le fatine della produzione
+    const a = NOW/(RM ? 1e9 : 380) + k*Math.PI/3, q = { x:c.x + Math.cos(a)*15, y:c.y - 5 + Math.sin(a)*5 - (Math.sin(a) < 0 ? 0 : 0) };
+    const col = ["184,146,230","232,193,90","246,163,192"][k%3];
+    const gl = g.createRadialGradient(q.x,q.y,0,q.x,q.y,5); gl.addColorStop(0,"rgba(255,252,235,.95)"); gl.addColorStop(.4,`rgba(${col},.8)`); gl.addColorStop(1,`rgba(${col},0)`);
+    g.fillStyle = gl; g.beginPath(); g.arc(q.x,q.y,5,0,7); g.fill();
+  }
 }
 function luciControlli(){ // piccole luci blu e rosse che volano solo durante un controllo
   if (!controlloInCorso()) return;
@@ -1459,7 +1541,7 @@ function drawDesk(id){
   if (o === "tavolo"){ box(cx-0.3,cy-0.2,0.55,0.4,1,"#fff3cf",H); for (let k=0;k<3;k++){ const q = P(cx-0.2+k*0.14,cy,H+1.2); g.fillStyle = ["#c2463a","#e0b04a","#6f9a4c"][k]; g.beginPath(); g.arc(q.x,q.y,1,0,7); g.fill(); } }
   if (id === "davide"){ box(cx+0.3,cy-0.12,0.3,0.25,4,"#f07470",H); }
 }
-function drawPerson(p){ // Davide è l'unico umano; tutti gli altri sono i suoi aiutanti: elfi dalla pelle verde, a quadretti
+function drawPerson(p){ // Davide è l'unico umano; tutti gli altri sono i suoi apprendisti: elfi dalla pelle verde, a quadretti
   const s = P(p.x, p.y, zAt(p.x, p.y));
   const u = SC;   // grandezza di un quadretto, in pixel reali: uguale per tutti
   const walking = p.path.length > 0, t = NOW/1000;
@@ -1495,7 +1577,7 @@ function drawPerson(p){ // Davide è l'unico umano; tutti gli altri sono i suoi 
   g.restore();
 }
 const ELFO = { pelle:"#8fcf6a", pelleS:"#6aa84b", cappello:"#8b6bb8", cappelloS:"#6a4f93", maglia:"#c9473d", magliaS:"#9c3029", calzoni:"#5b4a3a", scarpe:"#5a3a22", bianco:"#f3ece0" };
-function drawElfo(px, p, walking, t, blink, polizia){ // gli aiutanti: elfi dalla pelle verde, orecchie grandi e cappello lungo e floscio
+function drawElfo(px, p, walking, t, blink, polizia){ // gli apprendisti: elfi dalla pelle verde, orecchie grandi e cappello lungo e floscio
   const E = ELFO, lg = walking ? Math.floor(t*8)%2 : 0;
   // gambe verdi magre e scarpe a punta
   px(-2,-3-(lg?1:0),1,2,E.pelle); px(1,-3-(lg?0:1),1,2,E.pelle);
@@ -1517,7 +1599,7 @@ function drawElfo(px, p, walking, t, blink, polizia){ // gli aiutanti: elfi dall
   if (polizia){ px(-3,-15,6,1,"#e0b04a"); px(-1,-17,2,1,"#e0b04a"); }                  // fascia e stemma d'oro
   if (!polizia) px(6,-15,2,2,p.col || E.bianco);
 }
-function drawRobot(r){ // la polizia dei controlli: elfi anche loro, con bandoliera, paletta e pompon lampeggiante
+function drawRobot(r){ // la polizia dei contenuti: elfi anche loro, con bandoliera, paletta e pompon lampeggiante
   const s = P(r.x,r.y), run = r.state === "run", ok = r.state === "ok", u = SC;
   const fl = Math.floor(NOW/130)%2, bob = run ? Math.floor(NOW/110)%2 : 0;
   g.fillStyle = "rgba(25,14,6,.32)"; g.beginPath(); g.ellipse(s.x, s.y, 4.6, 1.7, 0, 0, 7); g.fill();
@@ -1693,19 +1775,24 @@ function render(){
   add(1.7+4.4+0.3, () => lowWall(1.7,3.6,1.7,5.2,7,"#cdb894"), true);
   add(1.7+6.8+0.3, () => lowWall(1.7,6.0,1.7,7.6,7,"#cdb894"), true);
   add(1.7+5.2+0.4, () => column(1.7,5.2,11,"#d8c8a8"), true); add(1.7+6.0+0.4, () => column(1.7,6.0,11,"#d8c8a8"), true);
-  // polizia dei controlli: nastro da cantiere su paletti con luci intermittenti, sirene agli angoli
-  for (let i=13.0;i<18;i+=0.5){ const e = Math.min(18,i+0.5); add((i+e)/2+5.0-0.2, () => nastro(i,5.0,e,5.0), true); }
-  for (let j=5.0;j<9.2;j+=0.5){ const e = Math.min(9.2,j+0.5); add(13.0+(j+e)/2-0.1, () => nastro(13.0,j,13.0,e), true); }
-  for (let i=13.0;i<18;i+=0.5){ const e = Math.min(18,i+0.5); add((i+e)/2+9.2+0.2, () => nastro(i,9.2,e,9.2)); }
+  // polizia dei contenuti: striscia LED a terra, rossa e blu, tenue a riposo e forte durante i controlli; paletti sempre rosso-blu
+  let led = 0;
+  for (let i=13.0;i<18;i+=1){ const e = Math.min(18,i+1), o = led; led += 6; add((i+e)/2+5.0-0.2, () => ledPolizia(i,5.0,e,5.0,o)); }
+  for (let j=5.0;j<9.2;j+=1){ const e = Math.min(9.2,j+1), o = led; led += 6; add(13.0+(j+e)/2-0.1, () => ledPolizia(13.0,j,13.0,e,o)); }
+  for (let i=13.0;i<18;i+=1){ const e = Math.min(18,i+1), o = led; led += 6; add((i+e)/2+9.2+0.2, () => ledPolizia(i,9.2,e,9.2,o)); }
   [[15.5,5.0],[13.0,6.3],[13.0,7.8],[15.5,9.2]].forEach(([x,y],k) => add(x+y+0.15, () => paletto(x,y,k)));
   robots.forEach(r => add(r.x+r.y, () => drawRobot(r)));
   add(13.0+5.0+0.2, () => sirena(13.0,5.0,8)); add(13.0+9.2+0.9, () => sirena(13.0,9.2,8)); add(17.95+9.2+0.9, () => sirena(17.95,9.2,8)); add(17.95+5.0+0.2, () => sirena(17.95,5.0,8));
   add(26.0, luciControlli);
   // produzione: nove apprendisti al cavalletto, tre file da tre, con un varco verso la Regia
-  for (let j=0.1;j<3.6;j+=0.875){ const e = Math.min(3.6,j+0.875); add(13.1+(j+e)/2-0.1, () => lowWall(13.1,j,13.1,e,8,"#7a5a6a"), true); }
-  add(13.1+1.8+0.5, () => column(13.1,1.8,13,"#c9a8b8"), true); add(13.1+3.6+0.5, () => column(13.1,3.6,13,"#c9a8b8"), true);
+  // recinto della macchina: nastro da cantiere con sopra la striscia LED che corre quando la produzione lavora, paletti col puntino giallo
+  let ledP = 0;
+  for (let j=0.1;j<4.6;j+=0.75){ const e = Math.min(4.6,j+0.75), o = ledP; ledP += 4; add(13.1+(j+e)/2-0.1, () => nastro(13.1,j,13.1,e), true); add(13.1+(j+e)/2-0.05, () => ledMacchina(13.1,j,13.1,e,o)); }
+  for (let i=14.3;i<18;i+=0.75){ const e = Math.min(18,i+0.75), o = ledP; ledP += 4; add((i+e)/2+4.6-0.2, () => nastro(i,4.6,e,4.6), true); add((i+e)/2+4.6-0.15, () => ledMacchina(i,4.6,e,4.6,o)); }
+  [[13.1,0.15],[13.1,2.35],[13.1,4.6],[14.3,4.6],[16.15,4.6],[17.95,4.6]].forEach(([x,y],k) => add(x+y+0.15, () => palettoGiallo(x,y,k)));
   APP.forEach(a => { add(a.x+a.y-0.16, () => drawCavalletto(a)); add(a.x+a.y, () => drawApprendista(a)); });
   add(27.2, fatine);
+  add(GLOBO.x+GLOBO.y+0.1, drawGlobo);
   // studio di Davide: pedana rialzata nel suo angolo, con le scale verso la sala
   add(DPED.x0+DPED.y0+0.6, drawPedanaDavide, true);
   for (let k=0;k<3;k++) add(DPED.x0-0.5-k*0.3+DST.y1, () => scalinoDavide(k), true);
@@ -1720,7 +1807,7 @@ function render(){
   add(PED.x0+PED.y0+0.6, drawPiedistallo, true);
   add(PED.x0+PED.y0+0.7, drawPiedistalloVivo);
   CONSOLE.forEach(([ax,ay,bx,by],k) => add((ax+bx)/2+(ay+by)/2+(k === 2 ? 0.05 : 0), () => drawConsole(k)));
-  ["ascolto","stratega","ad","copy","designer","italiano","davide"].forEach(id => { const d = deskOf(id); add(d.x+d.w/2+d.y+d.d/2, () => drawDesk(id)); });
+  ["stratega","ad","copy","designer","italiano","davide"].forEach(id => { const d = deskOf(id); add(d.x+d.w/2+d.y+d.d/2, () => drawDesk(id)); });
   // il cavalletto dello Stratega, alle sue spalle
   const sh = PEOPLE.stratega.home;
   add(sh[0]-1.0+sh[1]-0.2, () => { const x = sh[0]-1.0, y0 = sh[1]-0.85; box(x,y0+0.1,0.08,0.08,30,"#6e4222"); box(x,y0+1.5,0.08,0.08,30,"#6e4222"); faceX(x+0.09,y0,y0+1.7,14,32,"#fbf3e2"); faceX(x+0.091,y0,y0+1.7,14,15,"#8a5a33"); faceX(x+0.092,y0+0.15,y0+1.1,27,28,"#9b7fd8"); faceX(x+0.092,y0+0.15,y0+1.4,23,24,"#7cc79c"); faceX(x+0.092,y0+0.15,y0+0.9,19,20,"#f0953f"); });
@@ -1807,11 +1894,11 @@ $("dl-controlli").innerHTML = STEPS.filter(s => ["5","8","11","12"].includes(s.n
     trk.innerHTML = STEPS.map(s => `<i class="${+s.n < da ? "fatto" : nn.includes(+s.n) ? "qui" : ""}${s.dav ? " dav" : ""}">${s.n}</i>`).join("") + `<span class="tk">${da === 1 ? "si parte" : a === STEPS.length ? "si chiude" : `${da-1} fatti`}</span>`;
     h3.after(trk);
     const ul = document.createElement("ul"); ul.className = "fpas";
-    ul.innerHTML = ss.map(s => `<li class="${s.dav ? "dav" : ""}"><b>${s.n}</b><span>${s.t}</span></li>`).join("");
+    ul.innerHTML = ss.map(s => `<li class="${s.dav ? "dav" : ""}"><button type="button" data-passo="${s.n}" aria-label="Guarda il passo ${s.n} nella scena: ${s.t}"><b>${s.n}</b><span>${s.t}</span><em aria-hidden="true">guardalo ▸</em></button></li>`).join("");
     trk.after(ul);
     const dopo = document.createElement("p"); dopo.className = "fdopo";
     dopo.innerHTML = k < chiavi.length-1 ? `Poi → <span>${LINEE[chiavi[k+1]][1]}</span>` : `Poi → <span>al giro dopo si riparte dal passo 1</span>`;
-    fc.querySelector(".fb").before(dopo);
+    const fb = fc.querySelector(".fb"); if (fb) fb.before(dopo); else fc.append(dopo);
   });
 })();
 document.addEventListener("click", e => {
