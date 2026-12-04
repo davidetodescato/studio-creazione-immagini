@@ -101,28 +101,31 @@
 html,body{background:var(--bg);margin:0;padding:0}
 body{color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
 .wrap{max-width:1320px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,460px);align-items:start;gap:16px 40px}
+.testa-dx{display:flex;flex-direction:column;gap:10px;min-width:0}
 h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1;margin:0;letter-spacing:.5px;text-wrap:balance}
 .sub{color:var(--muted);margin:10px 0 0;max-width:70ch;font-size:15.5px;line-height:1.55}
-header > div:first-child{display:flex;flex-direction:column;min-width:0;flex:1 1 560px}
+header > div:first-child{display:flex;flex-direction:column;min-width:0}
 .occhiello{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font-family:var(--f-mono);font-size:16px;letter-spacing:.04em;color:var(--arancio)}
 .occhiello .dot{width:8px;height:8px;background:var(--attivo);box-shadow:0 0 6px var(--attivo);border-radius:1px;animation:vivo 1.6s steps(2) infinite}
 @keyframes vivo{50%{opacity:.35}}
-.apertura{margin:14px 0 0;max-width:46ch;font-family:var(--f-body);font-size:clamp(18px,2vw,22px);line-height:1.4;font-weight:600;color:var(--ink);text-wrap:pretty}
+.apertura{margin:14px 0 0;max-width:60ch;font-family:var(--f-body);font-size:clamp(16.5px,1.5vw,19px);line-height:1.45;font-weight:600;color:var(--ink);text-wrap:pretty}
 .apertura b{color:var(--arancio)}
-.numeri{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.numeri li{display:flex;align-items:baseline;gap:8px;padding:8px 14px 9px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;box-shadow:0 3px 0 #15120f}
-.numeri b{font-family:var(--f-display);font-size:28px;line-height:1;color:var(--c)}
-.numeri span{font-size:14px;color:var(--muted)}
+.numeri{margin:0;text-align:right;font-size:15px;line-height:1.35;color:var(--ink);text-wrap:balance}
+.numeri span{white-space:nowrap}
+.numeri b{font-family:var(--f-display);font-size:26px;font-weight:700;line-height:1;color:var(--c);margin-right:3px;vertical-align:-2px}
+.numeri i{font-style:normal;color:var(--muted);margin:0 6px}
 @media (prefers-reduced-motion:reduce){.occhiello .dot{animation:none}}
 .sub b{color:var(--ink)}
 h1 .acc{color:var(--arancio)}
 .sub b{box-shadow:inset 0 -.38em 0 rgba(240,149,63,.28)}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.barra{justify-content:space-between}
+.barra .cg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button{font:inherit;color:inherit;cursor:pointer}
 .btn{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 12px;font-family:var(--f-display);font-size:15px;line-height:1}
 .btn:hover{border-color:var(--muted)}
-.btn:focus-visible,.chip:focus-visible,.zl:focus-visible,.op:focus-visible,.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn:focus-visible,.zl:focus-visible,.op:focus-visible,.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .btn.primary{background:var(--arancio);color:#1b1407;border-color:var(--arancio)}
 .btn:disabled{opacity:.45;cursor:default}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
@@ -130,7 +133,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--panel2);color:var(--ink)}
 .seg .lab{padding:7px 10px;font-size:12px;color:var(--muted);background:var(--bg);text-transform:uppercase;letter-spacing:.08em;align-self:center}
 
-.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .cell{background:var(--panel);padding:10px 12px;min-width:0}
 .cell .k{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
 .cell .v{font-family:var(--f-display);font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -139,7 +142,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .c-who{background:var(--lc,var(--panel));transition:background .3s}
 .c-who .k,.c-who .n{color:rgba(27,21,16,.72)}
 .c-who .v{color:#1b1510}
-.c-ck{background:var(--controlli)}
+.c-ck{background:var(--controlli);grid-column:1/-1}
 .c-ck .k,.c-ck .n{color:rgba(27,21,16,.75)}
 .c-ck .v{color:#1b1510}
 .legenda h3{font-family:var(--f-display);font-size:18px;margin:0 0 8px;font-weight:500}
@@ -164,9 +167,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sxw.mappa > .sxe.r{background:linear-gradient(270deg,rgba(23,17,15,.55),transparent)}
 .sxw.mappa > .sxe::before{border-color:var(--ink);width:9px;height:9px}
 /* cose che si toccano: si alzano un poco al passaggio */
-.zl,.cf,.chip,.op{transition:transform .15s,border-color .15s}
-@media (hover:hover){.zl:hover,.cf:hover,.chip:hover,.op:hover{transform:translateY(-1px)}.zl:hover{transform:translate(-50%,calc(-100% - 1px))}}
-.zl:focus-visible,.cf:focus-visible,.chip:focus-visible,.lgtabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.zl,.cf,.op{transition:transform .15s,border-color .15s}
+@media (hover:hover){.zl:hover,.cf:hover,.op:hover{transform:translateY(-1px)}.zl:hover{transform:translate(-50%,calc(-100% - 1px))}}
+.zl:focus-visible,.cf:focus-visible,.lgtabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @keyframes tocca{0%,100%{box-shadow:0 0 0 0 rgba(243,236,224,0)}50%{box-shadow:0 0 0 3px rgba(243,236,224,.28)}}
 .zl.invito{animation:tocca 1.4s ease-in-out 2}
 @media (prefers-reduced-motion:reduce){.sxw > .sxe::before,.zl.invito{animation:none}}
@@ -190,22 +193,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cf.on i{animation:cfb .6s steps(1) infinite}
 .cf.done{opacity:.55}
 @keyframes cfb{50%{opacity:.15}}
-.controls.basso{display:none}
-.main > .controls.basso{margin:0}
 .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0}
 
-.timeline{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
-.tlg{flex:0 0 auto;display:flex;flex-direction:column;gap:5px}
-.tlh{font-size:11px;color:var(--muted);white-space:nowrap;padding:0 2px 4px;border-bottom:3px solid var(--c)}
-.tlh b{font-family:var(--f-display);font-weight:500;color:var(--c);margin-right:4px}
-.tlc{display:flex;gap:6px}
-.timeline{gap:14px !important}
-.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 8px 5px;min-width:64px;text-align:left;border-top:3px solid var(--c,var(--line))}
-.chip .cn{font-family:var(--f-display);font-size:14px}
-.chip .ct{font-size:11px;color:var(--muted);display:block;white-space:nowrap}
-.chip.dav{border-color:var(--davide);border-top-color:var(--davide)}
-.chip.on{background:var(--panel2);outline:2px solid var(--c,var(--ink));outline-offset:-2px}
-.chip.done{opacity:.62}
 
 .main{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:16px;align-items:start}
 .stage{position:relative;background:#1f1b18;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -447,26 +436,25 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
 .card.light{background:#fffdf6;color:#1f1b17;border:3px solid #15120f;border-radius:0;box-shadow:6px 6px 0 #0f0d0b}
 .card.light .foot{color:#6b625a}
 
-@media (max-width:1040px){.main{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.board .c-ck{grid-column:1/-1}}
+@media (max-width:900px){header{grid-template-columns:minmax(0,1fr)}.numeri{text-align:left}}
+@media (max-width:1040px){.main{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scroller,.world{position:relative}
 .hint{display:none}
 @media (max-width:640px){
-  header .controls{display:none}
-  .controls.basso{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
-  .controls.basso .seg{display:flex;min-width:0}
-  .controls.basso .seg button{flex:1 1 0;min-width:0;padding-inline:6px}
-  .controls.basso .seg .lab{flex:0 0 auto;padding-inline:8px;font-size:11px}
+  .barra{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+  .barra .cg{display:contents}
+  .barra .seg{display:flex;min-width:0}
+  .barra .seg button{flex:1 1 0;min-width:0;padding-inline:6px}
+  .barra .seg .lab{flex:0 0 auto;padding-inline:8px;font-size:11px}
   .loghead .controls.mini{display:none}
   .wrap{padding-block:14px 40px;gap:12px}
   .sub{font-size:14px}
   .apertura{font-size:17px}
-  .numeri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.numeri li{flex-direction:column;gap:3px;padding:7px 9px}.numeri b{font-size:22px}.numeri span{font-size:12px;line-height:1.25}
+  .numeri{display:flex;flex-wrap:wrap;gap:4px 16px;text-align:left;font-size:14px}.numeri b{font-size:22px}.numeri i{display:none}
   .btn,.seg button{min-height:40px;padding:9px 12px}
   .seg .lab{padding:9px 8px}
-  .board{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cell{padding:8px 10px}
   .cell .v{font-size:18px}
-  .chip{min-height:44px}
   .scroller{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
   .scroller::-webkit-scrollbar{display:none}
   .world{width:820px}
@@ -487,15 +475,24 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
     <div>
       <p class="occhiello"><span class="dot" aria-hidden="true"></span>Simulazione dal vivo · Meta Ads</p>
       <h1>Studio <span class="acc">Creazione Immagini</span></h1>
-      <p class="apertura">Questa è la simulazione dello studio di creazione di immagini pubblicitarie <b>su misura</b> che ho creato per il <b>refresh delle campagne su Meta</b>.</p>
+      <p class="apertura">Questa è la simulazione della produzione di un set di immagini pubblicitarie coerenti con le informazioni del cliente. È perfetto per lanciare <b>nuove campagne</b> o fare <b>refresh creativo</b>. Grazie all'organizzazione delle references in cartelle dedicate, si adatta a tutti i miei clienti garantendo contenuti di qualità e <b>su misura</b>.</p>
       <p class="sub">Qui si vede il processo per intero, dal brief del cliente al set finito. Davide mantiene sempre il potere: in un primo passaggio <b>approva testi e idee</b>, poi <b>valida il set finito</b> nella cartella. Tutto il resto lo fanno gli apprendisti della bottega: un art director che guida copywriter e designer, la polizia dei contenuti e nove apprendisti che dipingono il set.</p>
-      <ul class="numeri" aria-label="Lo Studio in tre numeri">
-        <li style="--c:var(--arancio)"><b>13</b><span>passi</span></li>
-        <li style="--c:var(--davide)"><b>2</b><span>decisioni di Davide</span></li>
-        <li style="--c:var(--libere)"><b>0</b><span>rigenerazioni automatiche</span></li>
-      </ul>
     </div>
-    <div class="controls">
+    <div class="testa-dx">
+      <p class="numeri"><span style="--c:var(--arancio)"><b>13</b> passi</span><i aria-hidden="true">·</i> <span style="--c:var(--davide)"><b>2</b> decisioni di Davide</span><i aria-hidden="true">·</i> <span style="--c:var(--libere)"><b>0</b> rigenerazioni automatiche</span></p>
+    <section class="board" aria-label="Tabellone del set">
+      <div class="cell c-passo" id="c-passo"><div class="k">Passo</div><div class="v" id="b-step">1</div><div class="n" id="b-stepn">Conosci il cliente</div></div>
+      <div class="cell c-who" id="c-who"><div class="k">Al lavoro</div><div class="v" id="b-who">Regia</div><div class="n" id="b-whon">orchestratore</div></div>
+      <div class="cell"><div class="k">Set</div><div class="v">10 creative</div><div class="n"><span class="dot" style="background:var(--foreplay)"></span>5 dal magazzino · <span class="dot" style="background:var(--libere)"></span>5 libere</div></div>
+      <div class="cell"><div class="k">Costo</div><div class="v" id="b-cr">0,00 €</div><div class="n" id="b-crn">Higgsfield · 0,07 € a creativa</div></div>
+      <div class="cell c-ck"><div class="k">Controlli attivi</div><div class="v" id="b-ck">0 / 8</div><div class="n">script senza AI, costo zero</div></div>
+    </section>
+    </div>
+  </header>
+
+  <div class="skills" id="skills" aria-label="Skill in uso nel passo"><span class="skt">🧠 Skill</span></div>
+  <div class="controls barra" aria-label="Comandi della simulazione">
+    <div class="cg">
       <button class="btn primary js-play" id="play" type="button">Pausa</button>
       <div class="seg" role="group" aria-label="Velocità">
         <button type="button" data-sp="0.5" aria-pressed="false">0,5×</button>
@@ -504,24 +501,13 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
         <button type="button" data-sp="4" aria-pressed="false">4×</button>
       </div>
       <button class="btn js-restart" id="restart" type="button">Ricomincia</button>
-      <div class="seg" role="group" aria-label="Motore immagini">
-        <span class="lab">Motore</span>
-        <button type="button" data-en="higgsfield" aria-pressed="true">Higgsfield</button>
-        <button type="button" data-en="openai" aria-pressed="false">API OpenAI</button>
-      </div>
     </div>
-  </header>
-
-  <section class="board" aria-label="Tabellone del set">
-    <div class="cell c-passo" id="c-passo"><div class="k">Passo</div><div class="v" id="b-step">1</div><div class="n" id="b-stepn">Conosci il cliente</div></div>
-    <div class="cell c-who" id="c-who"><div class="k">Al lavoro</div><div class="v" id="b-who">Regia</div><div class="n" id="b-whon">orchestratore</div></div>
-    <div class="cell"><div class="k">Set</div><div class="v">10 creative</div><div class="n"><span class="dot" style="background:var(--foreplay)"></span>5 dal magazzino · <span class="dot" style="background:var(--libere)"></span>5 libere</div></div>
-    <div class="cell"><div class="k">Costo</div><div class="v" id="b-cr">0,00 €</div><div class="n" id="b-crn">Higgsfield · 0,07 € a creativa</div></div>
-    <div class="cell c-ck"><div class="k">Controlli attivi</div><div class="v" id="b-ck">0 / 8</div><div class="n">script senza AI, costo zero</div></div>
-  </section>
-
-  <nav class="timeline" id="timeline" aria-label="Passi del flusso"></nav>
-  <div class="skills" id="skills" aria-label="Skill in uso nel passo"><span class="skt">🧠 Skill</span></div>
+    <div class="seg" role="group" aria-label="Motore immagini">
+      <span class="lab">Motore</span>
+      <button type="button" data-en="higgsfield" aria-pressed="true">Higgsfield</button>
+      <button type="button" data-en="openai" aria-pressed="false">API OpenAI</button>
+    </div>
+  </div>
 
   <div class="main">
     <div class="stage" id="stage">
@@ -1214,24 +1200,7 @@ async function play(from){
 function jumpTo(i){ paused = false; syncPlay(); play(i); }
 
 /* ---------- interfaccia ---------- */
-const tl = $("timeline");
-const chips = [];
 const LINEE = { brief:["Linea 1","Brief"], strategia:["Linea 2","Strategia"], idea:["Linea 3","Idea"], testi:["Linea 4","Testi"], grafica:["Linea 5","Grafica"], produzione:["Linea 6","Produzione"], consegna:["Linea 7","Consegna"] };
-STEPS.forEach((s,i) => {
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "chip" + (s.dav ? " dav" : "");
-  b.style.setProperty("--c", s.dav ? "var(--davide)" : FASE[s.f]);
-  b.innerHTML = `<span class="cn">${s.n === "9b" ? "9-bis" : s.n}</span><span class="ct">${s.t}</span>`;
-  b.setAttribute("aria-label", `Vai al passo ${s.n}: ${s.t}`);
-  b.addEventListener("click", () => jumpTo(i));
-  let grp = tl.lastElementChild;
-  if (!grp || grp.dataset.f !== s.f){
-    grp = document.createElement("div"); grp.className = "tlg"; grp.dataset.f = s.f; grp.style.setProperty("--c", FASE[s.f]);
-    grp.innerHTML = `<div class="tlh"><b>${LINEE[s.f][0]}</b> ${LINEE[s.f][1]}</div><div class="tlc"></div>`;
-    tl.appendChild(grp);
-  }
-  grp.querySelector(".tlc").appendChild(b); chips.push(b);
-});
 // legenda: una riga di confetti per linea, uno per operazione; il passo in corso lampeggia
 const legenda = $("legenda"), cfs = [], lgtabs = document.createElement("div");
 lgtabs.className = "lgtabs"; lgtabs.setAttribute("role","tablist"); legenda.before(lgtabs);
@@ -1248,8 +1217,6 @@ const SKILLS = ["discovery","pensiero-laterale","anti-slop","design-gate"], skMa
 SKILLS.forEach(n => { const e = document.createElement("span"); e.className = "sk"; e.innerHTML = `<i class="led"></i>${n}`; $("skills").appendChild(e); skMap[n] = e; });
 const skillsDi = s => ["discovery", ...(s.sk || [])];
 function syncSkills(s){ const on = skillsDi(s); SKILLS.forEach(n => skMap[n].classList.toggle("on", on.includes(n))); }
-// su telefono i comandi stanno sotto la scena
-{ const cb = document.querySelector("header .controls").cloneNode(true); cb.classList.add("basso"); cb.removeAttribute("id"); cb.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); document.getElementById("stage").after(cb); } // sul telefono: subito sotto la scena, prima della tessera
 // segnali di scorrimento: bordo sfumato e freccetta dove c'è altro contenuto
 function scorrevole(el, extra){
   const w = document.createElement("div"); w.className = "sxw" + (extra ? " " + extra : ""); el.before(w); w.appendChild(el);
@@ -1257,14 +1224,13 @@ function scorrevole(el, extra){
   const up = () => { const max = el.scrollWidth - el.clientWidth; w.classList.toggle("sx-l", el.scrollLeft > 4); w.classList.toggle("sx-r", max > 4 && el.scrollLeft < max - 4); };
   el.addEventListener("scroll", up, { passive:true }); addEventListener("resize", up); new ResizeObserver(up).observe(el); up(); return up;
 }
-scorrevole(lgtabs); scorrevole(tl); scorrevole(scroller, "mappa");
+scorrevole(lgtabs); scorrevole(scroller, "mappa");
 scroller.addEventListener("scroll", () => { const h = document.querySelector(".hint"); if (h && performance.now() - userPan < 800) h.style.opacity = 0; }, { passive:true });
 // le etichette dell'ufficio si aprono: un invito leggero all'inizio
 setTimeout(() => document.querySelectorAll(".zl").forEach((z,k) => setTimeout(() => z.classList.add("invito"), k*90)), 1200);
 let sideMode = "step";
 function setStep(i){
   curStep = i; todoDone = 0;
-  chips.forEach((c,k) => { c.classList.toggle("on", k === i); c.classList.toggle("done", k < i); if (k === i) tl.scrollLeft = c.offsetLeft - tl.offsetLeft - tl.clientWidth/2 + c.clientWidth/2; });
   const s = STEPS[i];
   $("b-step").textContent = s.n === "9b" ? "9-bis" : s.n; $("b-stepn").textContent = s.t;
   const lc = s.dav ? "var(--davide)" : FASE[s.f]; $("c-passo").style.setProperty("--lc", lc); $("c-who").style.setProperty("--lc", lc);
