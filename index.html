@@ -211,7 +211,7 @@ canvas{display:block;width:100%;height:auto}
 @keyframes zlv{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.zl.accesa i{animation:none}}
 /* insegne delle stanze: dritte, fuori dalla bottega, legate alla stanza da un ferro o da una corda.
-   Tre stili, si sceglie con ?insegne=ferro|stendardo|led (di base: ferro) */
+   Tre stili, si sceglie con ?insegne=ferro|stendardo|led (di base: led) */
 .leg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .in{position:absolute;transform:translate(-50%,-50%);pointer-events:none;box-sizing:border-box;width:max-content;max-width:22cqw;
   display:flex;flex-direction:column;gap:.25cqw;padding:.7cqw 1cqw .8cqw;transition:filter .35s,box-shadow .35s,opacity .35s}
@@ -1334,7 +1334,7 @@ const INSEGNE = [
   { id:"davide", nome:"Studio di Davide", cosa:"chiede il set, approva testi e idee, valida il set finito", c:"#f07470", at:P(14,14,0), in:[214,350] },
   { id:"creativo", nome:"Reparto creativo", cosa:"l'idea, i testi e il prompt di ogni creativa", c:"#e46b9b", at:P(4.45,14,0), in:[62,288] },
 ];
-const STILE_INSEGNE = (() => { try { const v = new URLSearchParams(location.search).get("insegne"); return ["ferro","stendardo","led"].includes(v) ? v : "ferro"; } catch (e) { return "ferro"; } })();
+const STILE_INSEGNE = (() => { try { const v = new URLSearchParams(location.search).get("insegne"); return ["ferro","stendardo","led"].includes(v) ? v : "led"; } catch (e) { return "led"; } })();
 document.documentElement.dataset.insegne = STILE_INSEGNE;
 const faEl = {};
 const leg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
