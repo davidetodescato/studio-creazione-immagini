@@ -210,22 +210,35 @@ canvas{display:block;width:100%;height:auto}
 .zl.accesa i{background:#1b1510;animation:zlv 1s steps(2) infinite}
 @keyframes zlv{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.zl.accesa i{animation:none}}
-.fa{position:absolute;transform-origin:0 0;pointer-events:none;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:0;padding:0 .7cqw;overflow:hidden;white-space:nowrap;
-  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%,rgba(0,0,0,.14)),var(--c);color:#1b1510;
-  border:1px solid color-mix(in srgb,var(--c) 45%,#000);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
-  filter:brightness(.72) saturate(.85);transition:filter .35s,box-shadow .35s}
-.fa.y{transform:skewY(26.565deg)}
-.fa.x{transform:skewY(-26.565deg)}
-.fa > b{white-space:normal;font-family:var(--f-display);font-weight:700;font-size:1.25cqw;line-height:1;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:.5cqw}
-.fa small{font-family:var(--f-body);font-weight:700;font-size:1.05cqw;line-height:1.02;opacity:.85;white-space:normal}
-.fa.corta small{display:none}
-.fa.on{filter:brightness(1.08) saturate(1.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 0 .9cqw color-mix(in srgb,var(--c) 75%,transparent)}
-.fa .ld{display:inline-flex;gap:2px}
-.fa .ld b{width:5px;height:5px;border-radius:50%;background:#5a2420;animation:ldr .52s steps(1) infinite}
-.fa .ld b+b{background:#1f2d5c;animation-name:ldb}
-@keyframes ldr{0%{background:#ff3b30;box-shadow:0 0 4px #ff3b30}50%{background:#5a2420;box-shadow:none}}
-@keyframes ldb{0%{background:#1f2d5c;box-shadow:none}50%{background:#2f6bff;box-shadow:0 0 4px #2f6bff}}
-@media (prefers-reduced-motion:reduce){.fa .ld b{animation:none}.fa .ld b:first-child{background:#ff3b30}.fa .ld b+b{background:#2f6bff}}
+/* insegne delle stanze: dritte, fuori dalla bottega, legate alla stanza da un ferro o da una corda.
+   Tre stili, si sceglie con ?insegne=ferro|stendardo|led (di base: led) */
+.leg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.in{position:absolute;transform:translate(-50%,-50%);pointer-events:none;box-sizing:border-box;width:max-content;max-width:22cqw;
+  display:flex;flex-direction:column;gap:.25cqw;padding:.7cqw 1cqw .8cqw;transition:filter .35s,box-shadow .35s,opacity .35s}
+.in > b{font-family:var(--f-display);font-weight:700;font-size:1.5cqw;line-height:1;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:.6cqw}
+.in small{font-family:var(--f-body);font-weight:700;font-size:1.12cqw;line-height:1.15}
+.in .ld{display:inline-flex;gap:.3cqw}
+.in .ld i{width:.7cqw;height:.7cqw;background:#5a2420;animation:ldr .52s steps(1) infinite}
+.in .ld i+i{animation-name:lda}
+@keyframes ldr{0%{background:#ff3b30;box-shadow:0 0 .5cqw #ff3b30}50%{background:#5a2420;box-shadow:none}}
+@keyframes lda{0%{background:#5a3a10;box-shadow:none}50%{background:#ffb02e;box-shadow:0 0 .5cqw #ffb02e}}
+/* A · insegna di bottega in ferro battuto: targa di pergamena, bordo scuro, fascia del colore della stanza */
+[data-insegne="ferro"] .in{background:#f3e6c4;color:#2a1f17;border:.3cqw solid #2a1f17;border-top:.75cqw solid var(--c);box-shadow:.45cqw .45cqw 0 #0f0b08;filter:brightness(.8)}
+[data-insegne="ferro"] .in.on{filter:none;box-shadow:.45cqw .45cqw 0 #0f0b08,0 0 1.4cqw color-mix(in srgb,var(--c) 80%,transparent)}
+/* B · stendardo di stoffa appeso a un'asta, a coda di rondine */
+[data-insegne="stendardo"] .in{background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(255,255,255,.12) 50%,rgba(0,0,0,.12)),var(--c);color:#1b1510;
+  padding-bottom:1.9cqw;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);filter:brightness(.78) saturate(.85);margin-top:.6cqw}
+[data-insegne="stendardo"] .in::before{content:"";position:absolute;left:-.8cqw;right:-.8cqw;top:-.6cqw;height:.6cqw;background:#5b3a22}
+[data-insegne="stendardo"] .in.on{filter:none;animation:sventola 1.6s ease-in-out infinite}
+@keyframes sventola{50%{transform:translate(-50%,-50%) rotate(-1.2deg)}}
+/* C · insegna LED: pannello scuro, scritta luminosa del colore della stanza */
+[data-insegne="led"] .in{background:#15110e;color:var(--c);border:.25cqw solid color-mix(in srgb,var(--c) 45%,#000);box-shadow:inset 0 0 0 .15cqw #000}
+[data-insegne="led"] .in > *{opacity:.8;transition:opacity .35s}
+[data-insegne="led"] .in.on > *{opacity:1}
+[data-insegne="led"] .in small{color:#d9cdbb}
+[data-insegne="led"] .in.on{border-color:var(--c);box-shadow:0 0 1.2cqw color-mix(in srgb,var(--c) 70%,transparent),inset 0 0 0 .15cqw #000}
+[data-insegne="led"] .in.on > b{text-shadow:0 0 .7cqw var(--c)}
+@media (prefers-reduced-motion:reduce){.in .ld i{animation:none;background:#ff3b30}.in .ld i+i{background:#ffb02e}[data-insegne="stendardo"] .in.on{animation:none}}
 .skills{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-family:var(--f-mono);font-size:16px;line-height:1;color:var(--muted)}
 .skills .skt{color:var(--ink);font-family:var(--f-body);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .sk{display:inline-flex;align-items:center;gap:6px;transition:color .2s}
@@ -330,8 +343,8 @@ body.noscroll{overflow:hidden}
 .bubble.via::after{border-top-color:var(--libere)}
 .salta{position:absolute;left:10px;top:10px;z-index:3;background:rgba(37,33,29,.85);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:12px}
 .salta:hover,.salta:focus-visible{color:var(--ink);border-color:var(--arancio)}
-.stage .ov .zl,.stage .ov .fa,.stage .ov .mpanel{transition:opacity .6s,filter .35s,box-shadow .35s}
-.stage.inizio .ov .zl,.stage.inizio .ov .fa,.stage.inizio .ov .mpanel{opacity:.12}
+.stage .ov .zl,.stage .ov .in,.stage .ov .leg,.stage .ov .mpanel{transition:opacity .6s,filter .35s,box-shadow .35s}
+.stage.inizio .ov .zl,.stage.inizio .ov .in,.stage.inizio .ov .leg,.stage.inizio .ov .mpanel{opacity:.12}
 @media (prefers-reduced-motion:reduce){.stamp.via{animation:none}}
 
 /* il pannello di lato è un foglio di Note in pixel art: carta bianca, banda gialla in alto */
@@ -1310,25 +1323,33 @@ const LABELS = [
 ];
 const zlEl = {};
 LABELS.forEach(([id,t,p,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "zl"; b.style.cssText = pct(p); b.style.setProperty("--c", c); b.innerHTML = `<i></i>${t}`; b.addEventListener("click", () => openCard(id)); ov.appendChild(b); zlEl[id] = b; });
-// le insegne: fasce lungo il bordo di ogni stanza, nel suo colore; si accendono quando la stanza lavora
-// lato "y": bordo a y fisso, la fascia corre lungo x; lato "x": bordo a x fisso, la fascia corre lungo y e si legge salendo verso destra
-const FASCE = [
-  { id:"conoscenza", nome:"Conoscenza", cosa:"le regole del mestiere e il cassetto del cliente", c:"#f4efe6", lato:"y", fisso:0, a:0, b:8.9, z0:62, z1:87 },
-  { id:"consegna", nome:"Consegna", cosa:"il set finito va nella cartella", c:"#d9a77a", lato:"y", fisso:0, a:9.05, b:12.95, z0:62, z1:87 },
-  { id:"strategia", nome:"Strategia", cosa:"studia chi compra e decide direzione e parole", c:"#b892e6", lato:"x", fisso:0, a:2.5, b:8.9, z0:62, z1:87 },
-  { id:"creativo", nome:"Reparto creativo", cosa:"l'idea, i testi e il prompt di ogni creativa", c:"#e46b9b", lato:"y", fisso:14, a:0, b:8.9, z0:-26, z1:-1 },
-  { id:"davide", nome:"Studio di Davide", cosa:"chiede il set, approva testi e idee, valida il set finito", c:"#f07470", lato:"y", fisso:14, a:12.0, b:18, z0:-20, z1:-0.5 },
-  { id:"produzione", nome:"Produzione", cosa:"gli apprendisti dipingono il set", c:"#e9f23a", lato:"x", fisso:18, a:0, b:4.6, z0:-34, z1:-1 },
-  { id:"polizia", nome:"Polizia dei contenuti", cosa:"controlli a macchina su testi e immagini", c:"#e8c94a", lato:"x", fisso:18, a:5.0, b:9.2, z0:-34, z1:-1, luci:true },
-  { id:"regia", nome:"Regia", cosa:"convoca gli uffici e controlla che tutto torni", c:"#e88fb4", lato:"x", fisso:11.7, a:5.3, b:8.3, z0:0.8, z1:8.6 }, // sul fianco della pedana (PED),
+// le insegne delle stanze: dritte, fuori dalla bottega, legate alla stanza; si accendono quando la stanza lavora.
+// at = il punto della stanza a cui si aggancia (coordinate della bottega); in = il centro dell'insegna (pixel della scena 560×372)
+const INSEGNE = [
+  { id:"strategia", nome:"Strategia", cosa:"studia chi compra e decide direzione e parole", c:"#b892e6", at:P(0,5.7,58), in:[72,40] },
+  { id:"conoscenza", nome:"Conoscenza", cosa:"le regole del mestiere e il cassetto del cliente", c:"#f4efe6", at:P(4.45,0,58), in:[236,24] },
+  { id:"consegna", nome:"Consegna", cosa:"il set finito va nella cartella", c:"#d9a77a", at:P(11,0,58), in:[452,62] },
+  { id:"produzione", nome:"Produzione", cosa:"gli apprendisti dipingono il set", c:"#e9f23a", at:P(18,2.3,0), in:[506,300] },
+  { id:"polizia", nome:"Polizia dei contenuti", cosa:"controlli a macchina su testi e immagini", c:"#e8c94a", at:P(18,7.1,0), in:[452,348], luci:true },
+  { id:"davide", nome:"Studio di Davide", cosa:"chiede il set, approva testi e idee, valida il set finito", c:"#f07470", at:P(14,14,0), in:[214,350] },
+  { id:"creativo", nome:"Reparto creativo", cosa:"l'idea, i testi e il prompt di ogni creativa", c:"#e46b9b", at:P(4.45,14,0), in:[62,288] },
 ];
+const STILE_INSEGNE = (() => { try { const v = new URLSearchParams(location.search).get("insegne"); return ["ferro","stendardo","led"].includes(v) ? v : "led"; } catch (e) { return "led"; } })();
+document.documentElement.dataset.insegne = STILE_INSEGNE;
 const faEl = {};
-FASCE.forEach(f => {
-  const inizio = f.lato === "y" ? P(f.a, f.fisso, f.z1) : P(f.fisso, f.b, f.z1);
-  const d = document.createElement("span"); d.className = "fa " + f.lato; d.style.setProperty("--c", f.c);
-  d.style.cssText += `;left:${(inizio.x/W*100).toFixed(3)}%;top:${(inizio.y/H*100).toFixed(3)}%;width:${((f.b-f.a)*TW/2/W*100).toFixed(3)}%;height:${((f.z1-f.z0)/H*100).toFixed(3)}%`;
-  d.innerHTML = `<b>${f.nome}${f.luci ? '<span class="ld" aria-hidden="true"><b></b><b></b></span>' : ""}</b><small>${f.cosa}</small>`;
-  ov.prepend(d); faEl[f.id] = d;
+const leg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+leg.setAttribute("class", "leg"); leg.setAttribute("viewBox", `0 0 ${W} ${H}`); leg.setAttribute("preserveAspectRatio", "none"); leg.setAttribute("aria-hidden", "true");
+ov.prepend(leg);
+INSEGNE.forEach(f => {
+  const [sx, sy] = f.in, ax = f.at.x, ay = f.at.y;
+  const ferro = STILE_INSEGNE === "ferro", corda = STILE_INSEGNE === "stendardo";
+  leg.insertAdjacentHTML("beforeend",
+    `<line x1="${sx}" y1="${sy}" x2="${ax}" y2="${ay}" stroke="${ferro ? "#b08a55" : corda ? "#d9c49a" : f.c}" stroke-width="${ferro ? 1.8 : 1}" ${corda ? 'stroke-dasharray="2 1.5"' : ""} opacity="${ferro || corda ? 0.95 : 0.55}"/>` +
+    `<rect x="${ax-1.8}" y="${ay-1.8}" width="3.6" height="3.6" fill="${f.c}" stroke="#0f0b08" stroke-width=".6"/>`);
+  const d = document.createElement("span"); d.className = "in"; d.style.setProperty("--c", f.c);
+  d.style.left = (sx/W*100).toFixed(3) + "%"; d.style.top = (sy/H*100).toFixed(3) + "%";
+  d.innerHTML = `<b>${f.nome}${f.luci ? '<span class="ld" aria-hidden="true"><i></i><i></i></span>' : ""}</b><small>${f.cosa}</small>`;
+  ov.append(d); faEl[f.id] = d;
 });
 // chi sta lavorando adesso: l'etichetta si accende; chi ha già lavorato nel giro resta «fatta»
 const lavora = id => people[id] && people[id].working;
@@ -1342,7 +1363,7 @@ const STANZA_ACCESA = {
   conoscenza:() => lavoraIn(0,8.9,0,2.45,true), consegna:() => lavoraIn(9.0,13.0,0,4.5),
   strategia:() => ACCESA.scout() || ACCESA.ascolto() || ACCESA.stratega() || ACCESA.foreplay(),
   creativo:() => ACCESA.ad() || ACCESA.copy() || ACCESA.designer(), davide:() => ACCESA.davide(),
-  produzione:() => ACCESA.motore(), polizia:() => ACCESA.officina() || ACCESA.italiano(), regia:() => ACCESA.regia(),
+  produzione:() => ACCESA.motore(), polizia:() => ACCESA.officina() || ACCESA.italiano(),
 };
 // chi lavora in ogni passo, per ricostruire le etichette «fatte» quando si salta a un passo
 const ZL_PASSO = [["davide"],["regia","officina"],["scout","foreplay"],["ascolto","stratega"],["regia","officina"],["ad"],["copy"],["officina","italiano"],["davide"],["designer"],["ad","designer","officina","regia"],["motore","officina"],["regia","davide"]];
@@ -1356,14 +1377,6 @@ function aggiornaStati(){
   }
   for (const id in faEl){ const on = STANZA_ACCESA[id](); if (statoFa[id] !== on){ statoFa[id] = on; faEl[id].classList.toggle("on", on); } }
 }
-function misuraFasce(){ // se la frase non ci sta, resta solo il nome
-  for (const d of Object.values(faEl)){
-    d.classList.remove("corta"); const nm = d.firstElementChild, sm = d.querySelector("small");
-    const righe = sm.offsetHeight / parseFloat(getComputedStyle(sm).lineHeight);
-    if (sm.scrollWidth > sm.clientWidth + 1 || righe > 2.3 || nm.offsetHeight + sm.offsetHeight > d.clientHeight) d.classList.add("corta");
-  }
-}
-document.fonts.ready.then(misuraFasce); new ResizeObserver(misuraFasce).observe(ov);
 const mpanel = document.createElement("div"), mtagH = document.createElement("span"), mtagO = document.createElement("span");
 mpanel.className = "mpanel"; mtagH.className = "mtag"; mtagO.className = "mtag";
 mpanel.style.cssText = pct(P(16.6,0.7,70)); mpanel.append(mtagH, mtagO); ov.append(mpanel);
