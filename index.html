@@ -106,8 +106,8 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,460px);alig
 header > div:first-child{container-type:inline-size}
 h1{font-family:var(--f-display);font-weight:400;line-height:.95;margin:0;letter-spacing:.5px}
 h1 .r1,h1 .r2{display:block;white-space:nowrap;font-weight:400}
-h1 .r1{font-size:min(8.6cqw,72px)}
-h1 .r2{font-size:min(17cqw,144px);line-height:.9;margin-top:.04em}
+h1 .r1{font-size:min(7.6cqw,60px)}
+h1 .r2{font-size:min(11.4cqw,90px);line-height:.95;margin-top:.06em}
 .sub{color:var(--muted);margin:10px 0 0;max-width:70ch;font-size:15.5px;line-height:1.55}
 header > div:first-child{display:flex;flex-direction:column;min-width:0}
 .occhiello{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font-family:var(--f-mono);font-size:16px;letter-spacing:.04em;color:var(--arancio)}
@@ -115,11 +115,15 @@ header > div:first-child{display:flex;flex-direction:column;min-width:0}
 @keyframes vivo{50%{opacity:.35}}
 .apertura{margin:18px 0 0;max-width:60ch;font-family:var(--f-body);font-size:clamp(16.5px,1.5vw,19px);line-height:1.45;font-weight:700;color:var(--ink);text-wrap:pretty}
 .apertura b{color:var(--arancio)}
-.numeri{margin:0;text-align:right;font-size:15px;line-height:1.35;color:var(--ink);text-wrap:balance}
-.numeri span{white-space:nowrap}
-.numeri b{font-family:var(--f-display);font-size:26px;font-weight:700;line-height:1;color:var(--c);margin-right:3px;vertical-align:-2px}
-.numeri i{font-style:normal;color:var(--muted);margin:0 6px}
+.cifre{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cifre li{background:var(--panel);border:2px solid var(--c);border-radius:4px;box-shadow:3px 3px 0 #0e0b09;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.cifre b{font-family:var(--f-body);font-size:30px;font-weight:800;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.cifre span{font-size:13px;line-height:1.25;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.occhiello .dot{animation:none}}
+.uffici{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;max-width:70ch;font-size:15.5px;line-height:1.4;color:var(--muted)}
+.uffici li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;align-items:baseline}
+.uffici li::before{content:"";width:9px;height:9px;background:var(--c);box-shadow:2px 2px 0 #0e0b09;transform:translateY(-1px)}
+.uffici b{color:var(--c);font-weight:700}
 .sub b{color:var(--ink)}
 h1 .acc{color:var(--arancio)}
 .sub b{box-shadow:inset 0 -.38em 0 rgba(240,149,63,.28)}
@@ -139,12 +143,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .cell{background:var(--panel);padding:10px 12px;min-width:0;border:1px solid var(--line);border-radius:8px}
+.c-ck{background:var(--controlli);border-color:var(--controlli);grid-column:1/-1}
+.c-ck .k,.c-ck .n{color:rgba(27,21,16,.75)}
+.c-ck .v{color:#1b1510}
 .cell .k{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
 .cell .v{font-family:var(--f-display);font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cell .n{font-size:12px;color:var(--muted)}
 /* passo e chi lavora: tubo al neon nel colore della linea, con una luce che gira (va col tempo della simulazione) */
 .cell.neon{--lc:var(--arancio);position:relative;background:#16120f;border:2px solid var(--lc);
   box-shadow:0 0 6px var(--lc),0 0 18px color-mix(in srgb,var(--lc) 45%,transparent),inset 0 0 10px color-mix(in srgb,var(--lc) 30%,transparent);transition:border-color .3s,box-shadow .3s}
+.cell.c-now{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+.c-now > div{padding:10px 12px;min-width:0}
+.c-now > div + div{border-left:2px dashed color-mix(in srgb,var(--lc) 55%,transparent)}
 .cell.neon .v{color:var(--lc);text-shadow:0 0 8px color-mix(in srgb,var(--lc) 70%,transparent)}
 .cell.neon .k{color:color-mix(in srgb,var(--lc) 70%,#fff)}
 .cell.neon::before{content:"";position:absolute;inset:-2px;border-radius:8px;padding:2px;pointer-events:none;
@@ -476,7 +486,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
 .card.light{background:#fffdf6;color:#1f1b17;border:3px solid #15120f;border-radius:0;box-shadow:6px 6px 0 #0f0d0b}
 .card.light .foot{color:#6b625a}
 
-@media (max-width:900px){header{grid-template-columns:minmax(0,1fr)}.numeri{text-align:left}}
+@media (max-width:900px){header{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1040px){.main{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scroller,.world{position:relative}
 .world{container-type:inline-size}
@@ -489,9 +499,9 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
   .barra .seg .lab{flex:0 0 auto;padding-inline:8px;font-size:11px}
   .loghead .controls.mini{display:none}
   .wrap{padding-block:14px 40px;gap:12px}
-  .sub{font-size:14px}
+  .sub,.uffici{font-size:14px}
   .apertura{font-size:17px}
-  .numeri{display:flex;flex-wrap:wrap;gap:4px 16px;text-align:left;font-size:14px}.numeri b{font-size:22px}.numeri i{display:none}
+  .cifre b{font-size:26px}.cifre span{font-size:12.5px}
   .btn,.seg button{min-height:40px;padding:9px 12px}
   .seg .lab{padding:9px 8px}
   .cell{padding:8px 10px}
@@ -519,15 +529,26 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
       <p class="occhiello"><span class="dot" aria-hidden="true"></span>Simulazione dal vivo · Meta Ads</p>
       <h1><span class="r1">Studio <span class="acc">Creazione</span></span><span class="r2 acc">Immagini</span></h1>
       <p class="apertura">Questa è la simulazione della produzione di un set di immagini pubblicitarie per lanciare nuove campagne o fare refresh creativo di quelle esistenti.</p>
-      <p class="sub">Qui si vede il processo per intero, dal brief del cliente al set finito. Davide mantiene sempre il potere decisionale. Dopo i primi lavori automatizzati, viene chiamato in causa per approvare idee creative e testi, poi valida il set finale. Tutto il resto del lavoro lo fanno gli apprendisti. La regia studia il cliente e guarda i KPI delle ultime campagne. Lo stratega organizza i lavori e definisce i ruoli. Un art director guida il copywriter e il designer, la «polizia» verifica che sia stato tutto rispettato e tanti altri apprendisti producono tutto.</p>
+      <p class="sub">Qui si vede il processo per intero, dal brief del cliente al set finito. Davide mantiene sempre il potere decisionale: dopo i primi lavori automatizzati, viene chiamato in causa per approvare idee creative e testi, poi valida il set finale. Tutto il resto del lavoro lo fanno gli apprendisti:</p>
+      <ul class="uffici">
+        <li style="--c:var(--consegnare)"><span><b>La regia</b> studia il cliente e guarda i KPI delle ultime campagne.</span></li>
+        <li style="--c:var(--decidere)"><span><b>Lo stratega</b> organizza i lavori e definisce i ruoli.</span></li>
+        <li style="--c:#e46b9b"><span><b>L'art director</b> guida il copywriter e il designer.</span></li>
+        <li style="--c:var(--controlli)"><span><b>La «polizia»</b> verifica che sia stato tutto rispettato.</span></li>
+        <li style="--c:var(--higgsfield)"><span><b>Tanti altri apprendisti</b> producono tutto.</span></li>
+      </ul>
     </div>
     <div class="testa-dx">
-      <p class="numeri"><span style="--c:var(--arancio)"><b id="n-pro">17</b> professionisti al lavoro</span><i aria-hidden="true">·</i> <span style="--c:var(--davide)"><b>2</b> decisioni di Davide</span><i aria-hidden="true">·</i> <span style="--c:var(--controlli)"><b>8</b> controlli a macchina</span></p>
+      <ul class="cifre">
+        <li style="--c:var(--arancio)"><b id="n-pro">17</b><span>professionisti al lavoro</span></li>
+        <li style="--c:var(--davide)"><b>2</b><span>decisioni di Davide</span></li>
+        <li style="--c:var(--controlli)"><b>8</b><span>controlli a macchina</span></li>
+      </ul>
     <section class="board" aria-label="Tabellone del set">
-      <div class="cell neon c-passo" id="c-passo"><div class="k">Passo</div><div class="v" id="b-step">1</div><div class="n" id="b-stepn">Conosci il cliente</div></div>
-      <div class="cell neon c-who" id="c-who"><div class="k">Al lavoro</div><div class="v" id="b-who">Regia</div><div class="n" id="b-whon">orchestratore</div></div>
+      <div class="cell neon c-now" id="c-now"><div class="c-passo" id="c-passo"><div class="k">Passo</div><div class="v" id="b-step">1</div><div class="n" id="b-stepn">Conosci il cliente</div></div><div class="c-who" id="c-who"><div class="k">Al lavoro</div><div class="v" id="b-who">Regia</div><div class="n" id="b-whon">orchestratore</div></div></div>
       <div class="cell"><div class="k">Set</div><div class="v">10 creative</div><div class="n">Settore: apparecchi acustici</div></div>
       <div class="cell"><div class="k">Costo</div><div class="v" id="b-cr">0,00 €</div><div class="n" id="b-crn">Higgsfield · 0,07 € a creativa</div></div>
+      <div class="cell c-ck"><div class="k">Controlli attivi</div><div class="v" id="b-ck">0 / 8</div><div class="n">script senza AI, costo zero</div></div>
     </section>
     </div>
   </header>
@@ -815,6 +836,7 @@ function setWho(id){ focusId = id; const p = people[id], o = OTHER[id]; $("b-who
 const board = document.querySelector(".board");
 document.getElementById("n-pro").textContent = Object.keys(PEOPLE).filter(k => k !== "davide").length + 9; // figure della bottega + nove apprendisti
 function refreshBoard(){
+  $("b-ck").textContent = `${robots.filter(r => r.state === "ok").length} / 8`;
   $("b-cr").textContent = euro(world.frames * euroCreativa(world.engine));
   $("b-crn").textContent = world.engine === "higgsfield" ? `Higgsfield · ${euro(euroCreativa("higgsfield"))} a creativa` : `API OpenAI di riserva · ${euro(euroCreativa("openai"))} a creativa`;
 }
@@ -1234,7 +1256,7 @@ function setStep(i){
   curStep = i; todoDone = 0;
   const s = STEPS[i];
   $("b-step").textContent = s.n === "9b" ? "9-bis" : s.n; $("b-stepn").textContent = s.t;
-  const lc = s.dav ? "var(--davide)" : FASE[s.f]; $("c-passo").style.setProperty("--lc", lc); $("c-who").style.setProperty("--lc", lc);
+  const lc = s.dav ? "var(--davide)" : FASE[s.f]; $("c-now").style.setProperty("--lc", lc);
   cfs.forEach((c,k) => { c.classList.toggle("on", k === i); c.classList.toggle("done", k < i); });
   lgSel(s.f); syncSkills(s);
   log(`── Passo ${s.n === "9b" ? "9-bis" : s.n} · ${s.t} · ${s.chi}`, "s");
@@ -2001,12 +2023,15 @@ function update(dt){
 let last = performance.now();
 let visibile = true, ultimoDisegno = 0;
 if ("IntersectionObserver" in window) new IntersectionObserver(e => { visibile = e[0].isIntersecting; }).observe($("stage"));
+let neonT = null, neonAng = 0;
 function frame(t){
   requestAnimationFrame(frame);
+  // la luce del neon gira con velocità e pausa della simulazione, anche quando la mappa è fuori vista
+  const dn = Math.min(64, t - (neonT ?? t)); neonT = t;
+  if (!paused && !ended && !document.hidden){ neonAng = (neonAng + dn * speed * 0.1) % 360; board.style.setProperty("--ang", neonAng.toFixed(1) + "deg"); }
   if (!visibile || document.hidden){ last = t; return; }   // scena fuori vista: si ferma e non consuma
   const dt = Math.min(64, t-last); last = t;
   if (!paused) NOW += dt*speed;
-  board.style.setProperty("--ang", ((NOW * 0.1) % 360).toFixed(1) + "deg"); // la luce del neon gira col tempo della simulazione
   update(dt);
   if (t - ultimoDisegno < 30) return;                       // al massimo circa 30 disegni al secondo
   ultimoDisegno = t;
