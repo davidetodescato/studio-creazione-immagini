@@ -102,7 +102,7 @@ html,body{background:var(--bg);margin:0;padding:0}
 body{color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
 .wrap{max-width:1320px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
 header{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,460px);align-items:start;gap:16px 40px}
-.testa-dx{display:flex;flex-direction:column;gap:10px;min-width:0;align-self:end}
+.testa-dx{display:flex;flex-direction:column;gap:12px;min-width:0;align-self:end}
 header > div:first-child{container-type:inline-size}
 h1{font-family:var(--f-display);font-weight:400;line-height:.95;margin:0;letter-spacing:.5px}
 h1 .r1,h1 .r2{display:block;white-space:nowrap;font-weight:400}
@@ -116,14 +116,15 @@ header > div:first-child{display:flex;flex-direction:column;min-width:0}
 .apertura{margin:18px 0 0;max-width:60ch;font-family:var(--f-body);font-size:clamp(16.5px,1.5vw,19px);line-height:1.45;font-weight:700;color:var(--ink);text-wrap:pretty}
 .apertura b{color:var(--arancio)}
 .cifre{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.cifre li{background:var(--panel);border:2px solid var(--c);border-radius:4px;box-shadow:3px 3px 0 #0e0b09;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.cifre b{font-family:var(--f-body);font-size:30px;font-weight:800;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.cifre li{--grigio:#3a3532;background:var(--grigio);border:2px solid var(--led);border-radius:6px;box-shadow:0 0 5px var(--led),0 0 14px color-mix(in srgb,var(--led) 40%,transparent);padding:9px 11px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.cifre b{font-family:var(--f-body);font-size:30px;font-weight:800;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
 .cifre span{font-size:13px;line-height:1.25;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.occhiello .dot{animation:none}}
-.uffici{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;max-width:70ch;font-size:15.5px;line-height:1.4;color:var(--muted)}
-.uffici li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;align-items:baseline}
-.uffici li::before{content:"";width:9px;height:9px;background:var(--c);box-shadow:2px 2px 0 #0e0b09;transform:translateY(-1px)}
-.uffici b{color:var(--c);font-weight:700}
+.uffici{list-style:none;margin:14px 0 0;padding:0;max-width:640px;font-size:15px;line-height:1.4;color:var(--muted);border-top:1px solid var(--line)}
+.uffici li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
+.uffici b{color:var(--c);font-weight:700;display:flex;align-items:center;gap:8px}
+.uffici b::before{content:"";width:9px;height:9px;background:var(--c);box-shadow:2px 2px 0 #0e0b09;flex:0 0 auto}
+@media (max-width:560px){.uffici li{grid-template-columns:minmax(0,1fr);gap:2px}.uffici span{padding-left:17px}}
 .sub b{color:var(--ink)}
 h1 .acc{color:var(--arancio)}
 .sub b{box-shadow:inset 0 -.38em 0 rgba(240,149,63,.28)}
@@ -143,9 +144,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .cell{background:var(--panel);padding:10px 12px;min-width:0;border:1px solid var(--line);border-radius:8px}
-.c-ck{background:var(--controlli);border-color:var(--controlli);grid-column:1/-1}
-.c-ck .k,.c-ck .n{color:rgba(27,21,16,.75)}
-.c-ck .v{color:#1b1510}
+.cell.c-ck{background:#3a3532;border:2px solid #ff4b4b;box-shadow:0 0 5px #ff4b4b,0 0 14px rgba(255,75,75,.4);grid-column:1/-1}
+.c-ck .k{color:#ffb0a8}
+.c-ck .n{color:var(--muted)}
+.c-ck .v{color:var(--ink)}
 .cell .k{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
 .cell .v{font-family:var(--f-display);font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cell .n{font-size:12px;color:var(--muted)}
@@ -157,9 +159,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .c-now > div + div{border-left:2px dashed color-mix(in srgb,var(--lc) 55%,transparent)}
 .cell.neon .v{color:var(--lc);text-shadow:0 0 8px color-mix(in srgb,var(--lc) 70%,transparent)}
 .cell.neon .k{color:color-mix(in srgb,var(--lc) 70%,#fff)}
-.cell.neon::before{content:"";position:absolute;inset:-2px;border-radius:8px;padding:2px;pointer-events:none;
-  background:conic-gradient(from var(--ang,0deg),transparent 0deg 300deg,color-mix(in srgb,var(--lc) 40%,#fff) 345deg,#fff 356deg,transparent 360deg);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);filter:drop-shadow(0 0 4px #fff)}
+.c-now .giro{position:absolute;left:-2px;top:-2px;width:calc(100% + 4px);height:calc(100% + 4px);overflow:visible;pointer-events:none}
+.c-now .giro rect{x:1px;y:1px;width:calc(100% - 2px);height:calc(100% - 2px);rx:7px;fill:none;stroke-linecap:round}
+.c-now .giro .testa{stroke:#fff;stroke-width:2.5;stroke-dasharray:7 93;stroke-dashoffset:var(--off,0);filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px var(--lc))}
+.c-now .giro .coda{stroke:color-mix(in srgb,var(--lc) 45%,#fff);stroke-width:2.5;opacity:.55;stroke-dasharray:20 80;stroke-dashoffset:var(--off2,0)}
 .legenda h3{font-family:var(--f-display);font-size:clamp(24px,3vw,32px);margin:0 0 12px;font-weight:700;line-height:1.1}
 .legl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0}
 .lgg{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:0 12px;border-left:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
@@ -213,6 +216,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 
 .main{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:16px;align-items:start}
+/* respiro tra i blocchi: testata, barra della mappa, mappa, linee, fondo */
+header + .skills{margin-top:18px}
+.legenda{margin-top:26px}
 .stage{position:relative;background:#1f1b18;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 canvas{display:block;width:100%;height:auto}
 .ov{position:absolute;inset:0;pointer-events:none}
@@ -265,16 +271,19 @@ canvas{display:block;width:100%;height:auto}
 .side .chi .mod{font-family:var(--f-mono);font-size:13px;background:#f0eadf;border:1px solid var(--pline);padding:1px 6px;color:var(--pink)}
 .side .frase{font-family:var(--f-display);font-size:16px;line-height:1.25;margin:0;color:var(--ink)}
 .side .sks{display:flex;flex-wrap:wrap;gap:4px 10px;font-family:var(--f-mono);font-size:15px}
-.fondo{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:16px 40px;align-items:stretch;border-top:3px solid #15120f;margin-top:6px;padding-top:6px}
+.fondo{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px 40px;align-items:stretch;border-top:3px solid #15120f;margin-top:30px;padding-top:22px}
 .registro{display:flex;flex-direction:column;gap:8px;min-width:0}
 .fondo .loghead{margin:12px 0 0}
 .fondo .log{flex:1;height:auto;min-height:280px;font-size:15px}
 @media (max-width:900px){.fondo{grid-template-columns:minmax(0,1fr)}.fondo .log{flex:none;height:190px;min-height:0}}
-.imp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.imp li{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
-.imp b{font-family:var(--f-display);font-weight:500;color:var(--c);font-size:15px}
-.imp span{font-size:14.5px;line-height:1.45;color:var(--ink)}
-@media (max-width:560px){.imp{grid-template-columns:minmax(0,1fr)}}
+.giroimp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.giroimp li{position:relative;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:8px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}
+.giroimp li:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px}
+.giroimp em{font-style:normal;font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;color:var(--c)}
+.giroimp b{font-family:var(--f-display);font-weight:500;font-size:17px;color:var(--ink)}
+.giroimp span{font-size:14px;line-height:1.4;color:var(--muted)}
+.ricom{margin:0;font-size:14px;color:var(--muted)}
+@media (max-width:1180px){.giroimp{grid-template-columns:minmax(0,1fr);gap:20px}.giroimp li:not(:last-child)::after{content:"↓";right:auto;left:22px;top:auto;bottom:-19px;transform:none}}
 .vedi{display:flex;flex-direction:column;gap:14px;padding-block:12px 8px}
 .vedi h2{font-family:var(--f-display);font-size:clamp(24px,3vw,32px);margin:0}
 .vedi .lead{margin:0;color:var(--muted);max-width:70ch;font-size:16px}
@@ -499,6 +508,11 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
   .barra .seg .lab{flex:0 0 auto;padding-inline:8px;font-size:11px}
   .loghead .controls.mini{display:none}
   .wrap{padding-block:14px 40px;gap:12px}
+  header{row-gap:24px}
+  header + .skills{margin-top:14px}
+  .main{gap:24px}
+  .legenda{margin-top:18px}
+  .fondo{margin-top:22px;padding-top:18px}
   .sub,.uffici{font-size:14px}
   .apertura{font-size:17px}
   .cifre b{font-size:26px}.cifre span{font-size:12.5px}
@@ -531,21 +545,21 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
       <p class="apertura">Questa è la simulazione della produzione di un set di immagini pubblicitarie per lanciare nuove campagne o fare refresh creativo di quelle esistenti.</p>
       <p class="sub">Qui si vede il processo per intero, dal brief del cliente al set finito. Davide mantiene sempre il potere decisionale: dopo i primi lavori automatizzati, viene chiamato in causa per approvare idee creative e testi, poi valida il set finale. Tutto il resto del lavoro lo fanno gli apprendisti:</p>
       <ul class="uffici">
-        <li style="--c:var(--consegnare)"><span><b>La regia</b> studia il cliente e guarda i KPI delle ultime campagne.</span></li>
-        <li style="--c:var(--decidere)"><span><b>Lo stratega</b> organizza i lavori e definisce i ruoli.</span></li>
-        <li style="--c:#e46b9b"><span><b>L'art director</b> guida il copywriter e il designer.</span></li>
-        <li style="--c:var(--controlli)"><span><b>La «polizia»</b> verifica che sia stato tutto rispettato.</span></li>
-        <li style="--c:var(--higgsfield)"><span><b>Tanti altri apprendisti</b> producono tutto.</span></li>
+        <li style="--c:var(--consegnare)"><b>La regia</b><span>Studia il cliente e guarda i KPI delle ultime campagne.</span></li>
+        <li style="--c:var(--decidere)"><b>Lo stratega</b><span>Organizza i lavori e definisce i ruoli.</span></li>
+        <li style="--c:#e46b9b"><b>L'art director</b><span>Guida il copywriter e il designer.</span></li>
+        <li style="--c:var(--controlli)"><b>La «polizia»</b><span>Verifica che sia stato tutto rispettato.</span></li>
+        <li style="--c:var(--higgsfield)"><b>Tanti apprendisti</b><span>Producono tutto.</span></li>
       </ul>
     </div>
     <div class="testa-dx">
       <ul class="cifre">
-        <li style="--c:var(--arancio)"><b id="n-pro">17</b><span>professionisti al lavoro</span></li>
-        <li style="--c:var(--davide)"><b>2</b><span>decisioni di Davide</span></li>
-        <li style="--c:var(--controlli)"><b>8</b><span>controlli a macchina</span></li>
+        <li style="--led:#4fe36a"><b id="n-pro">17</b><span>professionisti al lavoro</span></li>
+        <li style="--led:#ff4b4b"><b>2</b><span>decisioni di Davide</span></li>
+        <li style="--led:#3d8bff"><b>8</b><span>controlli a macchina</span></li>
       </ul>
     <section class="board" aria-label="Tabellone del set">
-      <div class="cell neon c-now" id="c-now"><div class="c-passo" id="c-passo"><div class="k">Passo</div><div class="v" id="b-step">1</div><div class="n" id="b-stepn">Conosci il cliente</div></div><div class="c-who" id="c-who"><div class="k">Al lavoro</div><div class="v" id="b-who">Regia</div><div class="n" id="b-whon">orchestratore</div></div></div>
+      <div class="cell neon c-now" id="c-now"><svg class="giro" aria-hidden="true"><rect class="coda" pathLength="100"/><rect class="testa" pathLength="100"/></svg><div class="c-passo" id="c-passo"><div class="k">Passo</div><div class="v" id="b-step">1</div><div class="n" id="b-stepn">Conosci il cliente</div></div><div class="c-who" id="c-who"><div class="k">Al lavoro</div><div class="v" id="b-who">Regia</div><div class="n" id="b-whon">orchestratore</div></div></div>
       <div class="cell"><div class="k">Set</div><div class="v">10 creative</div><div class="n">Settore: apparecchi acustici</div></div>
       <div class="cell"><div class="k">Costo</div><div class="v" id="b-cr">0,00 €</div><div class="n" id="b-crn">Higgsfield · 0,07 € a creativa</div></div>
       <div class="cell c-ck"><div class="k">Controlli attivi</div><div class="v" id="b-ck">0 / 8</div><div class="n">script senza AI, costo zero</div></div>
@@ -596,13 +610,14 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
   </div>
   <section class="vedi impara" aria-labelledby="vedi-t">
     <h2 id="vedi-t">Cosa impara a ogni giro</h2>
-    <p class="lead">Ogni set lascia qualcosa allo Studio: il giro dopo parte più avanti del primo.</p>
-    <ul class="imp">
-      <li style="--c:var(--libere)"><b>Il gusto di Davide</b><span>Le creative approvate entrano come «piace», le scartate come «non piace», con il motivo di Davide alla lettera. Art director e designer lo leggono prima di lavorare.</span></li>
-      <li style="--c:var(--controlli)"><b>Gli errori diventano controlli</b><span>Un errore che si può misurare diventa uno script: da lì la «polizia» lo ferma da sola in ogni set, in pochi secondi e a costo zero.</span></li>
-      <li style="--c:var(--capire)"><b>I numeri delle campagne</b><span>Al passo 2 la Regia legge i KPI del giro prima: chi ha vinto, chi ha perso, chi non ha speso. Lo stratega decide il set nuovo su quei numeri.</span></li>
-      <li style="--c:var(--scrivere)"><b>La banca dei testi</b><span>I testi approvati finiscono nel cassetto del cliente: il copywriter riparte da lì, non da un foglio bianco.</span></li>
-    </ul>
+    <p class="lead">Ogni giro lascia qualcosa allo Studio: il prossimo parte più avanti.</p>
+    <ol class="giroimp">
+      <li style="--c:var(--capire)"><em>Passo 2</em><b>I numeri</b><span>La Regia legge i KPI del giro prima.</span></li>
+      <li style="--c:var(--scrivere)"><em>Passo 9</em><b>I testi</b><span>Gli approvati vanno nel cassetto del cliente.</span></li>
+      <li style="--c:var(--libere)"><em>Passo 13</em><b>Il gusto</b><span>Approvate «piace», scartate «non piace», col motivo.</span></li>
+      <li style="--c:var(--controlli)"><em>Dopo il giro</em><b>I controlli</b><span>Un errore che si misura diventa uno script.</span></li>
+    </ol>
+    <p class="ricom">↻ Il giro dopo riparte dal passo 1, con tutto questo già in casa.</p>
     <div class="apri">
       <button type="button" class="aprib" data-pan="chi">Chi lavora nello Studio <span>→</span></button>
       <button type="button" class="aprib" data-pan="davide">Quando decide Davide <span>→</span></button>
@@ -2023,12 +2038,12 @@ function update(dt){
 let last = performance.now();
 let visibile = true, ultimoDisegno = 0;
 if ("IntersectionObserver" in window) new IntersectionObserver(e => { visibile = e[0].isIntersecting; }).observe($("stage"));
-let neonT = null, neonAng = 0;
+let neonT = null, neonPos = 0;
 function frame(t){
   requestAnimationFrame(frame);
   // la luce del neon gira con velocità e pausa della simulazione, anche quando la mappa è fuori vista
   const dn = Math.min(64, t - (neonT ?? t)); neonT = t;
-  if (!paused && !ended && !document.hidden){ neonAng = (neonAng + dn * speed * 0.1) % 360; board.style.setProperty("--ang", neonAng.toFixed(1) + "deg"); }
+  if (!paused && !ended && !document.hidden){ neonPos = (neonPos + dn * speed * 0.025) % 100; board.style.setProperty("--off", (-neonPos).toFixed(2)); board.style.setProperty("--off2", (13 - neonPos).toFixed(2)); }
   if (!visibile || document.hidden){ last = t; return; }   // scena fuori vista: si ferma e non consuma
   const dt = Math.min(64, t-last); last = t;
   if (!paused) NOW += dt*speed;
