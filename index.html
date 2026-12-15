@@ -239,11 +239,11 @@ canvas{display:block;width:100%;height:auto}
   display:flex;flex-direction:column;gap:.25cqw;padding:.7cqw 1cqw .8cqw;transition:filter .35s,box-shadow .35s,opacity .35s}
 .in > b{font-family:var(--f-display);font-weight:700;font-size:1.5cqw;line-height:1;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:.6cqw}
 .in small{font-family:var(--f-body);font-weight:700;font-size:1.12cqw;line-height:1.15}
-.in .ld{display:inline-flex;gap:.3cqw}
-.in .ld i{width:.7cqw;height:.7cqw;background:#5a2420;animation:ldr .52s steps(1) infinite}
-.in .ld i+i{animation-name:lda}
+.in .ld{display:inline-flex;flex-direction:column;gap:.25cqw} /* il lampeggiante: rosso sopra, blu sotto */
+.in .ld i{width:.65cqw;height:.65cqw;background:#5a2420;animation:ldr .52s steps(1) infinite}
+.in .ld i+i{animation-name:lda;background:#16264f}
 @keyframes ldr{0%{background:#ff3b30;box-shadow:0 0 .5cqw #ff3b30}50%{background:#5a2420;box-shadow:none}}
-@keyframes lda{0%{background:#5a3a10;box-shadow:none}50%{background:#ffb02e;box-shadow:0 0 .5cqw #ffb02e}}
+@keyframes lda{0%{background:#16264f;box-shadow:none}50%{background:#2f6bff;box-shadow:0 0 .5cqw #2f6bff}}
 /* A · insegna di bottega in ferro battuto: targa di pergamena, bordo scuro, fascia del colore della stanza */
 [data-insegne="ferro"] .in{background:#f3e6c4;color:#2a1f17;border:.3cqw solid #2a1f17;border-top:.75cqw solid var(--c);box-shadow:.45cqw .45cqw 0 #0f0b08;filter:brightness(.8)}
 [data-insegne="ferro"] .in.on{filter:none;box-shadow:.45cqw .45cqw 0 #0f0b08,0 0 1.4cqw color-mix(in srgb,var(--c) 80%,transparent)}
@@ -260,7 +260,7 @@ canvas{display:block;width:100%;height:auto}
 [data-insegne="led"] .in small{color:#d9cdbb}
 [data-insegne="led"] .in.on{border-color:var(--c);box-shadow:0 0 1.2cqw color-mix(in srgb,var(--c) 70%,transparent),inset 0 0 0 .15cqw #000}
 [data-insegne="led"] .in.on > b{text-shadow:0 0 .7cqw var(--c)}
-@media (prefers-reduced-motion:reduce){.in .ld i{animation:none;background:#ff3b30}.in .ld i+i{background:#ffb02e}[data-insegne="stendardo"] .in.on{animation:none}}
+@media (prefers-reduced-motion:reduce){.in .ld i{animation:none;background:#ff3b30}.in .ld i+i{background:#2f6bff}[data-insegne="stendardo"] .in.on{animation:none}}
 .skills{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-family:var(--f-mono);font-size:16px;line-height:1;color:var(--muted)}
 .skills .skt{color:var(--ink);font-family:var(--f-body);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .sk{display:inline-flex;align-items:center;gap:6px;transition:color .2s}
@@ -372,7 +372,7 @@ body.noscroll{overflow:hidden}
 .bubble.dav{background:var(--davide);color:#1d0f0f}
 .bubble.dav::after{border-top-color:var(--davide)}
 .dim{position:absolute;inset:0;pointer-events:none;transition:opacity .4s}
-.stamp{position:absolute;left:14px;bottom:14px;pointer-events:auto;background:var(--davide);color:#1d0f0f;border:0;border-radius:8px;padding:10px 16px;font-family:var(--f-display);font-size:17px;box-shadow:0 3px 0 #8f3633}
+.stamp{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);text-align:center;pointer-events:auto;background:var(--davide);color:#1d0f0f;border:0;border-radius:8px;padding:10px 16px;font-family:var(--f-display);font-size:17px;box-shadow:0 3px 0 #8f3633}
 .stamp small{display:block;font-family:var(--f-body);font-size:11px;opacity:.85}
 .stamp.via{background:var(--libere);color:#0f1d12;box-shadow:0 3px 0 #2f7a43,0 0 0 4px rgba(95,207,122,.25);animation:viapulse 1.6s ease-in-out infinite}
 @keyframes viapulse{50%{box-shadow:0 3px 0 #2f7a43,0 0 0 9px rgba(95,207,122,0)}}
@@ -523,7 +523,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
   .scroller{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
   .scroller::-webkit-scrollbar{display:none}
   .world{width:820px}
-  .stamp{position:static;display:block;width:calc(100% - 20px);margin:10px}
+  .stamp{position:static;transform:none;display:block;width:calc(100% - 20px);margin:10px}
   .stamp[hidden]{display:none}
   .hint{display:block;transition:opacity .4s;position:absolute;right:8px;top:8px;background:rgba(37,33,29,.9);border:1px solid var(--line);border-radius:5px;padding:2px 7px;font-size:11px;color:var(--muted);pointer-events:none}
   .side{padding:28px 14px 14px}
@@ -1346,7 +1346,7 @@ const INSEGNE = [
   { id:"consegna", nome:"Consegna", cosa:"il set finito va nella cartella", c:"#d9a77a", at:P(11,0,58), in:[452,62] },
   { id:"produzione", nome:"Produzione", cosa:"gli apprendisti dipingono il set", c:"#e9f23a", at:P(18,2.3,0), in:[506,300] },
   { id:"polizia", nome:"Polizia dei contenuti", cosa:"controlli a macchina su testi e immagini", c:"#e8c94a", at:P(18,7.1,0), in:[452,348], luci:true },
-  { id:"davide", nome:"Studio di Davide", cosa:"chiede il set, approva testi e idee, valida il set finito", c:"#f07470", at:P(14,14,0), in:[214,350] },
+  { id:"davide", nome:"Studio di Davide", cosa:"chiede il set, approva testi e idee, valida il set finito", c:"#f07470", at:P(14,14,0), in:[92,350] }, // a sinistra: al centro in basso c'è il pulsante Timbra / Via
   { id:"creativo", nome:"Reparto creativo", cosa:"l'idea, i testi e il prompt di ogni creativa", c:"#e46b9b", at:P(4.45,14,0), in:[62,288] },
 ];
 const STILE_INSEGNE = (() => { try { const v = new URLSearchParams(location.search).get("insegne"); return ["ferro","stendardo","led"].includes(v) ? v : "led"; } catch (e) { return "led"; } })();
@@ -1705,9 +1705,41 @@ function drawDesk(id){
   if (o === "tavolo"){ box(cx-0.3,cy-0.2,0.55,0.4,1,"#fff3cf",H); for (let k=0;k<3;k++){ const q = P(cx-0.2+k*0.14,cy,H+1.2); g.fillStyle = ["#c2463a","#e0b04a","#6f9a4c"][k]; g.beginPath(); g.arc(q.x,q.y,1,0,7); g.fill(); } }
   if (id === "davide"){ box(cx+0.3,cy-0.12,0.3,0.25,4,"#f07470",H); }
 }
+// luci «fuori dal tempo» sui personaggi, come in un videogioco di strategia:
+// Davide ha il cerchio d'oro a terra e l'alone d'oro, sempre; chi lavora ha l'alone verde dei LED della testata;
+// apprendisti e polizia brillano piano del colore di ogni loro parte, anche da fermi
+const ORO = "242,193,78", VERDE = "79,227,106";
+function respiro(periodo, fase = 0){ return RM ? .5 : .5 + .5*Math.sin(NOW/periodo*Math.PI*2 + fase); }
+function alone(x, y, r, rgb, a){
+  const gl = g.createRadialGradient(x,y,0,x,y,r);
+  gl.addColorStop(0, `rgba(${rgb},${a.toFixed(3)})`); gl.addColorStop(.45, `rgba(${rgb},${(a*.45).toFixed(3)})`); gl.addColorStop(1, `rgba(${rgb},0)`);
+  g.fillStyle = gl; g.beginPath(); g.arc(x,y,r,0,7); g.fill();
+}
+function cerchioDavide(s, forte){ // il cerchio del personaggio principale: a terra, col bordo LED e quattro punti che girano
+  const b = respiro(forte ? 700 : 2200), k = forte ? 1.35 + .1*b : 1, rx = 9*k, ry = 3.6*k;
+  g.save();
+  g.fillStyle = `rgba(${ORO},${((forte ? .22 : .12) + .08*b).toFixed(3)})`; g.beginPath(); g.ellipse(s.x,s.y,rx,ry,0,0,7); g.fill();
+  g.shadowColor = `rgba(${ORO},.9)`; g.shadowBlur = (forte ? 10 : 6)*SC;
+  g.strokeStyle = `rgba(255,224,140,${(.75 + .25*b).toFixed(3)})`; g.lineWidth = forte ? 1.3 : 1;
+  g.beginPath(); g.ellipse(s.x,s.y,rx,ry,0,0,7); g.stroke();
+  const giro = RM ? .4 : NOW/(forte ? 600 : 1600); g.fillStyle = "#fff3c4";
+  for (let i=0;i<4;i++){ const a = giro + i*Math.PI/2; g.beginPath(); g.arc(s.x + Math.cos(a)*rx, s.y + Math.sin(a)*ry, forte ? 1 : .8, 0, 7); g.fill(); }
+  g.restore();
+}
+const LUCE_COL = new Map();
+function luceDi(c, a){ a = Math.round(a*20)/20; const key = c + a; let v = LUCE_COL.get(key); if (!v){ v = `rgba(${hex(c).join(",")},${a})`; LUCE_COL.set(key, v); } return v; }
+function aura(ox, oy, u, a, sfoca, disegna){ // la luce magica: la figura ridisegnata coi quadretti allargati, sfocata, ogni parte del suo colore
+  g.save(); g.filter = `blur(${sfoca}px)`;
+  disegna((x,y,w,h,c) => { g.fillStyle = luceDi(c, a); g.fillRect(ox + (x-1)*u, oy + (y-1)*u, (w+2)*u, (h+2)*u); });
+  g.restore();
+}
 function drawPerson(p){ // Davide è l'unico umano; tutti gli altri sono i suoi apprendisti: elfi dalla pelle verde, a quadretti
   if (p.fuori) return;
   const s = P(p.x, p.y, zAt(p.x, p.y));
+  if (p.id === "davide"){
+    const forte = world.davLit || p.working, b = respiro(forte ? 700 : 2200);
+    cerchioDavide(s, forte); alone(s.x, s.y-12, (forte ? 25 : 17) + 3*b, ORO, (forte ? .42 : .24) + .1*b);
+  } else if (p.working){ const b = respiro(900, p.x); alone(s.x, s.y-12, 15 + 2*b, VERDE, .32 + .1*b); }
   const u = SC;   // grandezza di un quadretto, in pixel reali: uguale per tutti
   const walking = p.path.length > 0, t = NOW/1000;
   const bob = walking ? Math.floor(t*8)%2 : (p.working ? Math.floor(t*5)%2 : 0);
@@ -1773,6 +1805,8 @@ function drawRobot(r){ // la polizia dei contenuti: elfi anche loro, con bandoli
   g.save(); g.setTransform(1,0,0,1,0,0);
   const ox = Math.round(s.x*SC), oy = Math.round(s.y*SC) - bob*u;
   const px = (x,y,w,h,c) => { g.fillStyle = c; g.fillRect(ox + x*u, oy + y*u, w*u, h*u); };
+  // la polizia brilla piano anche da ferma, più forte durante i controlli
+  aura(ox, oy, u, run ? .5 : .26 + .08*respiro(2600, r.x), (run ? 3 : 2)*SC, q => drawElfo(q, { col:"#f2efe6", working:false }, run, NOW/1000, false, true));
   drawElfo(px, { col:"#f2efe6", working:false }, run, NOW/1000, false, true);
   const bianco = "#f6f1e6", rosso = "#c8281e";
   px(-3,-9,1,1,bianco); px(-2,-8,1,1,bianco); px(-1,-7,1,1,bianco); px(0,-6,1,1,bianco); // bandoliera
@@ -1817,7 +1851,10 @@ function drawApprendista(a){ // gli apprendisti della produzione: elfi col penne
   g.save(); g.setTransform(1,0,0,1,0,0);
   const bob = lavora ? Math.floor(NOW/170 + a.k)%2 : 0, ox = Math.round(s.x*SC), oy = Math.round(s.y*SC) - bob*u;
   const px = (x,y,w,h,c) => { g.fillStyle = c; g.fillRect(ox + x*u, oy + y*u, w*u, h*u); };
-  drawElfo(px, { col:"#e9f23a", working:lavora }, !!(a.cur && a.cur.walking), NOW/1000 + a.k, (Math.floor(NOW/90) + a.k*13) % 46 === 0);
+  const cammina = !!(a.cur && a.cur.walking), tt = NOW/1000 + a.k, occhi = (Math.floor(NOW/90) + a.k*13) % 46 === 0;
+  // la luce magica, sempre accesa: più viva mentre dipinge
+  aura(ox, oy, u, lavora ? .5 : .26 + .08*respiro(2600, a.k), (lavora ? 3 : 2)*SC, q => drawElfo(q, { col:"#e9f23a", working:lavora }, cammina, tt, occhi));
+  drawElfo(px, { col:"#e9f23a", working:lavora }, cammina, tt, occhi);
   const arm = lavora ? Math.floor(NOW/150 + a.k)%2 : 0;
   px(4,-10-arm,1,4,"#6e4222"); px(4,-11-arm,1,1, lavora ? TINTE[a.k] : "#d8c8a8");
   g.restore();
