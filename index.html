@@ -1726,12 +1726,21 @@ function cerchioDavide(s, forte){ // il cerchio del personaggio principale: a te
   for (let i=0;i<4;i++){ const a = giro + i*Math.PI/2; g.beginPath(); g.arc(s.x + Math.cos(a)*rx, s.y + Math.sin(a)*ry, forte ? 1 : .8, 0, 7); g.fill(); }
   g.restore();
 }
-const LUCE_COL = new Map();
-function luceDi(c, a){ a = Math.round(a*20)/20; const key = c + a; let v = LUCE_COL.get(key); if (!v){ v = `rgba(${hex(c).join(",")},${a})`; LUCE_COL.set(key, v); } return v; }
-function aura(ox, oy, u, a, sfoca, disegna){ // la luce magica: la figura ridisegnata coi quadretti allargati, sfocata, ogni parte del suo colore
-  g.save(); g.filter = `blur(${sfoca}px)`;
-  disegna((x,y,w,h,c) => { g.fillStyle = luceDi(c, a); g.fillRect(ox + (x-1)*u, oy + (y-1)*u, (w+2)*u, (h+2)*u); });
-  g.restore();
+// la luce magica: la figura ridisegnata coi quadretti allargati e sfocata, ogni parte del suo colore.
+// La sfocatura costa: ogni posa si sfoca una volta sola e si tiene da parte, poi si ricopia (con l'intensità del momento)
+const AURE = new Map(), AURA_X0 = -14, AURA_Y0 = -28, AURA_W = 30, AURA_H = 36;   // il riquadro della posa, in quadretti
+function aura(ox, oy, u, a, sfoca, disegna){
+  const rett = []; disegna((x,y,w,h,c) => rett.push(x,y,w,h,c));
+  const key = sfoca + "|" + rett.join(",");
+  let sp = AURE.get(key);
+  if (!sp){
+    if (AURE.size > 300) AURE.clear();                       // pose finite, ma per sicurezza la scorta non cresce all'infinito
+    sp = document.createElement("canvas"); sp.width = AURA_W*u; sp.height = AURA_H*u;
+    const q = sp.getContext("2d"); q.filter = `blur(${sfoca}px)`;
+    for (let i=0;i<rett.length;i+=5){ const [x,y,w,h,c] = rett.slice(i,i+5); q.fillStyle = c; q.fillRect((x-1-AURA_X0)*u, (y-1-AURA_Y0)*u, (w+2)*u, (h+2)*u); }
+    AURE.set(key, sp);
+  }
+  g.globalAlpha = a; g.drawImage(sp, ox + AURA_X0*u, oy + AURA_Y0*u); g.globalAlpha = 1;
 }
 function drawPerson(p){ // Davide è l'unico umano; tutti gli altri sono i suoi apprendisti: elfi dalla pelle verde, a quadretti
   if (p.fuori) return;
@@ -2075,12 +2084,17 @@ function update(dt){
 let last = performance.now();
 let visibile = true, ultimoDisegno = 0;
 if ("IntersectionObserver" in window) new IntersectionObserver(e => { visibile = e[0].isIntersecting; }).observe($("stage"));
-let neonT = null, neonPos = 0;
+let neonT = null, neonPos = 0, ultimoNeon = 0, boardVisibile = true;
+if ("IntersectionObserver" in window) new IntersectionObserver(e => { boardVisibile = e[0].isIntersecting; }).observe(board);
 function frame(t){
   requestAnimationFrame(frame);
   // la luce del neon gira con velocità e pausa della simulazione, anche quando la mappa è fuori vista
   const dn = Math.min(64, t - (neonT ?? t)); neonT = t;
-  if (!paused && !ended && !document.hidden){ neonPos = (neonPos + dn * speed * 0.025) % 100; board.style.setProperty("--off", (-neonPos).toFixed(2)); board.style.setProperty("--off2", (13 - neonPos).toFixed(2)); }
+  if (!paused && !ended && !document.hidden){
+    neonPos = (neonPos + dn * speed * 0.025) % 100;
+    // la luce avanza sempre, ma il riquadro si ridisegna solo se si vede e al massimo 30 volte al secondo: col bagliore costa
+    if (boardVisibile && t - ultimoNeon >= 32){ ultimoNeon = t; board.style.setProperty("--off", (-neonPos).toFixed(2)); board.style.setProperty("--off2", (13 - neonPos).toFixed(2)); }
+  }
   if (!visibile || document.hidden){ last = t; return; }   // scena fuori vista: si ferma e non consuma
   const dt = Math.min(64, t-last); last = t;
   if (!paused) NOW += dt*speed;
