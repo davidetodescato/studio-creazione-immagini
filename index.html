@@ -678,7 +678,7 @@ const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function hex(c){ c = c.replace("#",""); return [0,2,4].map(i => parseInt(c.substr(i,2),16)); }
 const SHADE = new Map();
 function shade(c,k){ const key = c+k; let v = SHADE.get(key); if (v) return v; const [r,gg,b] = hex(c); const f = x => Math.max(0,Math.min(255,Math.round(x*k))); v = `rgb(${f(r)},${f(gg)},${f(b)})`; SHADE.set(key, v); return v; }
-function poly(pts, fill, stroke){ g.beginPath(); pts.forEach((p,i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); g.closePath(); g.fillStyle = fill; g.fill(); if (stroke){ g.strokeStyle = stroke; g.lineWidth = .6; g.lineJoin = "round"; g.stroke(); } }
+function poly(pts, fill, stroke){ if (REC) for (const p of pts){ if (p.x < REC.x0) REC.x0 = p.x; if (p.x > REC.x1) REC.x1 = p.x; if (p.y < REC.y0) REC.y0 = p.y; if (p.y > REC.y1) REC.y1 = p.y; } g.beginPath(); pts.forEach((p,i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); g.closePath(); g.fillStyle = fill; g.fill(); if (stroke){ g.strokeStyle = stroke; g.lineWidth = .6; g.lineJoin = "round"; g.stroke(); } }
 function grad(a, b, c0, c1){ const gr = g.createLinearGradient(a.x, a.y, b.x, b.y); gr.addColorStop(0, c0); gr.addColorStop(1, c1); return gr; }
 function ombra(x,y,w,d,blur=6,a=.28){ const e = blur/30; for (let k=0;k<3;k++){ const m = e*(2-k); poly([P(x-m,y-m),P(x+w+m,y-m),P(x+w+m,y+d+m),P(x-m,y+d+m)], `rgba(25,14,6,${(a*.26).toFixed(3)})`); } }
 const BOX = new Map(); // le sfumature di ogni scatola si calcolano una volta sola
@@ -799,7 +799,7 @@ for (let r=0;r<3;r++) for (let c=0;c<3;c++) APP.push({ x:14.0+c*1.4, y:1.25+r*1.
 const GLOBO = { x:4.85, y:5.95 }; // mappamondo dell'ascolto del mercato, alle spalle dello stratega
 const LAV = { x0:3.0, x1:6.7, y:3.55 }; // la lavagna bianca dello stratega, in fondo alla stanza davanti alla libreria, larga quasi tutta la parete
 const PORTA = { x:10.4 }; // l'ingresso della bottega, sul muretto davanti
-const world = { luceT:null, lav:0, lavT:null, globo:false, archOpen:false, boardFlash:0, engine:"higgsfield", machineRun:false, frames:0, credits:0, davLit:false };
+const world = { luceT:null, lav:0, lavT:null, post:0, postT:null, globo:false, archOpen:false, boardFlash:0, engine:"higgsfield", machineRun:false, frames:0, credits:0, davLit:false };
 let particles = [];
 
 /* ---------- motore del tempo (pausa, velocità, salti) ---------- */
@@ -1215,7 +1215,7 @@ function resetTo(i){
   world.luceT = null; $("stage").classList.remove("inizio"); $("salta").hidden = true;
   $("stamp").classList.remove("via"); $("stampt").textContent = "Timbra";
   robots.forEach(r => { r.state = idx(ROBOT_STEP[r.id]) < i ? "ok" : "idle"; r.bubble = null; });
-  world.archOpen = i > 0; world.globo = false; world.lav = i > 3 ? 1 : 0; world.lavT = null; world.boardFlash = 0; world.machineRun = false; world.davLit = false; showDim(false); $("stamp").hidden = true;
+  world.archOpen = i > 0; world.globo = false; world.lav = i > 3 ? 1 : 0; world.lavT = null; world.post = i > 3 ? 1 : 0; world.postT = null; world.boardFlash = 0; world.machineRun = false; world.davLit = false; showDim(false); $("stamp").hidden = true;
   world.frames = i > idx("12") ? 10 : 0;
   world.credits = world.engine === "higgsfield" ? world.frames * 3.5 : 0;
   refreshBoard();
@@ -1475,6 +1475,22 @@ function lowWall(x0,y0,x1,y1,h,col){ // muretto basso, lungo x o lungo y
   if (y0 === y1) box(x0, y0-0.09, x1-x0, 0.18, h, col);
   else box(x0-0.09, y0, 0.18, y1-y0, h, col);
 }
+// oggetti che non cambiano ma coprono i personaggi (colonne, piante, muretti, scrivanie): ridisegnarli pezzo per pezzo
+// a ogni fotogramma era più di metà del lavoro della mappa. Si disegnano una volta in un'immaginetta e poi si ricopiano.
+let REC = null; const SPRITE = new Map(), MISURA = document.createElement("canvas").getContext("2d");
+function fisso(key, fn){
+  let s = SPRITE.get(key);
+  if (!s){
+    const vero = g;
+    REC = { x0:1e9, y0:1e9, x1:-1e9, y1:-1e9 }; g = MISURA; g.setTransform(SC,0,0,SC,0,0); fn(); const b = REC; REC = null;   // prima passata: quanto è grande
+    const m = 18, x0 = Math.floor(b.x0 - m), y0 = Math.floor(b.y0 - m), w = Math.ceil(b.x1 + m) - x0, h = Math.ceil(b.y1 + m) - y0;
+    const c = document.createElement("canvas"); c.width = w*SC; c.height = h*SC;
+    g = c.getContext("2d"); g.setTransform(SC,0,0,SC,-x0*SC,-y0*SC); fn(); g = vero;
+    if (SPRITE.size > 400) SPRITE.clear();
+    s = { c, x0, y0, w, h }; SPRITE.set(key, s);
+  }
+  g.drawImage(s.c, s.x0, s.y0, s.w, s.h);
+}
 function column(x,y,h,col){ ombra(x-0.15,y-0.15,0.3,0.3,4,.25); box(x-0.12,y-0.12,0.24,0.24,h,col); box(x-0.18,y-0.18,0.36,0.36,2.5,col,h); }
 function sky(y0,y1,z0,z1,zs){ // finestra ad arco sul muro sinistro, cielo di tramonto
   const arch = []; const yc = (y0+y1)/2, r = (y1-y0)/2;
@@ -1594,7 +1610,9 @@ function ledMacchina(x0,y0,x1,y1,o){ // striscia LED sul nastro della macchina: 
     const ph = (((o+k) - Math.floor(NOW/60)) % 9 + 9) % 9, acceso = RM || ph < 3;
     return acceso ? ["#f6ff6a","rgba(233,242,58,.4)"] : ["#9aa024",null]; });
 }
-const RIGHE = [["#9b7fd8",0.95],["#e8c15a",0.7],["#7cc79c",0.85],["#f0953f",0.6],["#e46b9b",0.8]];
+const RIGHE = [["#9b7fd8",0.52],["#e8c15a",0.42],["#7cc79c",0.49],["#f0953f",0.38],["#e46b9b",0.46]]; // gli appunti a sinistra, i post-it a destra
+// i post-it della strategia: escono uno alla volta mentre la stanza della Strategia lavora (niente blu: è della polizia)
+const POSTIT = ["#f6e05e","#f6a3c0","#9fe0a8","#f7b267","#c9b3f0","#f6e05e","#f7b267","#9fe0a8","#f6a3c0","#c9b3f0","#f6e05e","#f7b267"];
 function drawLavagna(){ // lavagna bianca su gambe: titoli colorati e righe scritte; la penna vola dove scrive
   const L = LAV, w = people.stratega && people.stratega.working;
   if (w){ if (world.lavT !== null) world.lav = Math.min(1, world.lav + (NOW - world.lavT)/1900); world.lavT = NOW; } else world.lavT = null;
@@ -1625,6 +1643,23 @@ function drawLavagna(){ // lavagna bianca su gambe: titoli colorati e righe scri
     g.restore();
     if (!RM){ const k = Math.floor(NOW/90)%3; g.fillStyle = ["#e8c15a","#b892e6","#f6a3c0"][k]; g.fillRect(bx-4+k*2, by-10-k*2, 1.4, 1.4); }
   }
+  // i post-it: tre colonne per quattro file sulla metà destra, un po' storti; il nuovo arriva con un piccolo salto
+  const stanza = STANZA_ACCESA.strategia();
+  if (stanza){ if (world.postT !== null) world.post = Math.min(1, world.post + (NOW - world.postT)/7000); world.postT = NOW; } else world.postT = null;
+  const np = POSTIT.length, usciti = world.post*np;
+  const angoli = (t0,t1,za,zb) => { const q = [at(t0,zb),at(t1,zb),at(t1,za),at(t0,za)]; g.beginPath(); q.forEach((p,i) => i ? g.lineTo(p.x,p.y) : g.moveTo(p.x,p.y)); g.closePath(); };
+  POSTIT.forEach((col,k) => {
+    const f = Math.max(0, Math.min(1, usciti - k)); if (f <= 0) return;
+    const sc = RM ? 1 : Math.min(1, .55 + f*1.2), cc = k%3, rr = Math.floor(k/3);
+    const jt = ((k*37)%7 - 3)*0.004, jz = ((k*53)%5 - 2)*0.25;
+    const tc = 0.62 + cc*0.135 + jt, zc = z1 - 3.4 - rr*5.1 + jz, hw = 0.055*sc, hh = 1.9*sc;
+    g.fillStyle = "rgba(40,30,20,.22)"; angoli(tc-hw+0.008, tc+hw+0.008, zc-hh-0.5, zc+hh-0.5); g.fill();   // l'ombra sotto
+    g.fillStyle = col; angoli(tc-hw, tc+hw, zc-hh, zc+hh); g.fill();
+    g.fillStyle = shade(col,.85); angoli(tc-hw, tc+hw, zc+hh*0.62, zc+hh); g.fill();                         // la striscia di colla
+    if (f >= 1){ g.strokeStyle = "rgba(58,51,48,.75)"; g.lineWidth = .55; g.beginPath();                     // due righe scritte
+      for (const dz of [0.1, -0.9]){ const a = at(tc-hw*0.7, zc+dz), b = at(tc+hw*(0.2 + ((k+dz*3)%3+3)%3*0.2), zc+dz); g.moveTo(a.x,a.y); g.lineTo(b.x,b.y); }
+      g.stroke(); }
+  });
 }
 function drawGlobo(){ // il mappamondo dell'ascolto del mercato: gira veloce, traballa e ha le lucine intorno quando lavora
   const on = world.globo || cardAperta === "ascolto", G = GLOBO;
@@ -1706,8 +1741,7 @@ function drawDesk(id){
   if (id === "davide"){ box(cx+0.3,cy-0.12,0.3,0.25,4,"#f07470",H); }
 }
 // luci «fuori dal tempo» sui personaggi, come in un videogioco di strategia:
-// Davide ha il cerchio d'oro a terra e l'alone d'oro, sempre; chi lavora ha l'alone verde dei LED della testata;
-// apprendisti e polizia brillano piano del colore di ogni loro parte, anche da fermi
+// Davide ha il cerchio d'oro a terra e l'alone d'oro, sempre; chi lavora ha l'alone verde dei LED della testata
 const ORO = "242,193,78", VERDE = "79,227,106";
 function respiro(periodo, fase = 0){ return RM ? .5 : .5 + .5*Math.sin(NOW/periodo*Math.PI*2 + fase); }
 function alone(x, y, r, rgb, a){
@@ -1719,28 +1753,14 @@ function cerchioDavide(s, forte){ // il cerchio del personaggio principale: a te
   const b = respiro(forte ? 700 : 2200), k = forte ? 1.35 + .1*b : 1, rx = 9*k, ry = 3.6*k;
   g.save();
   g.fillStyle = `rgba(${ORO},${((forte ? .22 : .12) + .08*b).toFixed(3)})`; g.beginPath(); g.ellipse(s.x,s.y,rx,ry,0,0,7); g.fill();
-  g.shadowColor = `rgba(${ORO},.9)`; g.shadowBlur = (forte ? 10 : 6)*SC;
-  g.strokeStyle = `rgba(255,224,140,${(.75 + .25*b).toFixed(3)})`; g.lineWidth = forte ? 1.3 : 1;
-  g.beginPath(); g.ellipse(s.x,s.y,rx,ry,0,0,7); g.stroke();
+  // il bagliore del bordo: due tratti larghi e trasparenti sotto il filo, invece dell'ombra sfocata che costa alla scheda grafica
+  g.beginPath(); g.ellipse(s.x,s.y,rx,ry,0,0,7);
+  g.strokeStyle = `rgba(${ORO},.16)`; g.lineWidth = forte ? 5 : 3.6; g.stroke();
+  g.strokeStyle = `rgba(${ORO},.32)`; g.lineWidth = forte ? 2.8 : 2; g.stroke();
+  g.strokeStyle = `rgba(255,224,140,${(.75 + .25*b).toFixed(3)})`; g.lineWidth = forte ? 1.3 : 1; g.stroke();
   const giro = RM ? .4 : NOW/(forte ? 600 : 1600); g.fillStyle = "#fff3c4";
   for (let i=0;i<4;i++){ const a = giro + i*Math.PI/2; g.beginPath(); g.arc(s.x + Math.cos(a)*rx, s.y + Math.sin(a)*ry, forte ? 1 : .8, 0, 7); g.fill(); }
   g.restore();
-}
-// la luce magica: la figura ridisegnata coi quadretti allargati e sfocata, ogni parte del suo colore.
-// La sfocatura costa: ogni posa si sfoca una volta sola e si tiene da parte, poi si ricopia (con l'intensità del momento)
-const AURE = new Map(), AURA_X0 = -14, AURA_Y0 = -28, AURA_W = 30, AURA_H = 36;   // il riquadro della posa, in quadretti
-function aura(ox, oy, u, a, sfoca, disegna){
-  const rett = []; disegna((x,y,w,h,c) => rett.push(x,y,w,h,c));
-  const key = sfoca + "|" + rett.join(",");
-  let sp = AURE.get(key);
-  if (!sp){
-    if (AURE.size > 300) AURE.clear();                       // pose finite, ma per sicurezza la scorta non cresce all'infinito
-    sp = document.createElement("canvas"); sp.width = AURA_W*u; sp.height = AURA_H*u;
-    const q = sp.getContext("2d"); q.filter = `blur(${sfoca}px)`;
-    for (let i=0;i<rett.length;i+=5){ const [x,y,w,h,c] = rett.slice(i,i+5); q.fillStyle = c; q.fillRect((x-1-AURA_X0)*u, (y-1-AURA_Y0)*u, (w+2)*u, (h+2)*u); }
-    AURE.set(key, sp);
-  }
-  g.globalAlpha = a; g.drawImage(sp, ox + AURA_X0*u, oy + AURA_Y0*u); g.globalAlpha = 1;
 }
 function drawPerson(p){ // Davide è l'unico umano; tutti gli altri sono i suoi apprendisti: elfi dalla pelle verde, a quadretti
   if (p.fuori) return;
@@ -1814,8 +1834,6 @@ function drawRobot(r){ // la polizia dei contenuti: elfi anche loro, con bandoli
   g.save(); g.setTransform(1,0,0,1,0,0);
   const ox = Math.round(s.x*SC), oy = Math.round(s.y*SC) - bob*u;
   const px = (x,y,w,h,c) => { g.fillStyle = c; g.fillRect(ox + x*u, oy + y*u, w*u, h*u); };
-  // la polizia brilla piano anche da ferma, più forte durante i controlli
-  aura(ox, oy, u, run ? .5 : .26 + .08*respiro(2600, r.x), (run ? 3 : 2)*SC, q => drawElfo(q, { col:"#f2efe6", working:false }, run, NOW/1000, false, true));
   drawElfo(px, { col:"#f2efe6", working:false }, run, NOW/1000, false, true);
   const bianco = "#f6f1e6", rosso = "#c8281e";
   px(-3,-9,1,1,bianco); px(-2,-8,1,1,bianco); px(-1,-7,1,1,bianco); px(0,-6,1,1,bianco); // bandoliera
@@ -1861,8 +1879,6 @@ function drawApprendista(a){ // gli apprendisti della produzione: elfi col penne
   const bob = lavora ? Math.floor(NOW/170 + a.k)%2 : 0, ox = Math.round(s.x*SC), oy = Math.round(s.y*SC) - bob*u;
   const px = (x,y,w,h,c) => { g.fillStyle = c; g.fillRect(ox + x*u, oy + y*u, w*u, h*u); };
   const cammina = !!(a.cur && a.cur.walking), tt = NOW/1000 + a.k, occhi = (Math.floor(NOW/90) + a.k*13) % 46 === 0;
-  // la luce magica, sempre accesa: più viva mentre dipinge
-  aura(ox, oy, u, lavora ? .5 : .26 + .08*respiro(2600, a.k), (lavora ? 3 : 2)*SC, q => drawElfo(q, { col:"#e9f23a", working:lavora }, cammina, tt, occhi));
   drawElfo(px, { col:"#e9f23a", working:lavora }, cammina, tt, occhi);
   const arm = lavora ? Math.floor(NOW/150 + a.k)%2 : 0;
   px(4,-10-arm,1,4,"#6e4222"); px(4,-11-arm,1,1, lavora ? TINTE[a.k] : "#d8c8a8");
@@ -2015,21 +2031,21 @@ function render(){
   // divisori ad angolo tra i reparti: muretti e colonnine al posto delle linee
   [[2.2,8.2,1.0,-1.0,"#cdb894"],[7.9,8.2,-1.0,-1.0,"#cdb894"],[7.9,3.2,-1.0,1.0,"#cdb894"],
    [8.4,13.8,-1.0,-0.9,"#cdb894"],[0.4,9.0,1.0,1.0,"#cdb894"],
-   [9.2,4.4,1.0,-1.0,"#cdb894"]].forEach(([x,y,dx,dy,c]) => { const f = cornerL(x,y,dx,dy,c); add(x+y+(dy>0?0.5:-0.3), f[0]); add(x+y+(dx>0?0.5:-0.3), f[1]); add(x+y+0.6, f[2]); });
+   [9.2,4.4,1.0,-1.0,"#cdb894"]].forEach(([x,y,dx,dy,c]) => { const f = cornerL(x,y,dx,dy,c), k = `ang${x},${y}`; add(x+y+(dy>0?0.5:-0.3), () => fisso(k+"a", f[0])); add(x+y+(dx>0?0.5:-0.3), () => fisso(k+"b", f[1])); add(x+y+0.6, () => fisso(k+"c", f[2])); });
   // la Regia comanda dall'alto: piedistallo, scale e i tre grandi schermi
   add(PED.x0+PED.y0+0.6, drawPiedistallo, true);
   add(PED.x0+PED.y0+0.7, drawPiedistalloVivo);
   CONSOLE.forEach(([ax,ay,bx,by],k) => add((ax+bx)/2+(ay+by)/2+(k === 2 ? 0.05 : 0), () => drawConsole(k)));
-  ["stratega","ad","copy","designer","italiano","davide"].forEach(id => { const d = deskOf(id); add(d.x+d.w/2+d.y+d.d/2, () => drawDesk(id)); });
+  ["stratega","ad","copy","designer","italiano","davide"].forEach(id => { const d = deskOf(id); add(d.x+d.w/2+d.y+d.d/2, () => { const p = people[id], lit = p.working || (id === "davide" && world.davLit); fisso(`banco${id}|${world.davLit ? 1 : 0}|${lit ? 1 + Math.floor(NOW/220)%2 : 0}`, () => drawDesk(id)); }); });
   // la lavagna dello Stratega, alla sua sinistra: una penna volante la scrive mentre lui decide
   add(LAV.x0+LAV.y+1.2, drawLavagna);
   // l'ingresso della bottega: muretto davanti con un solo varco, in mezzo alle due piante tonde
   add(PORTA.x-0.8+13.9, () => lowWall(9.35,14,PORTA.x-0.55,14,7,"#cdb894"), true);
   add(PORTA.x+0.9+13.9, () => lowWall(PORTA.x+0.55,14,11.5,14,7,"#cdb894"), true);
   add(PORTA.x+13.2, () => { quad(PORTA.x-0.55,13.78,PORTA.x+0.55,14.12,"#bfb3a0"); quad(PORTA.x-0.48,13.82,PORTA.x+0.48,14.08,"#d8ccb6"); quad(PORTA.x-0.38,13.05,PORTA.x+0.38,13.62,"#7a4a2e"); quad(PORTA.x-0.3,13.12,PORTA.x+0.3,13.55,"#a5603a"); }, true);
-  add(PORTA.x-0.55+14.0+0.3, () => column(PORTA.x-0.62,14,15,"#d8c8a8")); add(PORTA.x+0.62+14.0+0.3, () => column(PORTA.x+0.62,14,15,"#d8c8a8"));
-  add(PORTA.x+0.62+14.0+0.4, () => { box(PORTA.x-0.8,13.82,1.6,0.36,3,"#d8c8a8",17.5); box(PORTA.x-0.2,13.8,0.4,0.04,1.6,"#b48a3c",18.2); }); // l'architrave di pietra con la chiave d'oro
-  add(0.9+14.0, () => plant(0.5,13.4)); add(9.0+13.6, () => plant(8.9,13.4)); add(8.9+3.2, () => plant(8.75,3.0)); add(12.0+13.7, () => plant(11.9,13.5));
+  add(PORTA.x-0.55+14.0+0.3, () => fisso("portaS", () => column(PORTA.x-0.62,14,15,"#d8c8a8"))); add(PORTA.x+0.62+14.0+0.3, () => fisso("portaD", () => column(PORTA.x+0.62,14,15,"#d8c8a8")));
+  add(PORTA.x+0.62+14.0+0.4, () => fisso("architrave", () => { box(PORTA.x-0.8,13.82,1.6,0.36,3,"#d8c8a8",17.5); box(PORTA.x-0.2,13.8,0.4,0.04,1.6,"#b48a3c",18.2); })); // l'architrave di pietra con la chiave d'oro
+  [[0.5,13.4,0.9+14.0],[8.9,13.4,9.0+13.6],[8.75,3.0,8.9+3.2],[11.9,13.5,12.0+13.7]].forEach(([x,y,d]) => add(d, () => fisso(`pianta${x},${y}`, () => plant(x,y))));
   Object.values(people).forEach(p => add(p.x+p.y, () => drawPerson(p)));
   if (!FONDO) costruisciFondo(fermi);
   drawFloorWalls();
@@ -2082,7 +2098,7 @@ function update(dt){
   if (particles.length){ const done = []; particles.forEach(pt => { pt.t += k/850; if (pt.t >= 1) done.push(pt); }); particles = particles.filter(pt => !done.includes(pt)); done.forEach(pt => pt.res()); }
 }
 let last = performance.now();
-let visibile = true, ultimoDisegno = 0;
+let visibile = true, ultimoDisegno = 0, passoDisegno = 30, costoDisegno = 0;
 if ("IntersectionObserver" in window) new IntersectionObserver(e => { visibile = e[0].isIntersecting; }).observe($("stage"));
 let neonT = null, neonPos = 0, ultimoNeon = 0, boardVisibile = true;
 if ("IntersectionObserver" in window) new IntersectionObserver(e => { boardVisibile = e[0].isIntersecting; }).observe(board);
@@ -2099,9 +2115,12 @@ function frame(t){
   const dt = Math.min(64, t-last); last = t;
   if (!paused) NOW += dt*speed;
   update(dt);
-  if (t - ultimoDisegno < 30) return;                       // al massimo circa 30 disegni al secondo
+  if (t - ultimoDisegno < passoDisegno) return;            // al massimo circa 30 disegni al secondo, 20 sui dispositivi lenti
   ultimoDisegno = t;
+  const t0 = performance.now();
   render();
+  costoDisegno = costoDisegno*0.9 + (performance.now() - t0)*0.1;
+  passoDisegno = costoDisegno > 9 ? 50 : costoDisegno < 5 ? 30 : passoDisegno;
   syncBubbles();
   aggiornaStati();
   follow();
