@@ -5,6 +5,8 @@
 <p>
   <a href="https://davidetodescato.github.io/studio-creazione-immagini/"><b>▶ Guarda la simulazione dal vivo</b></a>
   &nbsp;·&nbsp;
+  <a href="https://davidetodescato.github.io/studio-creazione-immagini/sala-macchine.html"><b>⚙ Sala macchine: il conto dei token</b></a>
+  &nbsp;·&nbsp;
   <a href="https://davidetodescato.github.io/portfolio/">Portfolio</a>
 </p>
 
@@ -54,6 +56,28 @@ Durante il replay puoi:
 - seguire il **registro dell'ufficio**: ogni riga è un'azione del flusso vero.
 
 **In locale:** scarica `index.html` e aprilo nel browser. Non serve installare niente.
+
+## Sala macchine
+
+Un sistema a più agenti consuma circa 15 volte i token di una chat, e il flusso di produzione ne lanciava 52 per un set, con la Regia arrivata a 366 mila token di contesto. La [sala macchine](sala-macchine.html) mostra dove finivano quei token e cinque interventi, presi dalle linee guida di Anthropic sui sistemi multi-agente, che nel modello li riducono di circa l'88%:
+
+1. **un controllore per lotto di 5 creative**, invece di uno per creativa;
+2. **le fasi meccaniche a script**, a zero token;
+3. **resoconti di una riga**: il verdetto completo va su file;
+4. **ricontrollo solo dei NON PASSA**, un giro al massimo;
+5. **una sessione nuova per fase**, che riparte da `STATO.md`.
+
+Le leve si accendono una per volta, per vedere quanto vale ciascuna.
+
+Per i numeri veri c'è `strumenti/conta-token.py`: legge le trascrizioni di Claude Code e conta i token di ogni agente, cache compresa, e segnala i resoconti troppo lunghi. Gira in locale, senza librerie.
+
+```bash
+python3 strumenti/conta-token.py ~/.claude/projects/<progetto> --ultima --json W49.json
+```
+
+```bash
+python3 strumenti/conta-token.py --confronta W48.json W49.json
+```
 
 ## Come è fatto
 
