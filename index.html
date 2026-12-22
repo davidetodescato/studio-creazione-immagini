@@ -127,6 +127,26 @@ header > div:first-child{display:flex;flex-direction:column;min-width:0}
 @media (max-width:560px){.uffici li{grid-template-columns:minmax(0,1fr);gap:2px}.uffici span{padding-left:17px}}
 .sub b{color:var(--ink)}
 h1 .acc{color:var(--arancio)}
+/* la lavagna del titolo */
+.lavagna{--u:3px;position:relative;margin:0 0 0 calc(var(--u)*-9);padding:calc(var(--u)*26) calc(var(--u)*19) calc(var(--u)*14);cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.lv-cv{position:absolute;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
+.lv-su{z-index:2}
+.lavagna h1{position:relative;z-index:1;color:#f3efe3;text-shadow:0 0 1px rgba(255,255,255,.55),0 0 10px rgba(243,239,227,.14)}
+.lavagna h1 .acc{color:#f5a35c;text-shadow:0 0 1px rgba(255,214,170,.6),0 0 12px rgba(245,163,92,.2)}
+.lavagna h1 .r1{font-size:min(9cqw,82px)}
+.lavagna h1 .r2{font-size:min(15.5cqw,140px);margin-top:.02em}
+.lavagna h1::after{content:"";position:absolute;inset:-4px;pointer-events:none;background-image:radial-gradient(circle,#2b4738 30%,transparent 42%);background-size:4px 4px;opacity:.22}
+.lavagna .ch{display:inline-block;transition:transform .15s steps(3)}
+.lavagna .ch:hover{transform:translateY(-.07em) rotate(-6deg)}
+.lavagna h1.scrive .ch{opacity:0}
+.lavagna h1.scrive .ch.on,.lavagna .ch.pop{opacity:1;animation:gessa .24s steps(3)}
+.lavagna .ch.via{opacity:0;transition:opacity .5s steps(4)}
+@keyframes gessa{0%{opacity:0;transform:scale(.55) rotate(-8deg)}60%{opacity:1;transform:scale(1.14)}100%{transform:none}}
+.lv-bt{position:absolute;z-index:3;right:calc(var(--u)*12);bottom:calc(var(--u)*7.5);background:none;border:0;padding:2px 4px;font-family:var(--f-mono);font-size:17px;line-height:1;color:rgba(243,239,227,.62);text-shadow:0 0 1px rgba(255,255,255,.4)}
+.lv-bt:hover,.lv-bt:focus-visible{color:#f5a35c}
+.lv-bt:focus-visible{outline:2px dashed #f5a35c;outline-offset:2px}
+@media (max-width:600px){.lv-bt{font-size:18px;bottom:calc(var(--u)*5)}.lv-bt span{display:none}}
+@media (prefers-reduced-motion:reduce){.lavagna .ch,.lavagna .ch:hover{transition:none;transform:none;animation:none!important}}
 .sub b{box-shadow:inset 0 -.38em 0 rgba(240,149,63,.28)}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .barra{justify-content:space-between}
@@ -547,7 +567,12 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
   <header>
     <div>
       <p class="occhiello"><span class="dot" aria-hidden="true"></span>Simulazione dal vivo · Meta Ads</p>
-      <h1><span class="r1">Studio <span class="acc">Creazione</span></span><span class="r2 acc">Immagini</span></h1>
+      <div class="lavagna" id="lavagna">
+        <canvas class="lv-cv" id="lv-cv" aria-hidden="true"></canvas>
+        <h1><span class="r1">Studio <span class="acc">Creazione</span></span><span class="r2 acc">Immagini</span></h1>
+        <canvas class="lv-cv lv-su" id="lv-cv2" aria-hidden="true"></canvas>
+        <button class="lv-bt" id="lv-bt" type="button" aria-label="Fai fare uno scherzo agli elfi sulla lavagna">✎<span> un altro scherzo</span></button>
+      </div>
       <p class="apertura">Questa è la simulazione della produzione di un set di immagini pubblicitarie per lanciare nuove campagne o fare refresh creativo di quelle esistenti.</p>
       <p class="sub">Qui si vede il processo per intero, dal brief del cliente al set finito. Davide mantiene sempre il potere decisionale: dopo i primi lavori automatizzati, viene chiamato in causa per approvare idee creative e testi, poi valida il set finale. Tutto il resto del lavoro lo fanno gli apprendisti:</p>
       <ul class="uffici">
@@ -2234,6 +2259,368 @@ syncEngine(); syncPlay();
 renderStepCard();
 play(0);
 requestAnimationFrame(frame);
+/* ---------- la lavagna del titolo: il gesso scrive, Davide e gli elfi sbucano da dietro e si fanno scherzi ---------- */
+(() => {
+  const lv = $("lavagna"); if (!lv) return;
+  const cv = $("lv-cv"), cv2 = $("lv-cv2"), cx = cv.getContext("2d"), c2 = cv2.getContext("2d"), h1 = lv.querySelector("h1");
+  const STOP = { stop:true };
+  const MX = 9, TOPG = 18, FR = 3, TRAY = 4;                 // in quadretti: margine laterale, spazio sopra, cornice, mensola
+  const GESSI = ["#f3efe3", "#f5a35c", "#f2a3c4", "#9fd8ff"];
+  const POMPON = ["#e8c15a", "#b892e6", "#e46b9b", "#7cc79c", "#f0953f", "#f3efe3"];
+  const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
+
+  // il titolo diventa lettere di gesso, una per una
+  const lettere = [];
+  (function spezza(n){
+    for (const c of [...n.childNodes]){
+      if (c.nodeType !== 3){ spezza(c); continue; }
+      const f = document.createDocumentFragment();
+      for (const ch of c.textContent){
+        if (ch === " "){ f.append(" "); continue; }
+        const s = document.createElement("span"); s.className = "ch"; s.textContent = ch; s.setAttribute("aria-hidden", "true");
+        f.append(s); lettere.push(s);
+      }
+      c.replaceWith(f);
+    }
+  })(h1);
+  h1.setAttribute("aria-label", "Studio Creazione Immagini");
+  const r2 = lettere.filter(s => s.closest(".r2"));
+
+  // geometria: tutto in quadretti da U pixel
+  let U = 3, DPR = 1, cols = 0, rows = 0, G = {}, tavola = null, gesso = null, gg = null;
+  function geo(el){ const a = lv.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return { x0:(r.left - a.left) / U, x1:(r.right - a.left) / U, y0:(r.top - a.top) / U, y1:(r.bottom - a.top) / U, get cx(){ return (this.x0 + this.x1) / 2; } }; }
+  function misura(){
+    U = lv.clientWidth < 520 ? 2 : lv.clientWidth < 760 ? 3 : 4; lv.style.setProperty("--u", U + "px");
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    cols = Math.floor(lv.clientWidth / U); rows = Math.floor(lv.clientHeight / U);
+    for (const c of [cv, cv2]){ c.width = Math.round(cols * U * DPR); c.height = Math.round(rows * U * DPR); c.style.width = cols * U + "px"; c.style.height = rows * U + "px"; }
+    G = { x0:MX, x1:cols - MX, y0:TOPG, y1:rows - TRAY };
+    Object.assign(G, { ix0:G.x0 + FR, ix1:G.x1 - FR, iy0:G.y0 + FR, iy1:G.y1 - FR });
+    tavola = disegnaTavola();
+    gesso = document.createElement("canvas"); gesso.width = cols; gesso.height = rows; gg = gesso.getContext("2d");
+  }
+
+  // la tavola: cornice di legno, ardesia verde col gesso vecchio, luce della lampada a retino, post-it, mensola
+  function seme(n){ return () => { n = (n + 0x6D2B79F5) | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+  function disegnaTavola(){
+    const c = document.createElement("canvas"); c.width = cols; c.height = rows; const t = c.getContext("2d"), r = seme(49);
+    const p = (x, y, w, h, col) => { t.fillStyle = col; t.fillRect(x, y, w, h); };
+    // ombra sul muro
+    p(G.x0 + 2, G.y0 + 2, G.x1 - G.x0, G.y1 - G.y0, "rgba(10,6,3,.35)");
+    // cornice
+    p(G.x0, G.y0, G.x1 - G.x0, G.y1 - G.y0, "#7a4a28");
+    p(G.x0, G.y0, G.x1 - G.x0, 1, "#a56a3b"); p(G.x0, G.y0, 1, G.y1 - G.y0, "#93592f");
+    p(G.x0, G.y1 - 1, G.x1 - G.x0, 1, "#4f2c15"); p(G.x1 - 1, G.y0, 1, G.y1 - G.y0, "#583319");
+    for (let k = 0; k < (G.x1 - G.x0) / 5; k++){ const x = G.x0 + 2 + Math.floor(r() * (G.x1 - G.x0 - 8)); p(x, G.y0 + 1 + Math.floor(r() * 2), 2 + Math.floor(r() * 4), 1, "#6b3f21"); p(x, G.y1 - 2 - Math.floor(r() * 2), 2 + Math.floor(r() * 4), 1, "#6b3f21"); }
+    for (let k = 0; k < (G.y1 - G.y0) / 5; k++){ const y = G.y0 + 2 + Math.floor(r() * (G.y1 - G.y0 - 8)); p(G.x0 + 1 + Math.floor(r() * 2), y, 1, 2 + Math.floor(r() * 3), "#6b3f21"); p(G.x1 - 2 - Math.floor(r() * 2), y, 1, 2 + Math.floor(r() * 3), "#6b3f21"); }
+    // chiodi agli angoli
+    for (const [x, y] of [[G.x0 + 1, G.y0 + 1], [G.x1 - 2, G.y0 + 1], [G.x0 + 1, G.y1 - 2], [G.x1 - 2, G.y1 - 2]]){ p(x, y, 1, 1, "#e2dacb"); }
+    // ardesia con la luce della lampada, a retino come nei vecchi giochi
+    const lx = (G.ix0 + G.ix1) / 2, ly = G.iy0 - 10, R = (G.ix1 - G.ix0) * 0.62;
+    const tinte = ["#253e30", "#2b4738", "#31503f", "#385a48"];
+    for (let y = G.iy0; y < G.iy1; y++) for (let x = G.ix0; x < G.ix1; x++){
+      const d = Math.hypot((x - lx) * 0.7, (y - ly) * 1.6) / R, lvl = Math.max(0, 1.15 - d) * 2.6 + 0.6;
+      const i = Math.min(3, Math.floor(lvl + BAYER[(y & 3) * 4 + (x & 3)] / 16 - 0.5));
+      let col = tinte[Math.max(0, i)];
+      const n = r(); if (n < 0.035) col = "#223829"; else if (n < 0.05) col = "#3c5f4c";
+      p(x, y, 1, 1, col);
+    }
+    // vignetta sui bordi interni
+    p(G.ix0, G.iy0, G.ix1 - G.ix0, 1, "rgba(0,0,0,.25)"); p(G.ix0, G.iy0, 1, G.iy1 - G.iy0, "rgba(0,0,0,.2)");
+    // il gesso cancellato dei giri prima: aloni e svolazzi che non vanno più via
+    for (let k = 0; k < 5; k++){
+      let x = G.ix0 + r() * (G.ix1 - G.ix0), y = G.iy0 + 4 + r() * (G.iy1 - G.iy0 - 8); const len = 18 + r() * 40, f = 0.15 + r() * 0.25, a = r() * 6;
+      for (let s = 0; s < len; s++) p(Math.round(x + s), Math.round(y + Math.sin(a + s * f) * 2.5), 1, 1, "rgba(255,255,255,.055)");
+    }
+    for (let k = 0; k < 3; k++){ const x = G.ix0 + r() * (G.ix1 - G.ix0 - 30), y = G.iy0 + r() * (G.iy1 - G.iy0 - 10); p(Math.round(x), Math.round(y), 22 + Math.round(r() * 20), 6 + Math.round(r() * 4), "rgba(255,255,255,.025)"); }
+    // il conto dei set consegnati, a gesso, in basso a sinistra
+    const tx = G.ix0 + 3, ty = G.iy1 - 7;
+    for (let k = 0; k < 4; k++) p(tx + k * 2, ty, 1, 5, "rgba(243,239,227,.4)");
+    for (let k = 0; k < 8; k++) p(tx - 1 + k, ty + 4 - Math.floor(k * 0.6), 1, 1, "rgba(243,239,227,.4)");
+    p(tx + 10, ty, 1, 5, "rgba(243,239,227,.4)");
+    // post-it giallo col numero del set, appeso con la puntina
+    const px0 = G.x1 - 22, py0 = G.y0 - 3;
+    p(px0 + 1, py0 + 1, 19, 11, "rgba(10,6,3,.35)");
+    p(px0, py0, 19, 11, "#f2d264"); p(px0, py0 + 10, 19, 1, "#d6b445"); p(px0 + 17, py0 + 9, 2, 2, "#c9a43a");
+    const FONT = { W:["#...#","#...#","#.#.#","#.#.#",".#.#."], "4":["#..#","#..#","####","...#","...#"], "9":[".##.","#..#",".###","...#",".##."] };
+    let fx = px0 + 2; for (const ch of "W49"){ FONT[ch].forEach((row, j) => [...row].forEach((v, i) => { if (v === "#") p(fx + i, py0 + 3 + j, 1, 1, "#5a4a1e"); })); fx += FONT[ch][0].length + 1; }
+    p(px0 + 9, py0 - 1, 2, 2, "#e8473d"); p(px0 + 9, py0 - 1, 1, 1, "#ff9a8f");
+    // la mensola del gesso
+    p(G.x0 - 1, G.y1, G.x1 - G.x0 + 2, 1, "#b47a45"); p(G.x0 - 1, G.y1 + 1, G.x1 - G.x0 + 2, 1, "#7a4a28"); p(G.x0 - 1, G.y1 + 2, G.x1 - G.x0 + 2, 1, "#4f2c15");
+    p(G.x0 + 1, G.y1 + 3, G.x1 - G.x0 - 1, 1, "rgba(10,6,3,.3)");
+    return c;
+  }
+
+  // il mondo della lavagna
+  let T = 0, attori = [], bolle = [], polvere = [], tw = [], attese = [], aereo = null, scarabocchi = [], busy = false, pronto = false, prossimo = 0, ultimo = "";
+  const gessetto = { vis:false, x:0, y:0, col:GESSI[0] };
+  const vassoio = { cancellino:true };
+  function va(o, props, ms, ease = eIO){ return new Promise((res, rej) => { const from = {}; for (const k in props) from[k] = o[k]; tw.push({ o, from, to:props, t0:T, ms:Math.max(1, ms), ease, res, rej }); }); }
+  function aspetta(ms){ return new Promise((res, rej) => attese.push({ fino:T + ms, res, rej })); }
+  const eIO = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, eOut = k => 1 - Math.pow(1 - k, 3), lin = k => k;
+  function nuovo(tipo, o, davanti){ const a = Object.assign({ tipo, x:0, y:0, flip:false, strato:"dietro", occhi:0, col:pick(POMPON), ride:false, braccio:false, cammina:false, oggetto:null, clip:null, stelle:0, bocca:"" }, o);
+    if (davanti) attori.splice(attori.indexOf(davanti), 0, a); else attori.push(a); return a; }
+  const togli = a => { attori = attori.filter(x => x !== a); bolle = bolle.filter(b => b.a !== a); };
+  const dici = (a, testo, ms = 1500) => { bolle = bolle.filter(b => b.a !== a); bolle.push({ a, testo, fino:T + ms }); };
+  function sbuffo(x, y, n, col = "#f3efe3", forza = 1){ for (let k = 0; k < n; k++) polvere.push({ x, y, vx:rnd(-.012, .012) * forza, vy:rnd(-.02, .002) * forza, vita:rnd(500, 1100), t:0, col }); }
+  function alone(x0, y0, w, h){
+    for (let y = Math.round(y0); y < y0 + h; y += 2){
+      const f = rnd(.2, .45), a = rnd(0, 6);
+      for (let x = Math.round(x0 - 1); x < x0 + w + 1; x++){ gg.fillStyle = `rgba(243,239,227,${rnd(.04, .1).toFixed(3)})`; gg.fillRect(x, Math.round(y + Math.sin(a + x * f)), 1, 2); }
+    }
+  }
+  const sopra = () => ({ su:G.y0 + 7, giu:G.y0 + 21 }), sopraD = () => ({ su:G.y0 + 8, giu:G.y0 + 22 });
+  function xSopra(){ for (let k = 0; k < 20; k++){ const x = Math.round(rnd(G.ix0 + 8, G.x1 - 30)); if (!attori.some(a => Math.abs(a.x - x) < 16)) return x; } return Math.round((G.ix0 + G.x1 - 30) / 2); }
+  function lato(sx){ const y = Math.round(rnd(G.iy0 + 18, Math.max(G.iy0 + 19, G.y1 - 6))); const fuori = sx ? G.x0 - 1 : G.x1, dentro = sx ? G.x0 + 7 : G.x1 - 8;
+    return { y, fuori, dentro, clip: sx ? { x:0, y:y - 20, w:G.x0, h:11 } : { x:G.x1, y:y - 20, w:cols - G.x1, h:11 } }; }
+
+  // gli scherzi
+  async function cucu(){
+    const s = sopra(), a = nuovo("elfo", { x:xSopra(), y:s.giu });
+    await va(a, { y:s.su }, 380, eOut); a.occhi = -1; await aspetta(450); a.occhi = 1; await aspetta(450); a.occhi = 0;
+    dici(a, pick(["Cucù!", "Ehilà!", "Mi vedi?", "Ciao, recruiter!"]), 1300); a.ride = true; await aspetta(1200);
+    await va(a, { y:s.giu }, 240); togli(a);
+  }
+  async function corna(){
+    const s = sopraD(), x = Math.round(rnd(G.ix0 + 10, G.x1 - 44)), d = nuovo("davide", { x, y:s.giu });
+    await va(d, { y:s.su }, 420, eOut); dici(d, pick(["Bel titolo, eh?", "Tutto sotto controllo.", "Che squadra!"]), 1700); await aspetta(900);
+    const e = nuovo("elfo", { x:x + 9, y:sopra().giu }, d);
+    await va(e, { y:sopra().su + 1 }, 300, eOut); e.ride = true; e.mano = { x:x - 1, y:d.y - 25 }; await aspetta(1500);
+    d.flip = true; d.occhi = -1; e.mano = null; e.y = sopra().giu; togli(e); dici(d, "Mh?", 900); await aspetta(1000);
+    d.flip = false; d.occhi = 1; await aspetta(500); d.occhi = 0; dici(d, pick(["Sarà stato il vento.", "Elfi…", "Vi tengo d'occhio."]), 1600); await aspetta(1500);
+    await va(d, { y:s.giu }, 300); togli(d);
+  }
+  async function aeroplano(){
+    const L = lato(true), Rr = lato(false);
+    const a = nuovo("elfo", { x:L.dentro, y:L.y, clip:L.clip }), b = nuovo("elfo", { x:Rr.dentro, y:Rr.y, clip:Rr.clip, flip:true });
+    await va(a, { x:L.fuori }, 300, eOut); dici(a, "Prendi!", 900); await aspetta(500);
+    aereo = { p:0, x0:G.x0 - 2, y0:L.y - 14, x1:G.x1 + 2, y1:Rr.y - 14, h:Math.min(18, (G.y1 - G.y0) * 0.4) };
+    const volo = va(aereo, { p:1 }, 1500, lin);
+    await aspetta(900); await va(b, { x:Rr.fuori }, 220, eOut); b.occhi = -1; await volo;
+    aereo = null; b.stelle = T + 1300; b.occhi = 0; dici(b, "Ahia!", 1000); sbuffo(Rr.fuori - 2, Rr.y - 14, 6, "#fff7c2"); a.ride = true; dici(a, "Ah ah!", 1000);
+    await aspetta(1200); await Promise.all([va(a, { x:L.dentro }, 260), va(b, { x:Rr.dentro }, 260)]); togli(a); togli(b);
+  }
+  async function cancellino(){
+    const bersaglio = pick(r2); if (!bersaglio || bersaglio.classList.contains("via")) return cucu();
+    const L = geo(bersaglio), xc = G.x1 - 19, e = nuovo("elfo", { x:cols + 8, y:G.y1, strato:"davanti", flip:true, cammina:true });
+    await va(e, { x:xc + 3 }, (cols + 8 - xc) * 22, lin); e.cammina = false; await aspetta(250);
+    vassoio.cancellino = false; e.oggetto = "cancellino"; dici(e, "Eh eh…", 900); await aspetta(500);
+    e.cammina = true; await va(e, { x:Math.round(L.cx) + 3 }, Math.abs(xc - L.cx) * 22 + 200, lin); e.cammina = false; e.braccio = true;
+    for (let k = 0; k < 7; k++){ e.sfrega = k % 2 ? 2 : -2; sbuffo(L.cx + e.sfrega, G.y1 - 17, 2); await aspetta(110); }
+    e.sfrega = 0; bersaglio.classList.add("via");
+    alone(L.x0, L.y0 + 3, L.x1 - L.x0, L.y1 - L.y0 - 4);
+    const s = sopraD(), d = nuovo("davide", { x:Math.round(Math.min(G.x1 - 30, Math.max(G.ix0 + 6, L.cx))), y:s.giu });
+    await va(d, { y:s.su }, 320, eOut); dici(d, "EHI!", 900); e.occhi = 1; await aspetta(400);
+    dici(e, "Scappo!", 800); e.braccio = false; e.flip = false; e.cammina = true; e.vel = 1;
+    const fuga = va(e, { x:cols + 10 }, (cols + 10 - e.x) * 9, lin);
+    await aspetta(500); dici(d, "Lo riscrivo io.", 1400);
+    gessetto.vis = true; gessetto.col = GESSI[1]; gessetto.x = d.x + 4; gessetto.y = d.y - 16;
+    await va(gessetto, { x:L.x1, y:L.y1 - 4 }, 500); await va(gessetto, { x:L.x0, y:L.y0 + 6 }, 260);
+    bersaglio.classList.remove("via"); bersaglio.classList.remove("pop"); void bersaglio.offsetWidth; bersaglio.classList.add("pop"); sbuffo(L.cx, L.y1 - 3, 6);
+    await va(gessetto, { x:d.x + 4, y:d.y - 16 }, 400); gessetto.vis = false;
+    await fuga; togli(e); e.oggetto = null; vassoio.cancellino = true;
+    await va(d, { y:s.giu }, 300); togli(d);
+  }
+  const DISEGNI = {
+    cuore:[".##.##.","#######","#######",".#####.","..###..","...#..."],
+    gatto:["#.....#","##...##","#######","#.#.#.#","#######","#..#..#",".#####."],
+    stella:["...#...","...#...","#######",".#####.","..###..",".##.##.","#.....#"],
+    elfo:["....##.","...####","..#####","#######","#.#.#.#","#######",".#...#.","..###.."],
+  };
+  async function scarabocchio(){
+    const ult = r2[r2.length - 1]; if (!ult) return cucu();
+    const L = geo(ult), x0 = Math.round(L.x1 + 6), larg = G.ix1 - 4 - x0;
+    if (larg < 12 || scarabocchi.length >= 2) return cucu();
+    const nome = pick(Object.keys(DISEGNI).filter(n => !scarabocchi.some(s => s.nome === n))), D = DISEGNI[nome], k = 2;
+    const w = D[0].length * k, h = D.length * k, x = Math.round(x0 + rnd(0, Math.max(0, larg - w))), y = Math.round(L.y0 + rnd(0, Math.max(0, L.y1 - L.y0 - h)));
+    const s = sopra(), e = nuovo("elfo", { x:Math.round(Math.min(G.x1 - 30, x + w / 2)), y:s.giu });
+    await va(e, { y:s.su }, 360, eOut); dici(e, "Ssst…", 900); e.occhi = -1; await aspetta(700); e.occhi = 0;
+    const col = pick(GESSI.slice(1));
+    gessetto.vis = true; gessetto.col = col; gessetto.x = e.x; gessetto.y = e.y - 14; await va(gessetto, { x, y }, 350);
+    gg.fillStyle = col;
+    for (let j = 0; j < D.length; j++) for (let i = 0; i < D[j].length; i++) if (D[j][i] === "#"){
+      gg.globalAlpha = rnd(.7, .95); gg.fillRect(x + i * k, y + j * k, k, k); gg.globalAlpha = 1;
+      gessetto.x = x + i * k + 1; gessetto.y = y + j * k + 1; if (Math.random() < .3) sbuffo(gessetto.x, gessetto.y, 1, col); await aspetta(22);
+    }
+    scarabocchi.push({ nome, x, y, w, h });
+    await va(gessetto, { x:e.x, y:e.y - 14 }, 300); gessetto.vis = false;
+    e.ride = true; dici(e, pick(["Capolavoro!", "Arte!", "Questo va nel portfolio."]), 1300); await aspetta(1300);
+    await va(e, { y:s.giu }, 240); togli(e);
+  }
+  async function pulizia(){
+    const sc = scarabocchi.shift(); if (!sc) return cucu();
+    const s = sopraD(), d = nuovo("davide", { x:Math.round(Math.min(G.x1 - 30, Math.max(G.ix0 + 6, sc.x + sc.w / 2))), y:s.giu });
+    await va(d, { y:s.su }, 380, eOut); d.occhi = 1; dici(d, "Chi è stato?", 1300); await aspetta(1100);
+    const L = lato(true), e = nuovo("elfo", { x:L.dentro, y:L.y, clip:L.clip });
+    await va(e, { x:L.fuori }, 240, eOut); e.ride = true; dici(e, "Non io!", 900); await aspetta(500); await va(e, { x:L.dentro }, 200); togli(e);
+    dici(d, "Pulisco io.", 900); d.occhi = 0;
+    for (let k = 0; k < 6; k++){ sbuffo(sc.x + rnd(0, sc.w), sc.y + rnd(0, sc.h), 3); await aspetta(90); }
+    gg.clearRect(sc.x, sc.y, sc.w, sc.h); alone(sc.x, sc.y, sc.w, sc.h);
+    await aspetta(600); await va(d, { y:s.giu }, 300); togli(d);
+  }
+  async function starnuto(){
+    const s = sopra(), a = nuovo("elfo", { x:xSopra(), y:s.giu, oggetto:"cancellino" });
+    await va(a, { y:s.su }, 360, eOut); a.braccio = true; dici(a, "Pulisco il cancellino…", 1200);
+    for (let k = 0; k < 6; k++){ a.sfrega = k % 2 ? 2 : -2; sbuffo(a.x + 4, a.y - 17, 4, "#f3efe3", 1.6); await aspetta(140); }
+    a.sfrega = 0; a.occhi = 0; await aspetta(300); dici(a, "Eeeh…", 600); await aspetta(600);
+    dici(a, "ETCIÙ!", 1000); a.y += 2; sbuffo(a.x, a.y - 14, 26, "#f3efe3", 3); a.stelle = T + 900; await aspetta(1100);
+    a.braccio = false; await va(a, { y:s.giu }, 240); togli(a);
+  }
+  const SCHERZI = { cucu, corna, aeroplano, cancellino, scarabocchio, pulizia, starnuto };
+  async function scherzo(nome){
+    if (busy || !pronto) return; busy = true;
+    if (!nome){ const pool = ["cucu", "corna", "aeroplano", "cancellino", "scarabocchio", "starnuto", ...(scarabocchi.length ? ["pulizia", "pulizia"] : [])].filter(n => n !== ultimo); nome = pick(pool); }
+    ultimo = nome;
+    try { await SCHERZI[nome](); } catch (e) { if (e !== STOP) console.error(e); }
+    busy = false; prossimo = T + rnd(5000, 9000);
+  }
+
+  // l'apertura: il gesso scrive il titolo, poi la sottolineatura e Davide col pollice in su
+  async function scrivi(){
+    if (RM){ lettere.forEach(s => s.classList.add("on")); sottolinea(true); pronto = true; return; }
+    h1.classList.add("scrive"); await aspetta(500);
+    gessetto.vis = true; gessetto.col = GESSI[0];
+    const g0 = geo(lettere[0]); gessetto.x = g0.x0; gessetto.y = g0.y0;
+    for (const s of lettere){
+      const L = geo(s); gessetto.col = s.closest(".acc") ? GESSI[1] : GESSI[0];
+      await va(gessetto, { x:L.x0 + 2, y:L.y0 + (L.y1 - L.y0) * .35 }, 60);
+      s.classList.add("on"); sbuffo(L.cx, L.y1 - (L.y1 - L.y0) * .3, 2, gessetto.col);
+      await va(gessetto, { x:L.x1 - 1, y:L.y1 - (L.y1 - L.y0) * .25 }, 55);
+    }
+    await sottolinea(false);
+    gessetto.vis = false; h1.classList.remove("scrive");
+    const s = sopraD(), d = nuovo("davide", { x:Math.round(Math.min(G.x1 - 30, (G.ix0 + G.x1) / 2)), y:s.giu });
+    await va(d, { y:s.su }, 420, eOut); d.pollice = true; dici(d, "Pronti a lavorare!", 1800); await aspetta(1700);
+    d.pollice = false; await va(d, { y:s.giu }, 300); togli(d);
+    pronto = true; prossimo = T + 2500;
+  }
+  async function sottolinea(subito){
+    if (!r2.length) return;
+    const a = geo(r2[0]), b = geo(r2[r2.length - 1]), y = Math.round(a.y1 + 1), x0 = Math.round(a.x0), x1 = Math.round(b.x1);
+    gg.fillStyle = GESSI[1];
+    for (let x = x0; x <= x1; x++){
+      const yy = y + Math.round(Math.sin((x - x0) / 3.2) * 1.2);
+      gg.globalAlpha = rnd(.65, .95); gg.fillRect(x, yy, 1, 1); gg.globalAlpha = 1;
+      if (!subito){ gessetto.x = x; gessetto.y = yy; if (x % 3 === 0){ if (Math.random() < .5) sbuffo(x, yy, 1, GESSI[1]); await aspetta(7); } }
+    }
+  }
+
+  // disegno
+  function pxDi(ctx, a){ const ox = Math.round(a.x), oy = Math.round(a.y) - (a.cammina ? Math.floor(T / 110) % 2 : 0);
+    return (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(a.flip ? ox - x - w : ox + x, oy + y, w, h); }; }
+  function elfo(ctx, a){
+    const px = pxDi(ctx, a), E = ELFO, blink = (Math.floor(T / 90) + Math.round(a.x * 7)) % 46 === 0;
+    drawElfo(px, { working:false, col:a.col }, a.cammina, T / 1000, blink, false);
+    if (!blink && a.occhi){ px(-2, -12, 1, 1, E.pelle); px(1, -12, 1, 1, E.pelle); px(-2 + a.occhi, -12, 1, 1, "#1d1d1d"); px(1 + a.occhi, -12, 1, 1, "#1d1d1d"); }
+    if (a.ride){ px(-1, -10, 3, 1, "#2f5a22"); px(0, -10, 1, 1, "#d95b5b"); }
+    if (a.braccio){ px(3, -13, 1, 5, E.maglia); px(3 + (a.sfrega || 0), -14, 1, 1, E.pelle); }
+    if (a.oggetto === "cancellino"){ const hx = a.braccio ? 2 + (a.sfrega || 0) : 3, hy = a.braccio ? -18 : -6; px(hx, hy, 5, 2, "#c79a5a"); px(hx, hy + 2, 5, 1, "#5e5650"); }
+  }
+  function davide(ctx, a){
+    const px = pxDi(ctx, a), sk = "#eec29c", sh = "#f07470", sd = "#bb5a57", blink = (Math.floor(T / 90) + 13) % 52 === 0;
+    px(-3, -4, 2, 4, "#3c3631"); px(1, -4, 2, 4, "#3c3631");
+    px(-4, -10, 8, 6, sh); px(-5, -9, 1, 4, sd); px(4, -9, 1, 4, sd); px(-4, -5, 8, 1, sd); px(-4, -7, 8, 1, "#6b3f22");
+    px(-5, -5, 1, 1, sk);
+    if (a.pollice){ px(4, -13, 1, 4, sh); px(4, -15, 2, 2, sk); px(5, -17, 1, 2, sk); }
+    else { px(4, -5, 1, 1, sk); px(5, -7, 3, 2, "#d9a77a"); px(5, -7, 1, 1, "#c2463a"); px(7, -7, 1, 1, "#e0b04a"); px(6, -6, 1, 1, "#6f9a4c"); }
+    px(-3, -16, 6, 6, sk); px(-3, -17, 6, 2, "#3a2a20"); px(-3, -15, 1, 2, "#3a2a20");
+    if (!blink){ px(-2 + a.occhi, -13, 1, 1, "#25221f"); px(1 + a.occhi, -13, 1, 1, "#25221f"); }
+    if (a.pollice) { px(-1, -11, 3, 1, "#9b4a3a"); } else px(-1, -11, 2, 1, "#c9826a");
+    px(-4, -18, 8, 2, "#2a2230"); px(-5, -17, 2, 1, "#2a2230"); px(-2, -19, 5, 1, "#2a2230"); px(0, -20, 1, 1, "#2a2230");
+  }
+  function attore(ctx, a){
+    if (a.clip){ ctx.save(); ctx.beginPath(); ctx.rect(a.clip.x, a.clip.y, a.clip.w, a.clip.h); ctx.clip(); }
+    (a.tipo === "davide" ? davide : elfo)(ctx, a);
+    if (a.clip) ctx.restore();
+  }
+  function stelle(ctx, a){
+    if (a.stelle < T) return;
+    for (let k = 0; k < 3; k++){
+      const an = T / 160 + k * 2.1, x = Math.round(a.x + Math.cos(an) * 6), y = Math.round(a.y - 21 + Math.sin(an) * 2);
+      ctx.fillStyle = "#ffe27a"; ctx.fillRect(x, y - 1, 1, 3); ctx.fillRect(x - 1, y, 3, 1);
+    }
+  }
+  function bolla(b){
+    const a = b.a, f = Math.max(12, Math.round(U * 5.4));
+    c2.font = `${f}px VT323, ui-monospace, monospace`;
+    const w = Math.ceil(c2.measureText(b.testo).width) + 12, h = f + 6;
+    const hx = a.x * U, hy = (a.y - 20) * U, laSx = a.clip && a.clip.x === 0, laDx = a.clip && a.clip.x > 0;
+    let bx = laDx ? hx - w - 6 * U : laSx ? (G.x0 + 1) * U : hx + 5 * U, by = laSx || laDx ? hy - 2 : hy - h - 2;
+    bx = Math.max(2, Math.min(cols * U - w - 2, bx)); by = Math.max(1, by);
+    c2.fillStyle = "rgba(10,6,3,.45)"; c2.fillRect(bx + 2, by + 2, w, h);
+    c2.fillStyle = "#fbf7ee"; c2.fillRect(bx + 2, by, w - 4, h); c2.fillRect(bx, by + 2, w, h - 4);
+    const tx = Math.max(bx + 4, Math.min(bx + w - 8, hx)), ty = by + h;
+    if (!(laSx || laDx)){ c2.fillRect(tx, ty, 4, 2); c2.fillRect(tx, ty + 2, 2, 2); }
+    c2.fillStyle = "#1b1712"; c2.textBaseline = "middle"; c2.fillText(b.testo, bx + 6, by + h / 2 + 1);
+  }
+  function disegna(){
+    for (const [c, ctx] of [[cv, cx], [cv2, c2]]){ ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, c.width, c.height); ctx.imageSmoothingEnabled = false; ctx.setTransform(U * DPR, 0, 0, U * DPR, 0, 0); }
+    attori.filter(a => a.strato === "dietro").forEach(a => attore(cx, a));
+    cx.drawImage(tavola, 0, 0); cx.drawImage(gesso, 0, 0);
+    // la mensola: tre gessetti e il cancellino
+    const yb = G.y1 - 1;
+    [[G.x0 + 8, 4, GESSI[0]], [G.x0 + 14, 3, GESSI[1]], [G.x0 + 19, 3, GESSI[2]]].forEach(([x, w, c]) => { cx.fillStyle = c; cx.fillRect(x, yb, w, 1); });
+    if (vassoio.cancellino){ cx.fillStyle = "#c79a5a"; cx.fillRect(G.x1 - 19, yb - 1, 6, 1); cx.fillStyle = "#5e5650"; cx.fillRect(G.x1 - 19, yb, 6, 1); }
+    attori.filter(a => a.strato === "davanti").forEach(a => attore(c2, a));
+    for (const a of attori){
+      if (a.mano){ const m = a.mano, el = ELFO; c2.fillStyle = el.maglia; c2.fillRect(m.x + 3, m.y + 5, Math.max(0, a.x - 4 - (m.x + 3)), 1);
+        c2.fillStyle = el.pelle; c2.fillRect(m.x, m.y, 1, 3); c2.fillRect(m.x + 2, m.y, 1, 3); c2.fillRect(m.x, m.y + 3, 3, 3); }
+      stelle(c2, a);
+    }
+    if (aereo){ const k = aereo.p, x = Math.round(aereo.x0 + (aereo.x1 - aereo.x0) * k), y = Math.round(aereo.y0 + (aereo.y1 - aereo.y0) * k - Math.sin(k * Math.PI) * aereo.h);
+      c2.fillStyle = "#f3efe3"; c2.fillRect(x - 4, y, 6, 1); c2.fillRect(x - 3, y + 1, 3, 1); c2.fillRect(x - 4, y - 1, 2, 1); c2.fillStyle = "#c9c2b4"; c2.fillRect(x - 2, y + 1, 1, 1); }
+    if (gessetto.vis){ const x = Math.round(gessetto.x), y = Math.round(gessetto.y);
+      c2.fillStyle = "rgba(10,6,3,.4)"; c2.fillRect(x + 1, y - 2, 3, 3); c2.fillStyle = gessetto.col; c2.fillRect(x, y, 1, 1); c2.fillRect(x + 1, y - 1, 1, 1); c2.fillRect(x + 2, y - 2, 1, 1); c2.fillRect(x + 3, y - 3, 1, 1); }
+    for (const p of polvere){ c2.globalAlpha = Math.max(0, 1 - p.t / p.vita) * .8; c2.fillStyle = p.col; c2.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); }
+    c2.globalAlpha = 1;
+    c2.setTransform(DPR, 0, 0, DPR, 0, 0);
+    bolle.forEach(bolla);
+  }
+  function aggiorna(dt){
+    for (const t of [...tw]){ const k = Math.min(1, (T - t.t0) / t.ms), e = t.ease(k); for (const p in t.to) t.o[p] = t.from[p] + (t.to[p] - t.from[p]) * e; if (k >= 1){ tw.splice(tw.indexOf(t), 1); t.res(); } }
+    for (const w of [...attese]) if (T >= w.fino){ attese.splice(attese.indexOf(w), 1); w.res(); }
+    for (const p of polvere){ p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 0.00004 * dt; }
+    polvere = polvere.filter(p => p.t < p.vita);
+    bolle = bolle.filter(b => b.fino > T);
+    if (pronto && !busy && !RM && T > prossimo) scherzo();
+  }
+
+  // si gioca anche con le mani: chi tocchi prende una botta in testa, altrimenti parte uno scherzo
+  lv.addEventListener("pointerdown", e => {
+    if (e.target.closest(".lv-bt")) return;
+    const r = lv.getBoundingClientRect(), x = (e.clientX - r.left) / U, y = (e.clientY - r.top) / U;
+    const a = [...attori].reverse().find(a => x >= a.x - 7 && x <= a.x + 7 && y >= a.y - 21 && y <= a.y - 8);
+    if (a){ a.stelle = T + 1100; dici(a, a.tipo === "davide" ? pick(["Ehi, sono il capo!", "Al lavoro!"]) : pick(["Ahia!", "Ouch!", "Non vale!"]), 1000); sbuffo(a.x, a.y - 20, 5, "#fff7c2"); return; }
+    scherzo();
+  });
+  $("lv-bt").addEventListener("click", () => scherzo());
+
+  // ridisegno al cambio di misura: gli scherzi in corso si fermano, il titolo resta scritto
+  function ricomincia(){
+    tw.forEach(t => t.rej(STOP)); attese.forEach(w => w.rej(STOP)); tw = []; attese = [];
+    attori = []; bolle = []; polvere = []; aereo = null; gessetto.vis = false; vassoio.cancellino = true; scarabocchi = [];
+    misura();
+    lettere.forEach(s => { s.classList.remove("via"); s.classList.add("on"); }); h1.classList.remove("scrive"); sottolinea(true);
+    pronto = true; busy = false; prossimo = T + 4000;
+  }
+  let rt = null, misure = "";
+  const chiave = () => lv.clientWidth + "x" + lv.clientHeight;
+  new ResizeObserver(() => { if (chiave() === misure) return; misure = chiave(); clearTimeout(rt); rt = setTimeout(ricomincia, 150); }).observe(lv);
+  let vista = true;
+  if ("IntersectionObserver" in window) new IntersectionObserver(e => { vista = e[0].isIntersecting; }).observe(lv);
+  let ultimoT = performance.now();
+  function ciclo(now){
+    requestAnimationFrame(ciclo);
+    const dt = Math.min(50, now - ultimoT); ultimoT = now;
+    if (!vista || document.hidden) return;
+    T += dt; aggiorna(dt); disegna();
+  }
+  misura(); misure = chiave();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { misura(); misure = chiave(); scrivi().catch(e => { if (e !== STOP) console.error(e); }); });
+  requestAnimationFrame(ciclo);
+})();
 })();
 </script>
 
