@@ -144,7 +144,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .cell{background:var(--panel);padding:10px 12px;min-width:0;border:1px solid var(--line);border-radius:8px}
-.cell.c-ck{background:#3a3532;border:2px solid #ff4b4b;box-shadow:0 0 5px #ff4b4b,0 0 14px rgba(255,75,75,.4);grid-column:1/-1}
+.cell.c-ck{background:#3a3532;border:2px solid #ff4b4b;box-shadow:0 0 5px #ff4b4b,0 0 14px rgba(255,75,75,.4)}
+.cell.c-ctx{background:#3a3532;border:2px solid #3d8bff;box-shadow:0 0 5px #3d8bff,0 0 14px rgba(61,139,255,.4);transition:box-shadow .3s}
+.c-ctx .k{color:#a9c8ff}
+.c-ctx .mbar{height:6px;margin:5px 0 4px;background:#1e1a17;border-radius:3px;overflow:hidden;position:relative}
+.c-ctx .mbar i{display:block;height:100%;width:0;background:#3d8bff;border-radius:3px;transition:width .6s ease}
+.c-ctx.reset{box-shadow:0 0 10px #3d8bff,0 0 28px rgba(61,139,255,.8)}
+.c-ctx.reset .mbar i{transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
 .c-ck .k{color:#ffb0a8}
 .c-ck .n{color:var(--muted)}
 .c-ck .v{color:var(--ink)}
@@ -563,6 +569,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
       <div class="cell"><div class="k">Set</div><div class="v">10 creative</div><div class="n">Settore: apparecchi acustici</div></div>
       <div class="cell"><div class="k">Costo</div><div class="v" id="b-cr">0,00 €</div><div class="n" id="b-crn">Higgsfield · 0,07 € a creativa</div></div>
       <div class="cell c-ck"><div class="k">Controlli attivi</div><div class="v" id="b-ck">0 / 8</div><div class="n">script senza AI, costo zero</div></div>
+      <div class="cell c-ctx" id="c-ctx" title="Quanti token tiene in memoria la chat della Regia. A fine fase scrive STATO.md e riparte da lì in una chat nuova."><div class="k">Memoria della Regia</div><div class="v" id="b-ctx">14k / 200k</div><div class="mbar" aria-hidden="true"><i id="b-ctxb"></i></div><div class="n" id="b-ctxn">chat 1 di 4</div></div>
     </section>
     </div>
   </header>
@@ -623,6 +630,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
       <button type="button" class="aprib" data-pan="davide">Quando decide Davide <span>→</span></button>
       <button type="button" class="aprib" data-pan="controlli">Come lavorano i controlli <span>→</span></button>
       <button type="button" class="aprib" data-pan="conoscenza">Cosa sa già lo Studio <span>→</span></button>
+      <button type="button" class="aprib" data-pan="token">Come risparmia token <span>→</span></button>
     </div>
   </section>
   </div>
@@ -657,6 +665,18 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
           <li><b>Il magazzino delle winner</b><span>La lavagna: strutture di design che funzionano, per tutti i settori.</span><button type="button" class="aprib" data-tessera="foreplay">Apri la tessera <span>→</span></button></li>
           <li><b>Il gusto di Davide</b><span>Cosa gli piace e cosa no, col suo motivo.</span><button type="button" class="aprib" data-tessera="gusto">Apri la tessera <span>→</span></button></li>
         </ul>
+      </section>
+      <section class="pan" data-p="token" hidden>
+        <p class="dr-l">Un sistema con tanti agenti consuma molti più token di una chat: Anthropic stima circa quindici volte tanto. Lo Studio usa un agente per ruolo e per set, mai uno per creativa, e tiene leggera la memoria della Regia. Lo vedi nella casella blu del tabellone.</p>
+        <ul class="dl">
+          <li><b>Una fase, una chat</b><span>A fine strategia, dopo i testi validati e prima della produzione la Regia scrive STATO.md e riparte da lì in una chat nuova. La sua memoria resta sotto i 50k invece di trascinarsi tutto il set.</span><button type="button" class="aprib" data-passo="5">Guardalo nella scena <span>→</span></button></li>
+          <li><b>Resoconti di una riga</b><span>Chi consegna lascia il lavoro nel cassetto del set e alla Regia dice una riga sola: «10 idee, prima le 5 libere». Il resto lo apre solo se serve.</span><button type="button" class="aprib" data-passo="4">Guardalo nella scena <span>→</span></button></li>
+          <li><b>Un controllo per tutto il set</b><span>L'art director controlla i 10 prompt in una sola passata e il controllo dell'italiano legge tutte le righe insieme: le regole si leggono una volta, non una per creativa.</span><button type="button" class="aprib" data-passo="11">Guardalo nella scena <span>→</span></button></li>
+          <li><b>Un giro di correzione, solo su chi non passa</b><span>Torna indietro solo la creativa bocciata, una volta. Le altre non si ricontrollano.</span><button type="button" class="aprib" data-passo="11">Guardalo nella scena <span>→</span></button></li>
+          <li><b>Un solo lotto in produzione</b><span>Le 10 immagini partono insieme, in una chiamata. Gli apprendisti sono i lavori del lotto, non dieci agenti che rileggono le regole.</span><button type="button" class="aprib" data-passo="12">Guardalo nella scena <span>→</span></button></li>
+          <li><b>Il lavoro meccanico è uno script</b><span>Controlli, abbinamenti, rinomina dei file: se non serve pensare, lo fa uno script senza AI, in pochi secondi e a costo zero.</span><button type="button" class="aprib" data-passo="13">Guardalo nella scena <span>→</span></button></li>
+        </ul>
+        <p class="dr-l">Le regole vengono dagli articoli di Anthropic sui <a href="https://www.anthropic.com/engineering/multi-agent-research-system">sistemi di ricerca multi-agente</a> e sulla <a href="https://www.anthropic.com/engineering/building-effective-agents">costruzione di agenti efficaci</a>. I numeri della memoria nella scena sono una stima del set di esempio.</p>
       </section>
       <section class="pan" data-p="passi" hidden>
         <ul class="dl" id="dl-passi"></ul>
@@ -728,7 +748,7 @@ const PEOPLE = { // face: verso chi guarda il banco (di norma la Regia; copywrit
 };
 const CARDS = {
   regia: { eyebrow:"Direzione di produzione", c:"var(--consegnare)", nome:"Regia", role:"Orchestratore: organizza e controlla. Non scrive testi e non disegna.",
-    rows:[["Modello","Claude Opus"],["Passi","2, 5, 11 (prompt), 12, 13"],["Quando","Sempre: apre il set, lo controlla a ogni cancello e lo chiude."],["Riceve","Le parole di Davide, lo stato del set, la scheda del cliente, la landing."],["Consegna","Il brief, le convocazioni agli uffici, i controlli, il set finito col nome inserzione."],["Stato del set","A fine di ogni passo aggiorna STATO.md: una chat nuova riparte da lì."],["Mai","Scrivere testi o disegnare, anche sulle libere. Generare prima che Davide validi i testi. Rigenerare da sola."]] },
+    rows:[["Modello","Claude Opus"],["Passi","2, 5, 11 (prompt), 12, 13"],["Quando","Sempre: apre il set, lo controlla a ogni cancello e lo chiude."],["Riceve","Le parole di Davide, lo stato del set, la scheda del cliente, la landing."],["Consegna","Il brief, le convocazioni agli uffici, i controlli, il set finito col nome inserzione."],["Una fase, una chat","A fine fase scrive STATO.md e la fase dopo riparte da lì in una chat nuova: quattro chat per set, mai oltre i 50k di memoria."],["Resoconti","Dai reparti riceve una riga sola. Il lavoro intero resta nel cassetto del set e lo apre solo se serve."],["Mai","Scrivere testi o disegnare, anche sulle libere. Generare prima che Davide validi i testi. Rigenerare da sola."]] },
   ascolto: { eyebrow:"Passo 4 · Reparto Strategia", c:"var(--strategia)", nome:"Ascolto del mercato", role:"Ricercatore di mercato e social listening",
     rows:[["Modello","Claude Sonnet"],["Quando","Solo se serve: una volta per campagna, poi ogni due mesi circa."],["Riceve","Brief, landing, documenti del cliente."],["Consegna","voce-dei-clienti.md: solo frasi vere, ognuna con la sua fonte."],["Mai","Riassumere a parole sue. Scrivere copy o strategia."],["Tetti","12 ricerche, 10 pagine: costa poco."]] },
   scout: { eyebrow:"Passo 3 · Reparto Strategia", c:"var(--strategia)", nome:"Archivista del design", role:"«Vado a prendere un po' di ispirazione creativa»: prende le strutture dal magazzino delle winner",
@@ -746,8 +766,8 @@ const CARDS = {
   officina: { eyebrow:"🚨 Polizia dei contenuti", c:"#e8c94a", nome:"Polizia dei contenuti", role:"Gli script dei controlli: senza AI che misurano in pochi secondi, a costo zero. Quando uno lavora, si accende il lampeggiante.",
     rows:[["Chi","37 script Python e Node"],["Passi","2, 5, 8, 11, 12"],["Consegna","OK, AVVISO o NON PASSA, con i numeri."],["Mai","Giudicare il gusto: resta a Davide."]],
     list: ROBOTS.map(r => `<code>${r.nome}</code> ${r.cosa}`) },
-  motore: { eyebrow:"Passo 12 · Produzione", c:"#e9f23a", nome:"Produzione", role:"Nove apprendisti dipingono il set in parallelo · GPT Image 2.6 Sunburst · 1536×1920 · qualità high",
-    rows:[["Modo 1","<b>Higgsfield</b> (principale): Claude genera via MCP, 2 crediti a immagine, circa 0,07 €."],["Modo 2","<b>API OpenAI</b> (di riserva): a consumo, circa 0,13 € a creativa, fatturata a parte. Basta la chiave API."],["Cambia","Solo la sala render: testi, controlli e validazioni restano identici."],["Riceve","I prompt controllati e le reference reali."],["Consegna","Il set intero, in un solo giro, in output/WXX/WXX-v1/."],["Se non passa","Non si rigenera da sola: va a Davide «da guardare», col prompt già corretto. Le nuove versioni le chiede lui, in WXX-v2/."],["Mai","Qualità media, una creativa di prova da sola, rigenerare senza Davide."]] },
+  motore: { eyebrow:"Passo 12 · Produzione", c:"#e9f23a", nome:"Produzione", role:"Un solo lotto per tutto il set: gli apprendisti sono i lavori del lotto e dipingono in parallelo · GPT Image 2.6 Sunburst · 1536×1920 · qualità high",
+    rows:[["Modo 1","<b>Higgsfield</b> (principale): Claude manda il set via MCP in un solo lotto, una chiamata per 10 immagini. 2 crediti a immagine, circa 0,07 €."],["Modo 2","<b>API OpenAI</b> (di riserva): <code>genera-batch.py</code>, uno script che non spende token. A consumo, circa 0,13 € a creativa, fatturata a parte."],["Perché un lotto","Dieci agenti, uno per immagine, rileggerebbero dieci volte istruzioni e regole. Il lotto le legge una volta."],["Cambia","Solo la sala render: testi, controlli e validazioni restano identici."],["Riceve","I prompt controllati e le reference reali."],["Consegna","Il set intero, in un solo giro, in output/WXX/WXX-v1/."],["Se non passa","Non si rigenera da sola: va a Davide «da guardare», col prompt già corretto. Le nuove versioni le chiede lui, in WXX-v2/."],["Mai","Qualità media, una creativa di prova da sola, rigenerare senza Davide."]] },
   davide: { eyebrow:"Chi decide", c:"var(--davide)", nome:"Davide", role:"Direttore creativo, nel suo angolo rialzato",
     rows:[["Passi","1 (chiede il set), 2 (esiti), 9 e 13 (stop)"],["Riceve","Il PDF dei testi e delle idee, poi il set finito nella cartella."],["Consegna","✓, ✗ o la sua riscrittura. Le nuove versioni le chiede solo lui."],["Poi","Le sue parole diventano regole: memoria, scheda cliente o script."]] },
   brain: { eyebrow:"Conoscenza generale", c:"#f4efe6", nome:"Il mestiere", role:"Cosa sappiamo, uguale per tutti i clienti. Si legge, cresce, non esegue niente. Oltre 230 file in 6 aree; le 🔒 non si cancellano mai.",
@@ -799,7 +819,7 @@ for (let r=0;r<3;r++) for (let c=0;c<3;c++) APP.push({ x:14.0+c*1.4, y:1.25+r*1.
 const GLOBO = { x:4.85, y:5.95 }; // mappamondo dell'ascolto del mercato, alle spalle dello stratega
 const LAV = { x0:3.0, x1:6.7, y:3.55 }; // la lavagna bianca dello stratega, in fondo alla stanza davanti alla libreria, larga quasi tutta la parete
 const PORTA = { x:10.4 }; // l'ingresso della bottega, sul muretto davanti
-const world = { luceT:null, lav:0, lavT:null, post:0, postT:null, globo:false, archOpen:false, boardFlash:0, engine:"higgsfield", machineRun:false, frames:0, credits:0, davLit:false };
+const world = { luceT:null, lav:0, lavT:null, post:0, postT:null, globo:false, archOpen:false, boardFlash:0, engine:"higgsfield", machineRun:false, frames:0, credits:0, davLit:false, ctx:14, chat:1 };
 let particles = [];
 
 /* ---------- motore del tempo (pausa, velocità, salti) ---------- */
@@ -850,7 +870,28 @@ function follow(){
 function setWho(id){ focusId = id; const p = people[id], o = OTHER[id]; $("b-who").textContent = p ? p.nome : o[0]; $("b-whon").textContent = p ? p.ruolo : (id === "motore" ? (world.engine === "higgsfield" ? "Higgsfield" : "API OpenAI") : o[1]); }
 const board = document.querySelector(".board");
 document.getElementById("n-pro").textContent = Object.keys(PEOPLE).filter(k => k !== "davide").length + 9; // figure della bottega + nove apprendisti
+/* la memoria della Regia: cresce di poco a ogni resoconto (una riga), torna giù quando una fase si chiude in STATO.md */
+const CTX_BASE = 14, CTX_SOGLIA = 200, CHAT = 4; // migliaia di token: istruzioni della Regia + STATO.md + scheda del cliente
+const kTok = v => (v < 10 ? v.toFixed(1).replace(".", ",") : Math.round(v)) + "k";
+function mem(k){ world.ctx += k; refreshBoard(); }
+async function nuovaChat(fase){
+  setWho("regia");
+  log(`Regia chiude la fase ${fase}: scrive in STATO.md cosa è fatto, cosa manca e dove sono i file`, "s");
+  await work("regia", "Aggiorno STATO.md", 1300);
+  await fly(P(R().x, R().y, 18), P(8.1,0.8,30), "#e88fb4");
+  const prima = world.ctx;
+  world.chat = Math.min(CHAT, world.chat + 1); world.ctx = CTX_BASE;
+  const c = $("c-ctx"); c.classList.add("reset"); setTimeout(() => c.classList.remove("reset"), 1400);
+  refreshBoard();
+  say(R(), "Chat nuova: riparto da STATO.md", 2400);
+  log(`Chat nuova (${world.chat} di ${CHAT}): la Regia riparte da STATO.md con ${kTok(CTX_BASE)} invece di ${kTok(prima)}`, "s");
+  await fly(P(8.1,0.8,30), P(R().x, R().y, 18), "#e88fb4");
+  await sleep(500);
+}
 function refreshBoard(){
+  $("b-ctx").textContent = `${kTok(world.ctx)} / ${CTX_SOGLIA}k`;
+  $("b-ctxb").style.width = Math.min(100, world.ctx / CTX_SOGLIA * 100) + "%";
+  $("b-ctxn").textContent = world.chat === 1 ? `chat 1 di ${CHAT}` : `chat ${world.chat} di ${CHAT} · ripartita da STATO.md`;
   $("b-ck").textContent = `${robots.filter(r => r.state === "ok").length} / 8`;
   $("b-cr").textContent = euro(world.frames * euroCreativa(world.engine));
   $("b-crn").textContent = world.engine === "higgsfield" ? `Higgsfield · ${euro(euroCreativa("higgsfield"))} a creativa` : `API OpenAI di riserva · ${euro(euroCreativa("openai"))} a creativa`;
@@ -866,6 +907,7 @@ async function convoca(id, why, fase){
   const v = visitOf(id), p = people[id];
   setWho("regia");
   log(`Regia convoca ${p.nome}: convoca.py ${AGENTE[id]}${fase ? " --fase " + fase : ""}`, "s");
+  mem(0.8);
   R().carry = true; R().carryCol = "#e88fb4";
   say(R(), `Ora mi servi tu, ${p.nome}`, 3200);
   await regiaTo(v);
@@ -884,18 +926,21 @@ async function read(id, books){
     const col = isArch ? "#f07470" : AREAS[a].col;
     say(who, "Leggo: " + title, 1700);
     log(`${who.nome} legge ${isArch ? "dal cassetto del cliente" : "dalla memoria · " + AREAS[a].nome}: ${title}`, "bk");
+    if (id === "regia") mem(1.5);
     await fly(from, to, col);
     await sleep(380);
   }
 }
-async function work(id, text, ms=1700){ const who = id === "regia" ? R() : people[id]; who.working = true; say(who, text, ms); await sleep(ms); who.working = false; }
-async function deliver(id, file){
+async function work(id, text, ms=1700){ const who = id === "regia" ? R() : people[id]; if (id === "regia") mem(2.5); who.working = true; say(who, text, ms); await sleep(ms); who.working = false; }
+async function deliver(id, file, riga){
   const p = people[id], v = visitOf(id), drop = [10.95, 9.3];
   p.carry = true; p.carryCol = p.col; say(p, "Porto il lavoro alla Regia", 1800);
   await walk(p, [v, [v[0],CORR], [drop[0],CORR], drop]);
   p.carry = false;
-  say(p, "Ecco " + file, 1500); say(R(), "Ricevuto, grazie!", 1200);
-  log(`${p.nome} consegna alla Regia: ${file}`);
+  say(p, "Ecco " + file, 1500); say(R(), "Ricevuto: una riga mi basta", 1400);
+  log(`${p.nome} lascia ${file} nel cassetto del set (lavori/W49/)`);
+  log(`   → alla Regia una riga sola: «${riga}»`);
+  mem(0.2);
   await sleep(500);
   walk(p, [[drop[0],CORR], [v[0],CORR], v, PEOPLE[id].home]).catch(() => {});
   await sleep(500);
@@ -906,6 +951,7 @@ async function robot(id, text, logText){
   setWho("officina");
   r.state = "run"; say(r, ROBOT_SAY[id] || text, 1500);
   log(`Polizia · ${r.nome}: ${logText || text}`, "rb");
+  mem(0.1);
   await sleep(1300);
   r.state = "ok"; refreshBoard();
   await sleep(250);
@@ -916,7 +962,7 @@ async function fromDavide(){ await walk(R(), [[12.4,DAV_Y], [12.4,CORR], EXIT, S
 async function askDavide(q, a){
   setWho("regia");
   await toDavide();
-  say(R(), q, 1700); log(`Regia chiede a Davide: ${q}`, "stop");
+  say(R(), q, 1700); log(`Regia chiede a Davide: ${q}`, "stop"); mem(1);
   await sleep(1300);
   setWho("davide");
   say(people.davide, a, 1900); log(`Davide: ${a}`, "stop");
@@ -960,7 +1006,7 @@ async function davideStop(what, verdict, sub){
   todoAll();
   st.hidden = true; showDim(false); world.davLit = false;
   say(people.davide, verdict, 2000);
-  log(`Davide timbra: ${verdict}`, "stop");
+  log(`Davide timbra: ${verdict}`, "stop"); mem(2);
   await sleep(1200);
   fromDavide().catch(() => {});
   await sleep(500);
@@ -1062,7 +1108,7 @@ const STEPS = [
       await work("scout", "Scelgo le 5 più diverse", 1700);
       world.boardFlash = 0;
       log("Magazzino: 22 winner, 17 ancora libere per questo cliente");
-      await deliver("scout", "0-riferimenti.md · 5 strutture");
+      await deliver("scout", "0-riferimenti.md · 5 strutture", "5 strutture mai usate, le più diverse · OK");
     } },
   { n:"4", f:"strategia", rep:"Strategia", t:"Lo stratega decide direzione e parole", fr:"Stiamo preparando i contenuti su misura per te", chi:"Ascolto del mercato, Stratega", cosa:"Se serve, l'ascolto raccoglie come parlano i clienti finali. Lo stratega consulta il refresh precedente, poi per ogni creativa decide persona, problema, angolo, la DIREZIONE e quante parole (±30%).", entra:"brief · esiti · riferimenti · landing", esce:"voce-dei-clienti.md · archivio-strategico.md · 0-griglia.md",
     run: async () => {
@@ -1070,14 +1116,14 @@ const STEPS = [
       world.globo = true;
       await work("ascolto", "Ascolto recensioni e forum", 1700);
       world.globo = false;
-      await deliver("ascolto", "voce-dei-clienti.md");
+      await deliver("ascolto", "voce-dei-clienti.md", "24 frasi vere, ognuna con la fonte");
       await convoca("stratega");
       say(people.stratega, "Stiamo preparando i contenuti su misura per te", 2600);
       log("Stratega consulta il refresh precedente di Black Friday");
       await read("stratega", [["arch","esiti del giro prima"],[3,"⭐ livelli di consapevolezza"],[3,"⭐ 2 non-pubblicità per set"]]);
       log("Stratega decide la direzione di ogni creativa e quante parole, ±30%");
       await work("stratega", "Decido la direzione di ogni creativa", 1900);
-      await deliver("stratega", "0-griglia.md con la DIREZIONE");
+      await deliver("stratega", "0-griglia.md con la DIREZIONE", "10 creative con persona, angolo, direzione e parole");
     } },
   { n:"5", f:"strategia", rep:"Regia", t:"La Regia controlla che tutto torni", fr:"Controllo che tutto torni prima di scrivere", chi:"Regia e uno script", cosa:"La Regia passa la griglia dai cancelli G0-G9: regole del cliente, persone, parole entro il ±30%, metà del set libera. Poi uno script abbina ogni creativa al suo riferimento, coi numeri.", entra:"0-griglia.md · 0-riferimenti.md", esce:"0-abbinamento.md",
     run: async () => {
@@ -1086,6 +1132,7 @@ const STEPS = [
       await work("regia", "Cancelli G0-G9", 1500);
       log("Cancelli G0-G9: 5 creative col riferimento, 5 libere; parole entro il ±30%");
       await robot("abbina", "parole contro parole", "abbina-riferimenti.py: abbinamento motivato coi numeri in 0-abbinamento.md");
+      await nuovaChat("Strategia");
     } },
   { n:"6", f:"idea", rep:"Reparto creativo", t:"L'art director dà un'idea a ogni creativa", fr:"Do un'idea a ogni creativa", chi:"Art director", sk:["pensiero-laterale","design-gate"], cosa:"Prima che si scriva una parola, l'art director decide cosa diranno insieme testo e immagine. Parte dalle 5 libere: ANCORA, l'idea ovvia e 8 ingressi sull'immagine. Poi le 5 col riferimento: il riferimento guida la composizione, la direzione dello stratega dà l'aura.", entra:"griglia con la DIREZIONE · riferimenti · scheda cliente", esce:"1-idea.md",
     run: async () => {
@@ -1096,7 +1143,7 @@ const STEPS = [
       await work("ad", "Prima le libere: ovvia + 8", 1800);
       log("Poi le 5 col riferimento: composizione dal riferimento, aura dalla direzione");
       await work("ad", "Poi quelle col riferimento", 1500);
-      await deliver("ad", "1-idea.md");
+      await deliver("ad", "1-idea.md", "10 idee, prima le 5 libere");
     } },
   { n:"7", f:"testi", rep:"Reparto creativo", t:"Il copywriter scrive dentro l'idea", fr:"Scrivendo testi che convertono", chi:"Copywriter", sk:["pensiero-laterale","anti-slop"], cosa:"Il copywriter scrive tutti i testi, libere comprese, dentro l'idea dell'art director. Prima fissa l'ANCORA (angolo · direzione · prodotto), poi l'ovvia e 8 ingressi con leve diverse. Il riferimento gli dà la misura del testo.", entra:"1-idea.md · griglia · abbinamento", esce:"2-copy.md · 2-copy-libere.md",
     run: async () => {
@@ -1107,7 +1154,7 @@ const STEPS = [
       await work("copy", "ANCORA, poi ovvia + 8", 1700);
       log("Copywriter scrive 3 testi per creativa, dentro l'idea dell'art director");
       await work("copy", "Scrivo i testi, libere comprese", 1800);
-      await deliver("copy", "2-copy.md · 2-copy-libere.md");
+      await deliver("copy", "2-copy.md · 2-copy-libere.md", "30 testi, libere comprese");
     } },
   { n:"8", f:"testi", rep:"Controlli", t:"La polizia controlla i testi", fr:"ATTENZIONE: Polizia dei contenuti al lavoro!", chi:"Script e controllo dell'italiano", sk:["anti-slop"], cosa:"Gli script verificano ogni promessa sulla landing, cercano segni da IA e parole vietate dal cliente. Il controllo dell'italiano legge ogni riga: si dice così?", entra:"2-copy.md · 2-copy-libere.md", esce:"testi puliti",
     run: async () => {
@@ -1117,7 +1164,7 @@ const STEPS = [
       await robot("guard", "parole vietate dal cliente", "fuori «gratis» e «garantito»");
       await convoca("italiano");
       await work("italiano", "Si dice così?", 1500);
-      await deliver("italiano", "verdetti riga per riga");
+      await deliver("italiano", "verdetti riga per riga", "28 OK · 2 SBAGLIATE, già riscritte");
     } },
   { n:"9", f:"testi", rep:"Davide decide", t:"Davide approva testi e idee", fr:"Human-in-the-loop: controllo con criterio i testi e l'idea di ogni creativa", chi:"Davide", dav:true, cosa:"Legge un PDF in due sezioni: le creative col riferimento e le libere, con l'idea a parole. Per ogni testo sceglie, corregge o boccia. È l'unico stop prima delle immagini.", entra:"PDF dei testi da validare", esce:"_copy-validati.md",
     todo:[{t:"Apre in Download «W49 - Centro acustico - Black Friday - testi da validare.pdf»"},
@@ -1130,6 +1177,7 @@ const STEPS = [
       await davideStop("PDF dei testi e delle idee", "✓ testi e idee validati", "testi validati");
       log("testi-pdf-ritorno.py legge il PDF: 8 testi validati così, 2 riscritti da Davide, un'idea cambiata");
       log("I testi corretti da Davide diventano intoccabili: il designer li copia lettera per lettera");
+      await nuovaChat("Testi");
     } },
   { n:"10", f:"grafica", rep:"Reparto creativo", t:"Il designer impagina e scrive i prompt", fr:"Disegnando immagini d'impatto", chi:"Designer", sk:["design-gate"], cosa:"Dall'idea dell'art director e dai testi validati, il designer decide impaginazione, gerarchia tipografica, palette e color correction, e scrive il prompt di ogni creativa, sotto il tetto di parole. Prima le libere.", entra:"1-idea.md · testi validati", esce:"concept-doc.md",
     run: async () => {
@@ -1138,30 +1186,34 @@ const STEPS = [
       await read("designer", [[4,"🔒 sempre sans"],[2,"logo PNG reale, mai disegnato"]]);
       await work("designer", "Impaginazione e tipografia", 1500);
       await work("designer", "Palette, color correction, prompt", 1600);
-      await deliver("designer", "concept-doc.md");
+      await deliver("designer", "concept-doc.md", "10 prompt sotto il tetto di parole");
     } },
-  { n:"11", f:"grafica", rep:"Reparto creativo", t:"L'art director controlla immagine e testo", fr:"Controllo che immagine e testo dicano la stessa cosa", chi:"Art director, poi Regia e uno script", sk:["design-gate"], cosa:"L'art director confronta ogni prompt con la sua idea e coi testi validati: OK o RIFARE. Chi controlla non corregge: una RIFARE torna al designer, solo quella. Poi la Regia misura i prompt con uno script.", entra:"concept-doc.md · 1-idea.md · testi validati", esce:"prompt controllati",
+  { n:"11", f:"grafica", rep:"Reparto creativo", t:"L'art director controlla immagine e testo", fr:"Controllo che immagine e testo dicano la stessa cosa", chi:"Art director, poi Regia e uno script", sk:["design-gate"], cosa:"L'art director confronta ogni prompt con la sua idea e coi testi validati: OK o RIFARE. Chi controlla non corregge: una RIFARE torna al designer, solo quella, e un giro solo. Poi la Regia misura i prompt con uno script e chiude la fase in STATO.md.", entra:"concept-doc.md · 1-idea.md · testi validati", esce:"prompt controllati",
     run: async () => {
       await convoca("ad", "Controlla il concept-doc", "controllo");
       say(people.ad, "Controllo che immagine e testo dicano la stessa cosa", 2600);
       await work("ad", "Dicono la stessa cosa?", 1700);
-      log("Art director: 9 creative OK · C06 RIFARE · il titolo copre il prodotto");
+      log("Art director controlla i 10 prompt in una sola passata: 9 OK · C06 RIFARE · il titolo copre il prodotto");
+      log("Un giro al massimo: torna al designer solo la C06, le altre 9 non si ricontrollano");
       await convoca("designer", "Rifai solo la C06");
       await work("designer", "Sistemo la C06", 1200);
-      await deliver("designer", "C06 corretta");
+      await deliver("designer", "C06 corretta", "C06 rifatta, titolo spostato");
       await robot("prompt", "prompt = testi validati", "valida-prompt.mjs: testo uguale al copy validato · prompt sotto il tetto di parole · libere complete");
+      await nuovaChat("Grafica");
     } },
-  { n:"12", f:"produzione", rep:"Produzione", t:"Gli apprendisti dipingono il set", fr:"Creatività in produzione", chi:"Nove apprendisti, poi gli script", cosa:"Nove apprendisti dipingono il set intero in parallelo, a qualità high, su Higgsfield (l'API di OpenAI resta di riserva). Poi gli script leggono il testo sull'immagine e incollano foto e logo veri. Una creativa che non passa non si rigenera da sola: va a Davide «da guardare», col prompt già corretto.", entra:"prompt controllati · reference reali", esce:"output/W49/W49-v1 · 10 PNG 1440×1800",
+  { n:"12", f:"produzione", rep:"Produzione", t:"Gli apprendisti dipingono il set", fr:"Creatività in produzione", chi:"Un solo lotto, nove apprendisti, poi gli script", cosa:"La Regia manda il set in un solo lotto: una chiamata per 10 immagini, non dieci agenti che rileggono le regole ognuno per conto suo. Gli apprendisti sono i lavori del lotto e dipingono in parallelo, a qualità high, su Higgsfield (l'API di OpenAI resta di riserva). Poi gli script leggono il testo sull'immagine e incollano foto e logo veri. Una creativa che non passa non si rigenera da sola: va a Davide «da guardare», col prompt già corretto.", entra:"prompt controllati · reference reali", esce:"output/W49/W49-v1 · 10 PNG 1440×1800",
     run: async () => {
       setWho("regia");
       R().carry = true; R().carryCol = "#e9f23a";
-      say(R(), "Porto i prompt agli apprendisti", 3000);
+      say(R(), "Porto un solo lotto agli apprendisti", 3000);
       await walk(R(), [STAIR_TOP, EXIT, [12.4,CORR], [12.4,4.75], [13.6,4.75], [13.6,4.1]]);
       R().carry = false;
       setWho("motore");
       world.machineRun = true;
       const hf = world.engine === "higgsfield";
-      log(hf ? `Higgsfield via MCP · gpt_image_2_6 · 1536×1920 · high · 2 crediti · nove in parallelo · ${euro(euroCreativa("higgsfield"))} a creativa` : `API OpenAI · gpt-image-2.6-sunburst · 1536×1920 · high · ${euro(euroCreativa("openai"))} a creativa`, "mo");
+      log(hf ? `Higgsfield via MCP · un solo lotto da 10 prompt, una chiamata · gpt_image_2_6 · 1536×1920 · high · 2 crediti · ${euro(euroCreativa("higgsfield"))} a creativa` : `genera-batch.py · API OpenAI · un solo lotto da 10 prompt · gpt-image-2.6-sunburst · 1536×1920 · high · ${euro(euroCreativa("openai"))} a creativa`, "mo");
+      log("Nessun agente in più: gli apprendisti sono i 10 lavori del lotto, il resoconto torna come una riga", "mo");
+      mem(0.3);
       say(R(), "Creatività in produzione", 3000);
       for (let k = 0; k < 10; k++){
         await sleep(420);
@@ -1176,7 +1228,7 @@ const STEPS = [
       await robot("logo", "export 1440×1800", "foto reali incollate, export 1440×1800");
       await robot("check", "logo e impaginazione", "Black Friday senza logo: AVVISO previsto · corpo minimo, livelli e margini OK");
     } },
-  { n:"13", f:"consegna", rep:"Davide decide", t:"Consegna: Davide guarda il set", fr:"Rinominando e consegnando il lavoro finito", chi:"Regia, poi Davide", dav:true, cosa:"La Regia dà a ogni file il nome inserzione e aggiorna il registro. Davide guarda il set nella cartella: approva, chiede un ritocco o scarta. Le nuove versioni le chiede solo lui. Le approvate vanno nel gusto come «piace», le scartate come «non piace» col suo motivo.", entra:"il set in output/W49/W49-v1", esce:"Approvate/ · headlines.md · regole nuove",
+  { n:"13", f:"consegna", rep:"Davide decide", t:"Consegna: Davide guarda il set", fr:"Rinominando e consegnando il lavoro finito", chi:"Regia, poi Davide", dav:true, cosa:"Uno script dà a ogni file il nome inserzione e aggiorna il registro, senza spendere token. Davide guarda il set nella cartella: approva, chiede un ritocco o scarta. Le nuove versioni le chiede solo lui. Le approvate vanno nel gusto come «piace», le scartate come «non piace» col suo motivo.", entra:"il set in output/W49/W49-v1", esce:"Approvate/ · headlines.md · regole nuove",
     todo:[{t:"Apre la cartella output/W49/W49-v1"},
       {t:"Guarda per prima la C04 «da guardare», col difetto e il prompt già corretto"},
       {t:"Per ognuna sceglie: ✓ approva, → chiede un ritocco, ✗ scarta", ed:["8 approvate","C05 → «testo più grande, si legge male da telefono»","C09 ✗ «troppo simile alla C02»"]},
@@ -1186,7 +1238,8 @@ const STEPS = [
       setWho("regia");
       say(R(), "Rinominando e consegnando il lavoro finito", 2800);
       await walk(R(), [STAIR_TOP, EXIT, [12.2,CORR], [12.2,4.4], [11.0,3.4]]);
-      await work("regia", "Do il nome a ogni file", 1500);
+      await work("regia", "Lancio rinomina-set.py", 1500);
+      log("rinomina-set.py: nome inserzione a ogni file e registro aggiornato, senza spendere token");
       log("headlines.md: una riga per creativa con persona, angolo, quota, tipo, ipotesi");
       log("In cima alla tabella la C04 «da guardare», col prompt già corretto");
       await walk(R(), [[12.2,4.4], [12.2,CORR], EXIT, STAIR_TOP, PEOPLE.regia.home]);
@@ -1199,6 +1252,7 @@ const STEPS = [
       await fly(P(16.5,12.0,29), P(8.1,0.8,30), "#f07470");
       log("Una winner col design forte va sulla lavagna del magazzino", "bk");
       await fly(P(16.5,12.0,29), P(0.05,5.6,34), "#f0953f");
+      log("Regia scrive STATO.md per il giro dopo e chiude la chat", "s");
       log("Al giro dopo si riparte dal passo 1, con gli esiti nuovi");
     } }
 ];
@@ -1216,6 +1270,8 @@ function resetTo(i){
   $("stamp").classList.remove("via"); $("stampt").textContent = "Timbra";
   robots.forEach(r => { r.state = idx(ROBOT_STEP[r.id]) < i ? "ok" : "idle"; r.bubble = null; });
   world.archOpen = i > 0; world.globo = false; world.lav = i > 3 ? 1 : 0; world.lavT = null; world.post = i > 3 ? 1 : 0; world.postT = null; world.boardFlash = 0; world.machineRun = false; world.davLit = false; showDim(false); $("stamp").hidden = true;
+  world.chat = 1 + [ "5", "9", "11" ].filter(n => i > idx(n)).length;
+  world.ctx = CTX_AL_PASSO[i] ?? CTX_BASE;
   world.frames = i > idx("12") ? 10 : 0;
   world.credits = world.engine === "higgsfield" ? world.frames * 3.5 : 0;
   refreshBoard();
@@ -1233,6 +1289,8 @@ async function play(from){
   ended = true; paused = true; syncPlay();
   log("Set consegnato. Premi Ricomincia per rivedere il giro.", "s");
 }
+// memoria della Regia all'inizio di ogni passo, misurata facendo girare il replay intero
+const CTX_AL_PASSO = [14, 14, 25.6, 26.6, 28.6, 14, 15, 16, 17.2, 14, 15, 14, 14.6];
 function jumpTo(i){ paused = false; syncPlay(); play(i); }
 
 /* ---------- interfaccia ---------- */
@@ -1309,7 +1367,7 @@ const OPS = [
   ["🧠 Strategia", "#b892e6", "Strutture, persone, direzione", [["scout","Archivista del design","script"],["ascolto","Ascolto del mercato","Sonnet"],["stratega","Stratega","Fable"]]],
   ["🎨 Reparto creativo", "#e46b9b", "L'art director guida testi e grafica", [["ad","Art director","capo · Opus"],["copy","Copywriter","Opus"],["designer","Designer","Opus"]]],
   ["🚨 Polizia dei contenuti", "#e8c94a", "Script senza AI e controllo dell'italiano", [["officina","Script dei controlli","37 script"],["italiano","Controllo italiano","Sonnet"]]],
-  ["🏭 Produzione", "#e9f23a", "Nove apprendisti dipingono il set", [["motore","Produzione","Higgsfield · OpenAI di riserva"]]],
+  ["🏭 Produzione", "#e9f23a", "Un solo lotto: nove apprendisti dipingono il set", [["motore","Produzione","Higgsfield · OpenAI di riserva"]]],
   ["📦 Consegna", "#d9a77a", "Nomi, registro, gusto", [["consegna","Consegna","fatta dalla Regia"]]],
   ["📚 Conoscenza", "#f4efe6", "Cosa sappiamo: si legge e cresce", [["brain","Il mestiere","regole e manuali"],["foreplay","Magazzino winner","design per tutti"],["gusto","Il gusto","piace · non piace"],["archivio","Cassetto cliente","conoscenza · lavori"]]],
 ];
@@ -2127,7 +2185,7 @@ function frame(t){
 }
 /* pannello laterale degli approfondimenti: ogni bottone apre esattamente quello che dice */
 const drawer = $("drawer"), drT = $("dr-t"); let daDove = null;
-const TITOLI = { chi:"Chi lavora nello Studio", davide:"Quando decide Davide", controlli:"Come lavorano i controlli", conoscenza:"Cosa sa già lo Studio" };
+const TITOLI = { chi:"Chi lavora nello Studio", davide:"Quando decide Davide", controlli:"Come lavorano i controlli", conoscenza:"Cosa sa già lo Studio", token:"Come risparmia token" };
 const versoScena = () => $("stage").scrollIntoView({ behavior: RM ? "auto" : "smooth", block:"center" });
 function guardaNellaScena(n){ chiudiPannello(false); versoScena(); jumpTo(idx(n)); }
 function apriTessera(id){ chiudiPannello(false); versoScena(); openCard(id); }
