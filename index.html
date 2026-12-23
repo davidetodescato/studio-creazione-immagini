@@ -1417,15 +1417,15 @@ OPS.forEach(([nome, col, desc, items]) => {
 const ov = $("ov");
 const pct = (p) => `left:${(p.x/W*100).toFixed(2)}%;top:${(p.y/H*100).toFixed(2)}%`;
 const LABELS = [
-  ["officina","Polizia dei contenuti",P(15.6,5.3,40),"#e8c94a"],
-  ["motore","Produzione",P(18,3.1,34),"#e9f23a"],
+  ["officina","Polizia dei contenuti",P(15.6,5.3,34),"#e8c94a"],
+  ["motore","Produzione",P(18,3.1,28),"#e9f23a"],
   ["davide","Davide",P(16.6,12.8,53),"#f07470"],["foreplay","Magazzino winner",P(0,4.2,24),"#f4efe6"],
   ["regia","Regia",P(10.6,6.2,48),"#e88fb4"],
   ["scout", PEOPLE.scout.nome, P(1.0,7.2,40), PEOPLE.scout.col], ["ascolto", PEOPLE.ascolto.nome, P(2.3,7.7,6), PEOPLE.ascolto.col],
-  ["stratega", PEOPLE.stratega.nome, P(7.3,6.1,33), PEOPLE.stratega.col],
+  ["stratega", PEOPLE.stratega.nome, P(7.3,6.1,24), PEOPLE.stratega.col],
   ["designer", PEOPLE.designer.nome, P(6.9,10.6,0), PEOPLE.designer.col],
-  ["italiano", PEOPLE.italiano.nome, P(15.2,8.4,36), PEOPLE.italiano.col],
-  ...["ad","copy"].map(id => [id, PEOPLE[id].nome, P(PEOPLE[id].home[0]+0.1, PEOPLE[id].home[1]+0.7, 36), PEOPLE[id].col]),
+  ["italiano", PEOPLE.italiano.nome, P(15.2,8.4,20), PEOPLE.italiano.col],
+  ...["ad","copy"].map(id => [id, PEOPLE[id].nome, P(PEOPLE[id].home[0]+0.1, PEOPLE[id].home[1]+0.7, 30), PEOPLE[id].col]),
 ];
 const zlEl = {};
 LABELS.forEach(([id,t,p,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "zl"; b.style.cssText = pct(p); b.style.setProperty("--c", c); b.innerHTML = `<i></i>${t}`; b.addEventListener("click", () => openCard(id)); ov.appendChild(b); zlEl[id] = b; });
@@ -1515,7 +1515,7 @@ function syncBubbles(){
     if (!el){ el = document.createElement("div"); ov.appendChild(el); bubbleEls.set(a, el); }
     const cls = "bubble" + (a.bubble.verde ? " via" : a.id === "davide" ? " dav" : ""); if (el.className !== cls) el.className = cls;
     if (el.textContent !== a.bubble.text) el.textContent = a.bubble.text;
-    const p = P(a.x, a.y, (a.nome && !a.cosa ? (a.id === "stratega" ? 42 : (a.id === "regia" ? 40 : 34)) : 28) + zAt(a.x, a.y));
+    const p = P(a.x, a.y, (a.nome && !a.cosa ? (a.id === "stratega" ? 42 : (a.id === "regia" ? 40 : 32)) : 22) + zAt(a.x, a.y));
     el.style.left = (p.x/W*100) + "%"; el.style.top = (p.y/H*100) + "%";
   }
 }
@@ -1853,155 +1853,86 @@ function cerchioDavide(s, forte){ // il cerchio del personaggio principale: a te
   for (let i=0;i<4;i++){ const a = giro + i*Math.PI/2; g.beginPath(); g.arc(s.x + Math.cos(a)*rx, s.y + Math.sin(a)*ry, forte ? 1 : .8, 0, 7); g.fill(); }
   g.restore();
 }
-function drawPerson(p){ // Davide è l'unico umano; tutti gli altri sono i suoi apprendisti: elfi dalla pelle verde
+function drawPerson(p){ // Davide è l'unico umano; tutti gli altri sono i suoi apprendisti: elfi dalla pelle verde, a quadretti
   if (p.fuori) return;
   const s = P(p.x, p.y, zAt(p.x, p.y));
   if (p.id === "davide"){
     const forte = world.davLit || p.working, b = respiro(forte ? 700 : 2200);
-    cerchioDavide(s, forte); alone(s.x, s.y-14, (forte ? 25 : 17) + 3*b, ORO, (forte ? .42 : .24) + .1*b);
-  } else if (p.working){ const b = respiro(900, p.x); alone(s.x, s.y-14, 15 + 2*b, VERDE, .32 + .1*b); }
-  const u = SC, walking = p.path.length > 0, t = NOW/1000;
-  const bob = walking ? Math.floor(t*8)%2 : (p.working ? Math.floor(t*2.5)%2 : 0);
-  g.fillStyle = "rgba(25,14,6,.34)"; g.beginPath(); g.ellipse(s.x, s.y, 5, 1.8, 0, 0, 7); g.fill();
+    cerchioDavide(s, forte); alone(s.x, s.y-12, (forte ? 25 : 17) + 3*b, ORO, (forte ? .42 : .24) + .1*b);
+  } else if (p.working){ const b = respiro(900, p.x); alone(s.x, s.y-12, 15 + 2*b, VERDE, .32 + .1*b); }
+  const u = SC;   // grandezza di un quadretto, in pixel reali: uguale per tutti
+  const walking = p.path.length > 0, t = NOW/1000;
+  const bob = walking ? Math.floor(t*8)%2 : (p.working ? Math.floor(t*5)%2 : 0);
+  g.fillStyle = "rgba(25,14,6,.32)"; g.beginPath(); g.ellipse(s.x, s.y, 5.5*u/3, 2*u/3, 0, 0, 7); g.fill();
   g.save(); g.setTransform(1,0,0,1,0,0);
-  const o = { passo:passoOra(walking, t), blink:(Math.floor(NOW/90) + Math.round(p.x*7)) % 46 === 0, lavora:!!p.working, arm:p.working ? Math.floor(t*6)%2 : 0 };
-  if (p.id === "davide") figuraMappa(s, bob, "davide", { ...o, shirt:p.shirt });
-  else figuraMappa(s, bob, "elfo", { ...o, chi:chiSei(p.id), col:p.col });
-  if (p.carry){ // il foglio che porta in alto
-    const ox = Math.round(s.x*SC), oy = Math.round(s.y*SC) - bob, top = p.id === "davide" ? -34 : -32, cc = p.carryCol || "#999";
-    const px = (x,y,w,h,c) => { g.fillStyle = c; g.fillRect(ox + x*u, oy + y*u, w*u, h*u); };
-    px(-2,top,6,7,"#fffaf0"); px(-1,top+2,4,1,cc); px(-1,top+4,3,1,cc); }
+  const ox = Math.round(s.x*SC), oy = Math.round(s.y*SC) - bob*u;
+  const px = (x,y,w,h,c) => { g.fillStyle = c; g.fillRect(ox + x*u, oy + y*u, w*u, h*u); };
+  const blink = (Math.floor(NOW/90) + Math.round(p.x*7)) % 46 === 0;
+  let top;
+  if (p.id === "davide"){
+    const lg = walking ? Math.floor(t*8)%2 : 0;
+    px(-3,-4-(lg?1:0),2,4,"#3c3631"); px(1,-4-(lg?0:1),2,4,"#3c3631");
+    px(-4,-10,8,6,p.shirt);
+    const sd = shade(p.shirt,.78);
+    px(-5,-9,1,4,sd); px(4,-9,1,4,sd); px(-4,-5,8,1,sd);
+    px(-4,-7,8,1,"#6b3f22");
+    const arm = p.working ? Math.floor(t*6)%2 : 0;
+    px(-5,-5-arm,1,1,p.skin); px(4,-5+arm,1,1,p.skin);
+    px(-3,-16,6,6,p.skin);
+    px(-3,-17,6,2,p.hair); px(-3,-15,1,2,p.hair);
+    if (!blink){ px(-2,-13,1,1,"#25221f"); px(1,-13,1,1,"#25221f"); }
+    px(-1,-11,2,1,"#c9826a");
+    // cappello da pittore e tavolozza: il capo della bottega
+    px(-4,-18,8,2,"#2a2230"); px(-5,-17,2,1,"#2a2230"); px(-2,-19,5,1,"#2a2230"); px(0,-20,1,1,"#2a2230");
+    px(5,-7,3,2,"#d9a77a"); px(5,-7,1,1,"#c2463a"); px(7,-7,1,1,"#e0b04a"); px(6,-6,1,1,"#6f9a4c");
+    top = -25;
+  } else {
+    drawElfo(px, p, walking, t, blink);
+    top = -27;
+  }
+  if (p.carry){ px(-2,top,6,7,"#fffaf0"); const cc = p.carryCol || "#999"; px(-1,top+2,4,1,cc); px(-1,top+4,3,1,cc); }
   g.restore();
 }
-const ELFO = { pelle:"#a3bd7c", pelleS:"#7d9a5b", pelleL:"#bdd298", cappello:"#7d62a8", cappelloS:"#594381", cappelloL:"#9a80c2", maglia:"#b5443a", magliaS:"#862e29", magliaL:"#cf6153", calzoni:"#4d4038", calzoniS:"#372d28", scarpe:"#6b4427", scarpeS:"#472c18", bianco:"#f3ece0" };
-const CHIOME = [   // chi è chi: capelli, barba, baffi, occhiali
-  { c:"#6e3f22", barba:"corta" }, { c:"#2c221d", lunghi:true }, { c:"#c9bfae", barba:"lunga" },
-  { c:"#a8622c", baffi:true }, { c:"#3a2a20", occhiali:true }, { c:"#8c4a2a", lunghi:true, occhiali:true }, { c:"#4b3528" } ];
-const PASSO = [[-3,0,3,1],[-1,1,1,0],[3,1,-3,0],[1,0,-1,1]];   // quattro pose: piede sinistro (avanti, alzato), piede destro
-function gambe(q, passo, y0, lun, larg, col, colS, sc, scS, punta){
-  const p = passo < 0 ? [0,0,0,0] : PASSO[passo], alto = Math.ceil((lun - 4) / 2);
-  [[-larg - 1, p[0], p[1], -1], [1, p[2], p[3], 1]].forEach(([x, dx, su, lato]) => {
-    const m = Math.round(dx / 2);
-    q(x + m, y0, larg, alto, col); q(x + dx, y0 + alto - su, larg, lun - 4 - alto + 1, col);               // coscia e polpaccio
-    q(x + m + larg - 1, y0, 1, alto, colS); q(x + dx + larg - 1, y0 + alto - su, 1, lun - 4 - alto + 1, colS);
-    q(x + dx, -4 - su, larg, 4, sc); q(lato < 0 ? x + dx - 2 : x + dx + larg, -2 - su, 2, 2, sc);          // scarpa
-    q(lato < 0 ? x + dx - 2 : x + dx, -1 - su, larg + 2, 1, scS);
-    if (punta){ q(x + dx, -5 - su, larg, 1, "#8a5c37"); q(lato < 0 ? x + dx - 3 : x + dx + larg + 2, -3 - su, 1, 1, sc); }
-  });
+const ELFO = { pelle:"#8fcf6a", pelleS:"#6aa84b", cappello:"#8b6bb8", cappelloS:"#6a4f93", maglia:"#c9473d", magliaS:"#9c3029", calzoni:"#5b4a3a", scarpe:"#5a3a22", bianco:"#f3ece0" };
+function drawElfo(px, p, walking, t, blink, polizia){ // gli apprendisti: elfi dalla pelle verde, orecchie grandi e cappello lungo e floscio
+  const E = ELFO, lg = walking ? Math.floor(t*8)%2 : 0;
+  // gambe verdi magre e scarpe a punta
+  px(-2,-3-(lg?1:0),1,2,E.pelle); px(1,-3-(lg?0:1),1,2,E.pelle);
+  px(-3,-1-(lg?1:0),2,1,E.scarpe); px(-4,-2-(lg?1:0),1,1,E.scarpe); px(1,-1-(lg?0:1),2,1,E.scarpe); px(3,-2-(lg?0:1),1,1,E.scarpe);
+  // calzoncini e maglia rossa con lo scollo a V
+  px(-3,-5,6,2,E.calzoni);
+  px(-3,-9,6,4,E.maglia); px(-3,-6,6,1,E.magliaS); px(-1,-9,2,1,E.pelle); px(0,-8,1,1,E.pelle);
+  const arm = p.working ? Math.floor(t*6)%2 : 0;
+  px(-4,-8,1,3,E.maglia); px(3,-8,1,3,E.maglia); px(-4,-5-arm,1,1,E.pelle); px(3,-5+arm,1,1,E.pelle);
+  // testa verde, orecchie grandi a punta, nasone
+  px(-3,-14,6,5,E.pelle); px(-3,-10,6,1,E.pelleS);
+  px(-5,-13,2,2,E.pelle); px(-6,-14,1,1,E.pelle); px(3,-13,2,2,E.pelle); px(5,-14,1,1,E.pelle);
+  if (!blink){ px(-2,-12,1,1,"#ffffff"); px(1,-12,1,1,"#ffffff"); px(-2,-12,1,1,"#1d1d1d"); px(1,-12,1,1,"#1d1d1d"); }
+  px(-1,-11,2,1,E.pelleS); px(0,-10,1,1,"#3f6b2e");
+  // cappello lungo che si piega di lato, col pompon del colore del reparto
+  const C = polizia ? "#2b4f9e" : E.cappello, CS = polizia ? "#1d3672" : E.cappelloS;   // la polizia ha il cappello blu (blu ammesso solo ai controlli)
+  px(-3,-15,6,1,CS); px(-3,-17,6,2,C); px(-2,-18,5,1,C); px(0,-19,4,1,C);
+  px(3,-18,3,1,CS); px(5,-17,2,1,C); px(6,-16,1,1,CS);
+  if (polizia){ px(-3,-15,6,1,"#e0b04a"); px(-1,-17,2,1,"#e0b04a"); }                  // fascia e stemma d'oro
+  if (!polizia) px(6,-15,2,2,p.col || E.bianco);
 }
-function occhi(q, y, o, pelle){   // sopracciglia, bianco dell'occhio e pupilla che guarda dove serve
-  if (o.blink){ q(-3, y + 1, 2, 1, pelle); q(1, y + 1, 2, 1, pelle); return; }
-  const g = o.occhi || 0;
-  q(-3, y, 2, 1, "#f7f2e8"); q(1, y, 2, 1, "#f7f2e8");
-  q(g < 0 ? -3 : -2, y, 1, 1, "#1f1a17"); q(g > 0 ? 2 : 1, y, 1, 1, "#1f1a17");
-}
-// braccio: giù lungo il fianco, al lavoro (avambraccio in avanti) o alzato. lato -1 sinistra, 1 destra
-function braccio(q, lato, y, posa, man, manS, sotto, pelle, pelleS, mov = 0){
-  const x = lato < 0 ? -8 : 6, X = (a, w) => lato < 0 ? -a - w : a;
-  if (posa === "su"){
-    q(X(6, 3), y, 3, 3, man); q(X(8, 3), y - 5, 3, 7, man); q(X(lato < 0 ? 8 : 10, 1), y - 5, 1, 7, manS);
-    q(X(8 + mov, 3), y - 9, 3, 4, sotto); q(X(8 + mov, 3), y - 12, 3, 3, pelle); q(X(10 + mov, 1), y - 12, 1, 3, pelleS); return; }
-  q(x, y, 2, 8, man); q(x + (lato < 0 ? 0 : 1), y + 1, 1, 7, manS);
-  if (posa === "lavoro"){ q(X(5, 3), y + 7 - mov, 3, 3, sotto); q(X(3, 3), y + 8 - mov, 3, 2, pelle); q(X(3, 1), y + 10 - mov, 1, 1, pelleS); return; }
-  q(x, y + 8, 2, 4, sotto); q(x, y + 12, 2, 3, pelle); q(x + 1, y + 13, 1, 2, pelleS);
-}
-function figuraElfo(q, o){
-  const E = ELFO, pol = !!o.polizia, h = CHIOME[(o.chi || 0) % CHIOME.length], hS = shade(h.c, .72);
-  const M = E.maglia, MS = E.magliaS, dito = o.col || E.bianco;
-  if (h.lunghi){ q(-5, -40, 10, 10, hS); }                                                                 // i capelli lunghi, dietro le spalle
-  gambe(q, o.passo ?? -1, -16, 16, 4, E.calzoni, E.calzoniS, E.scarpe, E.scarpeS, true);
-  // tunica: spalle, vita stretta, falda; luce da sinistra e pieghe
-  q(-6, -31, 12, 2, M); q(-6, -29, 12, 5, M); q(-5, -24, 10, 4, M); q(-6, -19, 12, 3, M); q(-7, -16, 14, 2, M);
-  q(-5, -31, 4, 1, E.magliaL); q(-5, -29, 1, 6, E.magliaL); q(4, -30, 2, 6, MS); q(3, -24, 2, 4, MS); q(5, -19, 1, 5, MS);
-  q(-7, -15, 14, 1, MS); q(-3, -18, 1, 4, MS); q(1, -18, 1, 4, MS); q(1, -26, 1, 3, MS);
-  // cintura del colore del reparto, con la fibbia
-  q(-5, -21, 10, 2, pol ? "#2a211b" : shade(dito, .72)); q(-1, -21, 2, 2, "#e0b04a");
-  // collo e colletto della camicia
-  q(-2, -34, 4, 3, E.pelleS); q(-3, -32, 2, 2, E.bianco); q(1, -32, 2, 2, "#d9cfbd"); q(-1, -31, 2, 2, E.pelleS);
-  if (pol){ for (let k = 0; k < 9; k++) q(-5 + k, -30 + k, 2, 1, "#f6f1e6"); q(2, -27, 2, 2, "#e0b04a"); q(3, -26, 1, 1, "#9a7428"); }
-  const mov = o.lavora ? o.arm || 0 : 0;
-  braccio(q, -1, -30, o.sin || (o.lavora ? "lavoro" : ""), M, MS, E.bianco, E.pelle, E.pelleS, mov);
-  braccio(q, 1, -30, o.des || (o.lavora ? "lavoro" : ""), M, MS, E.bianco, E.pelle, E.pelleS, o.des === "su" ? o.sfrega || 0 : 1 - mov);
-  // orecchie sottili a punta, girate all'indietro
-  q(-6, -40, 2, 3, E.pelle); q(-8, -41, 2, 2, E.pelle); q(-9, -42, 1, 1, E.pelle); q(-6, -39, 1, 1, E.pelleS);
-  q(4, -40, 2, 3, E.pelleS); q(6, -41, 2, 2, E.pelle); q(8, -42, 1, 1, E.pelle);
-  // volto: fronte, zigomi, mento
-  q(-4, -43, 8, 7, E.pelle); q(-3, -36, 6, 2, E.pelle); q(-2, -34, 4, 1, E.pelle);
-  q(-4, -41, 1, 3, E.pelleL); q(-3, -42, 4, 1, E.pelleL); q(3, -42, 1, 6, E.pelleS); q(2, -36, 1, 2, E.pelleS); q(-2, -33, 4, 1, E.pelleS);
-  q(-4, -43, 1, h.lunghi ? 9 : 4, h.c); q(3, -43, 1, h.lunghi ? 9 : 4, hS);
-  q(-3, -42, 2, 1, mix(h.c, E.pelle, .35)); q(1, -42, 2, 1, mix(h.c, E.pelle, .35));                      // sopracciglia alte: sguardo aperto
-  occhi(q, -40, o, E.pelleS); if (!o.blink){ q(-3, -41, 2, 1, "#f7f2e8"); q(1, -41, 2, 1, "#f7f2e8"); const v = o.occhi || 0; q(v < 0 ? -3 : -2, -41, 1, 1, "#3a2a20"); q(v > 0 ? 2 : 1, -41, 1, 1, "#3a2a20"); }
-  q(0, -38, 1, 1, E.pelleL); q(0, -37, 1, 1, E.pelleS); q(-3, -38, 1, 1, "#b9b77c"); q(2, -38, 1, 1, "#9aa165");
-  if (h.occhiali){ q(-4, -41, 1, 2, "#d8b45a"); q(-1, -41, 2, 1, "#d8b45a"); q(-3, -39, 2, 1, "#d8b45a"); q(1, -39, 2, 1, "#d8b45a"); q(3, -41, 1, 2, "#a8863a"); }
-  if (h.barba){ q(-4, -37, 1, 3, h.c); q(3, -37, 1, 3, hS); q(-3, -36, 6, 3, h.c); q(-2, -33, 4, 1, hS); q(1, -35, 2, 2, hS); if (h.barba === "lunga"){ q(-2, -33, 4, 3, h.c); q(-1, -30, 2, 1, hS); } }
-  if (h.baffi) q(-2, -36, 4, 1, h.c);
-  if (o.ride){ q(-2, -35, 4, 1, "#fbf6ea"); q(-1, -34, 2, 1, "#7a2f2a"); } else { q(-1, -35, 2, 1, h.barba ? "#b56a58" : "#8a5a48"); if (!h.barba) q(1, -36, 1, 1, "#7a6a48"); }
-  // berretto di panno, floscio di lato
-  const C = pol ? "#2b4f9e" : E.cappello, CS = pol ? "#1d3672" : E.cappelloS, CL = pol ? "#4a70c2" : E.cappelloL;   // blu solo per la polizia
-  q(-4, -46, 9, 2, C); q(-3, -47, 8, 1, C); q(-1, -48, 6, 1, C); q(-3, -46, 3, 1, CL); q(-1, -47, 3, 1, CL); q(3, -47, 3, 2, CS);
-  q(5, -46, 3, 2, C); q(7, -45, 2, 3, CS); q(8, -43, 1, 2, CS);
-  q(-5, -44, 10, 2, CS); q(-5, -44, 6, 1, C);
-  if (pol){ q(-5, -43, 10, 1, "#e0b04a"); q(-1, -46, 2, 2, "#e0b04a"); }
-  q(7, -42, 3, 3, o.led || dito); q(9, -41, 1, 2, shade(o.led || dito, .7)); if (o.led && o.accesa) q(7, -42, 1, 1, "#ffffff");
-}
-function figuraDavide(q, o){
-  const sk = "#e6b48c", skS = "#c28b66", skL = "#f3caa6", sh = o.shirt || "#f07470", shS = shade(sh, .76), shL = mix(sh, "#ffffff", .22), ca = "#33241c", caL = "#543c2d", B = "#2a2433", BL = "#48405a";
-  gambe(q, o.passo ?? -1, -21, 21, 4, "#39404a", "#282d35", "#4a2f1e", "#2b1a10", false);
-  q(-5, -22, 10, 3, "#39404a"); q(4, -22, 1, 3, "#282d35");
-  // camicia: spalle larghe, bottoni, pieghe in vita
-  q(-6, -37, 12, 1, sh); q(-7, -36, 14, 6, sh); q(-6, -30, 12, 5, sh); q(-5, -25, 10, 3, sh);
-  q(-6, -36, 4, 1, shL); q(-6, -35, 1, 7, shL); q(4, -36, 2, 7, shS); q(3, -29, 3, 4, shS); q(2, -25, 3, 3, shS); q(-4, -26, 2, 1, shS); q(-3, -28, 2, 1, shS);
-  q(0, -35, 1, 13, shS); q(-1, -33, 1, 1, "#fbeee0"); q(-1, -29, 1, 1, "#fbeee0"); q(-1, -25, 1, 1, "#fbeee0");
-  q(-5, -22, 10, 1, "#5a3620"); q(-1, -22, 2, 1, "#d8b45a");
-  q(-2, -39, 4, 3, skS); q(-3, -37, 2, 2, shL); q(1, -37, 2, 2, sh); q(-1, -36, 2, 1, sk);
-  // maniche rimboccate, avambracci scoperti
-  const mov = o.lavora ? o.arm || 0 : 0;
-  braccio(q, -1, -35, o.lavora ? "lavoro" : "", sh, shS, sk, sk, skS, mov);
-  if (o.pollice){ braccio(q, 1, -35, "su", sh, shS, sk, sk, skS); q(8, -47, 4, 3, sk); q(9, -46, 3, 1, skS); q(9, -44, 3, 1, skS); q(8, -50, 2, 3, sk); q(8, -50, 1, 1, skL); }
-  else { braccio(q, 1, -35, "lavoro", sh, shS, sk, sk, skS, mov);
-    // la tavolozza
-    q(5, -29, 8, 4, "#c99562"); q(6, -30, 6, 1, "#dcae7c"); q(6, -25, 6, 1, "#9a6b40"); q(6, -27, 1, 1, "#4a2f1e");
-    q(7, -29, 1, 1, "#c2463a"); q(9, -29, 1, 1, "#e0b04a"); q(11, -28, 1, 1, "#6f9a4c"); q(10, -26, 1, 1, "#f3ece0"); q(4, -28, 2, 2, sk); }
-  // volto
-  q(-5, -44, 1, 3, skS); q(4, -44, 1, 3, skS);
-  q(-4, -48, 8, 8, sk); q(-3, -40, 6, 1, sk); q(-2, -39, 4, 1, skS);
-  q(-3, -47, 3, 1, skL); q(-4, -44, 1, 2, skL); q(3, -47, 1, 7, skS); q(2, -41, 1, 1, skS);
-  q(-4, -48, 8, 2, ca); q(-4, -47, 1, 4, ca); q(3, -47, 1, 4, ca); q(-3, -47, 2, 1, caL);
-  q(-3, -46, 2, 1, ca); q(1, -46, 2, 1, ca);
-  occhi(q, -45, o, skS);
-  q(0, -44, 1, 2, skL); q(1, -44, 1, 2, skS); q(0, -42, 2, 1, skS);
-  if (o.pollice || o.ride){ q(-2, -41, 4, 1, "#fdf8ee"); q(-1, -40, 2, 1, "#9b4a3a"); } else q(-1, -41, 3, 1, "#a85f4c");
-  // il basco da pittore, calato di lato
-  q(-5, -49, 10, 1, "#1b1722"); q(-7, -51, 12, 2, B); q(-6, -52, 11, 1, B); q(-4, -53, 7, 1, B); q(-6, -51, 3, 1, BL); q(-4, -52, 4, 1, BL); q(0, -54, 1, 1, B);
-}
-// sulla mappa ogni posa si disegna una volta sola e poi si ricopia, così le figure più ricche non pesano
-const POSE = new Map();
-function figuraMappa(s, su, tipo, o){
-  const k = tipo + JSON.stringify(o); let c = POSE.get(k);
-  if (!c){
-    c = document.createElement("canvas"); c.width = 36; c.height = 62; const t = c.getContext("2d");
-    (tipo === "davide" ? figuraDavide : figuraElfo)((x,y,w,h,col) => { t.fillStyle = col; t.fillRect(16 + x, 60 + y, w, h); }, o);
-    if (POSE.size > 600) POSE.clear();
-    POSE.set(k, c);
-  }
-  g.drawImage(c, Math.round(s.x*SC) - 16, Math.round(s.y*SC) - 60 - su);
-}
-const passoOra = (cammina, t) => cammina ? Math.floor(t*8)%4 : -1;
-const CHI = {};   // ognuno ha sempre la stessa faccia
-const chiSei = id => CHI[id] ??= Object.keys(CHI).length;
 function drawRobot(r){ // la polizia dei contenuti: elfi anche loro, con bandoliera, paletta e pompon lampeggiante
   if (r.fuori) return;
-  const s = P(r.x,r.y), run = r.state === "run", ok = r.state === "ok";
+  const s = P(r.x,r.y), run = r.state === "run", ok = r.state === "ok", u = SC;
   const fl = Math.floor(NOW/130)%2, bob = run || r.walking ? Math.floor(NOW/110)%2 : 0;
   g.fillStyle = "rgba(25,14,6,.32)"; g.beginPath(); g.ellipse(s.x, s.y, 4.6, 1.7, 0, 0, 7); g.fill();
-  if (run){ const c = P(r.x, r.y, 23); const gl = g.createRadialGradient(c.x,c.y,0,c.x,c.y,13); gl.addColorStop(0, fl ? "rgba(255,59,48,.55)" : "rgba(47,107,255,.55)"); gl.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.arc(c.x,c.y,13,0,7); g.fill(); }
+  if (run){ const c = P(r.x, r.y, 21); const gl = g.createRadialGradient(c.x,c.y,0,c.x,c.y,13); gl.addColorStop(0, fl ? "rgba(255,59,48,.55)" : "rgba(47,107,255,.55)"); gl.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.arc(c.x,c.y,13,0,7); g.fill(); }
   g.save(); g.setTransform(1,0,0,1,0,0);
+  const ox = Math.round(s.x*SC), oy = Math.round(s.y*SC) - bob*u;
+  const px = (x,y,w,h,c) => { g.fillStyle = c; g.fillRect(ox + x*u, oy + y*u, w*u, h*u); };
+  drawElfo(px, { col:"#f2efe6", working:false }, run, NOW/1000, false, true);
+  const bianco = "#f6f1e6", rosso = "#c8281e";
+  px(-3,-9,1,1,bianco); px(-2,-8,1,1,bianco); px(-1,-7,1,1,bianco); px(0,-6,1,1,bianco); // bandoliera
+  px(2,-7,1,1,"#e0b04a");                                                              // distintivo
+  if (run){ px(5,-12,1,4,"#3a3330"); px(4,-15,3,3,rosso); px(5,-14,1,1,bianco); }      // alza la paletta
   // il pompon è il lampeggiante: rosso e blu mentre controlla (unico blu ammesso), verde se passa
   const led = run ? (fl ? "#ff3b30" : "#2f6bff") : (ok ? "#4fe36a" : "#8a817a");
-  figuraMappa(s, bob, "elfo", { polizia:true, chi:chiSei("pol-" + r.id), passo:passoOra(run || r.walking, NOW/1000), led, accesa:run, des:run ? "su" : "" });
-  if (run){ const ox = Math.round(s.x*SC), oy = Math.round(s.y*SC) - bob; // alza la paletta
-    const q = (x,y,w,h,c) => { g.fillStyle = c; g.fillRect(ox + x, oy + y, w, h); };
-    q(9,-50,1,9,"#3a3330"); q(7,-56,5,7,"#c8281e"); q(6,-55,7,5,"#c8281e"); q(8,-54,3,3,"#f6f1e6"); }
+  px(6,-15,2,2,led); if (run) px(6,-15,1,1,"#ffffff");
   g.restore();
 }
 function fatine(){ // lucine che volano sopra gli apprendisti solo mentre Higgsfield genera
@@ -2033,14 +1964,15 @@ function drawCavalletto(a){ // il cavalletto con la tela, accanto all'apprendist
 }
 function drawApprendista(a){ // gli apprendisti della produzione: elfi col pennello, uno per tela
   if (a.fuori) return;
-  const c = a.cur || a, s = P(c.x,c.y), lavora = world.machineRun && !(world.frames > a.k);
+  const c = a.cur || a, s = P(c.x,c.y), u = SC, lavora = world.machineRun && !(world.frames > a.k);
   g.fillStyle = "rgba(25,14,6,.32)"; g.beginPath(); g.ellipse(s.x,s.y,4.6,1.7,0,0,7); g.fill();
   g.save(); g.setTransform(1,0,0,1,0,0);
-  const cammina = !!(a.cur && a.cur.walking), tt = NOW/1000 + a.k, bob = lavora || cammina ? Math.floor(NOW/170 + a.k)%2 : 0;
+  const bob = lavora ? Math.floor(NOW/170 + a.k)%2 : 0, ox = Math.round(s.x*SC), oy = Math.round(s.y*SC) - bob*u;
+  const px = (x,y,w,h,c) => { g.fillStyle = c; g.fillRect(ox + x*u, oy + y*u, w*u, h*u); };
+  const cammina = !!(a.cur && a.cur.walking), tt = NOW/1000 + a.k, occhi = (Math.floor(NOW/90) + a.k*13) % 46 === 0;
+  drawElfo(px, { col:"#e9f23a", working:lavora }, cammina, tt, occhi);
   const arm = lavora ? Math.floor(NOW/150 + a.k)%2 : 0;
-  figuraMappa(s, bob, "elfo", { chi:chiSei("app-" + a.k), col:"#e9f23a", passo:passoOra(cammina, tt), blink:(Math.floor(NOW/90) + a.k*13) % 46 === 0, des:"su", sfrega:arm });
-  const ox = Math.round(s.x*SC) + arm, oy = Math.round(s.y*SC) - bob, q = (x,y,w,h,c) => { g.fillStyle = c; g.fillRect(ox + x, oy + y, w, h); };
-  q(9,-49,1,10,"#8a5a33"); q(9,-50,1,1,"#c9c2b4"); q(8,-53,3,3, lavora ? TINTE[a.k] : "#d8c8a8"); q(9,-54,1,1, lavora ? TINTE[a.k] : "#d8c8a8");   // il pennello
+  px(4,-10-arm,1,4,"#6e4222"); px(4,-11-arm,1,1, lavora ? TINTE[a.k] : "#d8c8a8");
   g.restore();
 }
 function drawPedanaDavide(){ // Davide decide dal suo angolo, rialzato come la Regia (parte ferma)
@@ -2451,10 +2383,10 @@ requestAnimationFrame(frame);
       for (let x = Math.round(x0 - 1); x < x0 + w + 1; x++){ gg.fillStyle = `rgba(243,239,227,${rnd(.04, .1).toFixed(3)})`; gg.fillRect(x, Math.round(y + Math.sin(a + x * f)), 1, 2); }
     }
   }
-  const sopra = () => ({ su:G.y0 + 9, giu:G.y0 + 26 }), sopraD = () => ({ su:G.y0 + 11, giu:G.y0 + 29 });
+  const sopra = () => ({ su:G.y0 + 7, giu:G.y0 + 21 }), sopraD = () => ({ su:G.y0 + 8, giu:G.y0 + 22 });
   function xSopra(){ for (let k = 0; k < 20; k++){ const x = Math.round(rnd(G.ix0 + 8, G.x1 - 30)); if (!attori.some(a => Math.abs(a.x - x) < 16)) return x; } return Math.round((G.ix0 + G.x1 - 30) / 2); }
-  function lato(sx){ const y = Math.round(rnd(G.iy0 + 24, Math.max(G.iy0 + 25, G.y1 - 6))); const fuori = sx ? G.x0 - 3 : G.x1 + 3, dentro = sx ? G.x0 + 7 : G.x1 - 8;
-    return { y, fuori, dentro, clip: sx ? { x:0, y:y - 25, w:G.x0, h:14 } : { x:G.x1, y:y - 25, w:cols - G.x1, h:14 } }; }
+  function lato(sx){ const y = Math.round(rnd(G.iy0 + 18, Math.max(G.iy0 + 19, G.y1 - 6))); const fuori = sx ? G.x0 - 1 : G.x1, dentro = sx ? G.x0 + 7 : G.x1 - 8;
+    return { y, fuori, dentro, clip: sx ? { x:0, y:y - 20, w:G.x0, h:11 } : { x:G.x1, y:y - 20, w:cols - G.x1, h:11 } }; }
 
   // gli scherzi
   async function cucu(){
@@ -2465,9 +2397,9 @@ requestAnimationFrame(frame);
   }
   async function corna(){
     const s = sopraD(), x = Math.round(rnd(G.ix0 + 10, G.x1 - 44)), d = nuovo("davide", { x, y:s.giu });
-    await va(d, { y:s.su }, 420, eOut); dici(d, pick(["Bel titolo, eh?", "Tutto sotto controllo.", "Che squadra!"]), 1250); await aspetta(1250);
-    const e = nuovo("elfo", { x:x + 13, y:sopra().giu }, d);
-    await va(e, { y:sopra().su + 1 }, 300, eOut); e.ride = true; e.mano = { x:x - 1, y:d.y - 31 }; await aspetta(1500);
+    await va(d, { y:s.su }, 420, eOut); dici(d, pick(["Bel titolo, eh?", "Tutto sotto controllo.", "Che squadra!"]), 1700); await aspetta(900);
+    const e = nuovo("elfo", { x:x + 9, y:sopra().giu }, d);
+    await va(e, { y:sopra().su + 1 }, 300, eOut); e.ride = true; e.mano = { x:x - 1, y:d.y - 25 }; await aspetta(1500);
     d.flip = true; d.occhi = -1; e.mano = null; e.y = sopra().giu; togli(e); dici(d, "Mh?", 900); await aspetta(1000);
     d.flip = false; d.occhi = 1; await aspetta(500); d.occhi = 0; dici(d, pick(["Sarà stato il vento.", "Elfi…", "Vi tengo d'occhio."]), 1600); await aspetta(1500);
     await va(d, { y:s.giu }, 300); togli(d);
@@ -2476,10 +2408,10 @@ requestAnimationFrame(frame);
     const L = lato(true), Rr = lato(false);
     const a = nuovo("elfo", { x:L.dentro, y:L.y, clip:L.clip }), b = nuovo("elfo", { x:Rr.dentro, y:Rr.y, clip:Rr.clip, flip:true });
     await va(a, { x:L.fuori }, 300, eOut); dici(a, "Prendi!", 900); await aspetta(500);
-    aereo = { p:0, x0:G.x0 - 2, y0:L.y - 18, x1:G.x1 + 2, y1:Rr.y - 20, h:Math.min(18, (G.y1 - G.y0) * 0.4) };
+    aereo = { p:0, x0:G.x0 - 2, y0:L.y - 14, x1:G.x1 + 2, y1:Rr.y - 14, h:Math.min(18, (G.y1 - G.y0) * 0.4) };
     const volo = va(aereo, { p:1 }, 1500, lin);
     await aspetta(900); await va(b, { x:Rr.fuori }, 220, eOut); b.occhi = -1; await volo;
-    aereo = null; b.stelle = T + 1300; b.occhi = 0; dici(b, "Ahia!", 1000); sbuffo(Rr.fuori - 2, Rr.y - 20, 6, "#fff7c2"); a.ride = true; dici(a, "Ah ah!", 1000);
+    aereo = null; b.stelle = T + 1300; b.occhi = 0; dici(b, "Ahia!", 1000); sbuffo(Rr.fuori - 2, Rr.y - 14, 6, "#fff7c2"); a.ride = true; dici(a, "Ah ah!", 1000);
     await aspetta(1200); await Promise.all([va(a, { x:L.dentro }, 260), va(b, { x:Rr.dentro }, 260)]); togli(a); togli(b);
   }
   async function cancellino(){
@@ -2488,7 +2420,7 @@ requestAnimationFrame(frame);
     await va(e, { x:xc + 3 }, (cols + 8 - xc) * 22, lin); e.cammina = false; await aspetta(250);
     vassoio.cancellino = false; e.oggetto = "cancellino"; dici(e, "Eh eh…", 900); await aspetta(500);
     e.cammina = true; await va(e, { x:Math.round(L.cx) + 3 }, Math.abs(xc - L.cx) * 22 + 200, lin); e.cammina = false; e.braccio = true;
-    for (let k = 0; k < 7; k++){ e.sfrega = k % 2 ? 2 : -2; sbuffo(L.cx + e.sfrega, G.y1 - 23, 2); await aspetta(110); }
+    for (let k = 0; k < 7; k++){ e.sfrega = k % 2 ? 2 : -2; sbuffo(L.cx + e.sfrega, G.y1 - 17, 2); await aspetta(110); }
     e.sfrega = 0; bersaglio.classList.add("via");
     alone(L.x0, L.y0 + 3, L.x1 - L.x0, L.y1 - L.y0 - 4);
     const s = sopraD(), d = nuovo("davide", { x:Math.round(Math.min(G.x1 - 30, Math.max(G.ix0 + 6, L.cx))), y:s.giu });
@@ -2543,9 +2475,9 @@ requestAnimationFrame(frame);
   async function starnuto(){
     const s = sopra(), a = nuovo("elfo", { x:xSopra(), y:s.giu, oggetto:"cancellino" });
     await va(a, { y:s.su }, 360, eOut); a.braccio = true; dici(a, "Pulisco il cancellino…", 1200);
-    for (let k = 0; k < 6; k++){ a.sfrega = k % 2 ? 2 : -2; sbuffo(a.x + 5, a.y - 23, 4, "#f3efe3", 1.6); await aspetta(140); }
+    for (let k = 0; k < 6; k++){ a.sfrega = k % 2 ? 2 : -2; sbuffo(a.x + 4, a.y - 17, 4, "#f3efe3", 1.6); await aspetta(140); }
     a.sfrega = 0; a.occhi = 0; await aspetta(300); dici(a, "Eeeh…", 600); await aspetta(600);
-    dici(a, "ETCIÙ!", 1000); a.y += 2; sbuffo(a.x, a.y - 18, 26, "#f3efe3", 3); a.stelle = T + 900; await aspetta(1100);
+    dici(a, "ETCIÙ!", 1000); a.y += 2; sbuffo(a.x, a.y - 14, 26, "#f3efe3", 3); a.stelle = T + 900; await aspetta(1100);
     a.braccio = false; await va(a, { y:s.giu }, 240); togli(a);
   }
   const SCHERZI = { cucu, corna, aeroplano, cancellino, scarabocchio, pulizia, starnuto };
@@ -2590,17 +2522,27 @@ requestAnimationFrame(frame);
   }
 
   // disegno
-  // le stesse figure della mappa: ogni punto è mezzo quadretto, agganciato ai pixel veri dello schermo
-  function puntiDi(ctx, a){
-    const K = U * DPR, ox = Math.round(a.x) * 2, oy = Math.round(a.y) * 2 - (a.cammina ? Math.floor(T / 110) % 2 : 0), v = n => Math.round(n * K / 2) / K;
-    return (x, y, w, h, c) => { const sx = a.flip ? ox - x - w : ox + x, x0 = v(sx), y0 = v(oy + y); ctx.fillStyle = c; ctx.fillRect(x0, y0, v(sx + w) - x0, v(oy + y + h) - y0); }; }
+  function pxDi(ctx, a){ const ox = Math.round(a.x), oy = Math.round(a.y) - (a.cammina ? Math.floor(T / 110) % 2 : 0);
+    return (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(a.flip ? ox - x - w : ox + x, oy + y, w, h); }; }
   function elfo(ctx, a){
-    const q = puntiDi(ctx, a), sf = a.sfrega || 0; a.chi ??= Math.floor(Math.random() * CHIOME.length);
-    figuraElfo(q, { chi:a.chi, col:a.col, passo:passoOra(a.cammina, T / 1000), blink:(Math.floor(T / 90) + a.chi * 7) % 46 === 0, occhi:a.flip ? -a.occhi : a.occhi, ride:a.ride, des:a.braccio ? "su" : "", sfrega:sf });
-    if (a.oggetto === "cancellino"){ const hx = a.braccio ? 6 + sf : 4, hy = a.braccio ? -47 : -17; q(hx, hy, 9, 3, "#c79a5a"); q(hx, hy, 9, 1, "#e0b87c"); q(hx, hy + 3, 9, 2, "#5e5650"); }
+    const px = pxDi(ctx, a), E = ELFO, blink = (Math.floor(T / 90) + Math.round(a.x * 7)) % 46 === 0;
+    drawElfo(px, { working:false, col:a.col }, a.cammina, T / 1000, blink, false);
+    if (!blink && a.occhi){ px(-2, -12, 1, 1, E.pelle); px(1, -12, 1, 1, E.pelle); px(-2 + a.occhi, -12, 1, 1, "#1d1d1d"); px(1 + a.occhi, -12, 1, 1, "#1d1d1d"); }
+    if (a.ride){ px(-1, -10, 3, 1, "#2f5a22"); px(0, -10, 1, 1, "#d95b5b"); }
+    if (a.braccio){ px(3, -13, 1, 5, E.maglia); px(3 + (a.sfrega || 0), -14, 1, 1, E.pelle); }
+    if (a.oggetto === "cancellino"){ const hx = a.braccio ? 2 + (a.sfrega || 0) : 3, hy = a.braccio ? -18 : -6; px(hx, hy, 5, 2, "#c79a5a"); px(hx, hy + 2, 5, 1, "#5e5650"); }
   }
   function davide(ctx, a){
-    figuraDavide(puntiDi(ctx, a), { blink:(Math.floor(T / 90) + 13) % 52 === 0, occhi:a.flip ? -a.occhi : a.occhi, pollice:a.pollice });
+    const px = pxDi(ctx, a), sk = "#eec29c", sh = "#f07470", sd = "#bb5a57", blink = (Math.floor(T / 90) + 13) % 52 === 0;
+    px(-3, -4, 2, 4, "#3c3631"); px(1, -4, 2, 4, "#3c3631");
+    px(-4, -10, 8, 6, sh); px(-5, -9, 1, 4, sd); px(4, -9, 1, 4, sd); px(-4, -5, 8, 1, sd); px(-4, -7, 8, 1, "#6b3f22");
+    px(-5, -5, 1, 1, sk);
+    if (a.pollice){ px(4, -13, 1, 4, sh); px(4, -15, 2, 2, sk); px(5, -17, 1, 2, sk); }
+    else { px(4, -5, 1, 1, sk); px(5, -7, 3, 2, "#d9a77a"); px(5, -7, 1, 1, "#c2463a"); px(7, -7, 1, 1, "#e0b04a"); px(6, -6, 1, 1, "#6f9a4c"); }
+    px(-3, -16, 6, 6, sk); px(-3, -17, 6, 2, "#3a2a20"); px(-3, -15, 1, 2, "#3a2a20");
+    if (!blink){ px(-2 + a.occhi, -13, 1, 1, "#25221f"); px(1 + a.occhi, -13, 1, 1, "#25221f"); }
+    if (a.pollice) { px(-1, -11, 3, 1, "#9b4a3a"); } else px(-1, -11, 2, 1, "#c9826a");
+    px(-4, -18, 8, 2, "#2a2230"); px(-5, -17, 2, 1, "#2a2230"); px(-2, -19, 5, 1, "#2a2230"); px(0, -20, 1, 1, "#2a2230");
   }
   function attore(ctx, a){
     if (a.clip){ ctx.save(); ctx.beginPath(); ctx.rect(a.clip.x, a.clip.y, a.clip.w, a.clip.h); ctx.clip(); }
@@ -2610,7 +2552,7 @@ requestAnimationFrame(frame);
   function stelle(ctx, a){
     if (a.stelle < T) return;
     for (let k = 0; k < 3; k++){
-      const an = T / 160 + k * 2.1, x = Math.round(a.x + Math.cos(an) * 6), y = Math.round(a.y - 25 + Math.sin(an) * 2);
+      const an = T / 160 + k * 2.1, x = Math.round(a.x + Math.cos(an) * 6), y = Math.round(a.y - 21 + Math.sin(an) * 2);
       ctx.fillStyle = "#ffe27a"; ctx.fillRect(x, y - 1, 1, 3); ctx.fillRect(x - 1, y, 3, 1);
     }
   }
@@ -2618,9 +2560,8 @@ requestAnimationFrame(frame);
     const a = b.a, f = Math.max(12, Math.round(U * 5.4));
     c2.font = `${f}px VT323, ui-monospace, monospace`;
     const w = Math.ceil(c2.measureText(b.testo).width) + 12, h = f + 6;
-    const hx = a.x * U, hy = (a.y - 24) * U, laSx = a.clip && a.clip.x === 0, laDx = a.clip && a.clip.x > 0;
-    let bx = laDx ? hx - w - 6 * U : laSx ? (G.x0 + 1) * U : hx + 7 * U, by = laSx || laDx ? hy - 2 : hy - h - 2;
-    if (!laSx && !laDx && bx + w > cols * U - 2 && hx - w - 6 * U > 2) bx = hx - w - 6 * U;      // non copre mai la faccia di chi parla
+    const hx = a.x * U, hy = (a.y - 20) * U, laSx = a.clip && a.clip.x === 0, laDx = a.clip && a.clip.x > 0;
+    let bx = laDx ? hx - w - 6 * U : laSx ? (G.x0 + 1) * U : hx + 5 * U, by = laSx || laDx ? hy - 2 : hy - h - 2;
     bx = Math.max(2, Math.min(cols * U - w - 2, bx)); by = Math.max(1, by);
     c2.fillStyle = "rgba(10,6,3,.45)"; c2.fillRect(bx + 2, by + 2, w, h);
     c2.fillStyle = "#fbf7ee"; c2.fillRect(bx + 2, by, w - 4, h); c2.fillRect(bx, by + 2, w, h - 4);
@@ -2638,10 +2579,8 @@ requestAnimationFrame(frame);
     if (vassoio.cancellino){ cx.fillStyle = "#c79a5a"; cx.fillRect(G.x1 - 19, yb - 1, 6, 1); cx.fillStyle = "#5e5650"; cx.fillRect(G.x1 - 19, yb, 6, 1); }
     attori.filter(a => a.strato === "davanti").forEach(a => attore(c2, a));
     for (const a of attori){
-      if (a.mano){ const q = puntiDi(c2, { x:0, y:0, flip:false }), m = a.mano, x1 = m.x * 2 + 1, y1 = m.y * 2 + 9, x0 = Math.round(a.x) * 2 - 8, y0 = Math.round(a.y) * 2 - 29, n = 12;
-        // il braccio sale di sbieco dalla spalla fino a dietro la testa di Davide, poi polsino e mano con le corna
-        for (let k = 0; k <= n; k++){ const f = k / n, x = Math.round(x0 + (x1 - x0) * f), y = Math.round(y0 + (y1 - y0) * f); q(x, y, 3, 3, k > n - 2 ? ELFO.bianco : ELFO.maglia); if (k <= n - 2) q(x, y + 2, 3, 1, ELFO.magliaS); }
-        q(x1 - 1, y1 - 4, 4, 4, ELFO.pelle); q(x1, y1 - 2, 3, 1, ELFO.pelleS); q(x1 - 1, y1 - 9, 1, 5, ELFO.pelle); q(x1 + 2, y1 - 9, 1, 5, ELFO.pelleS); }
+      if (a.mano){ const m = a.mano, el = ELFO; c2.fillStyle = el.maglia; c2.fillRect(m.x + 3, m.y + 5, Math.max(0, a.x - 4 - (m.x + 3)), 1);
+        c2.fillStyle = el.pelle; c2.fillRect(m.x, m.y, 1, 3); c2.fillRect(m.x + 2, m.y, 1, 3); c2.fillRect(m.x, m.y + 3, 3, 3); }
       stelle(c2, a);
     }
     if (aereo){ const k = aereo.p, x = Math.round(aereo.x0 + (aereo.x1 - aereo.x0) * k), y = Math.round(aereo.y0 + (aereo.y1 - aereo.y0) * k - Math.sin(k * Math.PI) * aereo.h);
@@ -2666,8 +2605,8 @@ requestAnimationFrame(frame);
   lv.addEventListener("pointerdown", e => {
     if (e.target.closest(".lv-bt")) return;
     const r = lv.getBoundingClientRect(), x = (e.clientX - r.left) / U, y = (e.clientY - r.top) / U;
-    const a = [...attori].reverse().find(a => x >= a.x - 7 && x <= a.x + 7 && y >= a.y - 26 && y <= a.y - 8);
-    if (a){ a.stelle = T + 1100; dici(a, a.tipo === "davide" ? pick(["Ehi, sono il capo!", "Al lavoro!"]) : pick(["Ahia!", "Ouch!", "Non vale!"]), 1000); sbuffo(a.x, a.y - 25, 5, "#fff7c2"); return; }
+    const a = [...attori].reverse().find(a => x >= a.x - 7 && x <= a.x + 7 && y >= a.y - 21 && y <= a.y - 8);
+    if (a){ a.stelle = T + 1100; dici(a, a.tipo === "davide" ? pick(["Ehi, sono il capo!", "Al lavoro!"]) : pick(["Ahia!", "Ouch!", "Non vale!"]), 1000); sbuffo(a.x, a.y - 20, 5, "#fff7c2"); return; }
     scherzo();
   });
   $("lv-bt").addEventListener("click", () => scherzo());
