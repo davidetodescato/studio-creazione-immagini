@@ -2489,10 +2489,13 @@ requestAnimationFrame(frame);
     busy = false; prossimo = T + rnd(5000, 9000);
   }
 
-  // l'apertura: il gesso scrive il titolo, poi la sottolineatura e Davide col pollice in su
+  // l'apertura: Davide saluta, il gesso scrive il titolo e la sottolineatura, poi Davide col pollice in su
   async function scrivi(){
     if (RM){ lettere.forEach(s => s.classList.add("on")); sottolinea(true); pronto = true; return; }
-    h1.classList.add("scrive"); await aspetta(500);
+    h1.classList.add("scrive"); await aspetta(250);
+    // prima di tutto Davide si presenta; resta affacciato mentre il gesso scrive
+    const s = sopraD(), d = nuovo("davide", { x:Math.round(Math.min(G.x1 - 30, (G.ix0 + G.x1) / 2)), y:s.giu });
+    await va(d, { y:s.su }, 420, eOut); d.ride = true; dici(d, "Ciao, sono Davide!", 2600); await aspetta(900);
     gessetto.vis = true; gessetto.col = GESSI[0];
     const g0 = geo(lettere[0]); gessetto.x = g0.x0; gessetto.y = g0.y0;
     for (const s of lettere){
@@ -2503,8 +2506,7 @@ requestAnimationFrame(frame);
     }
     await sottolinea(false);
     gessetto.vis = false; h1.classList.remove("scrive");
-    const s = sopraD(), d = nuovo("davide", { x:Math.round(Math.min(G.x1 - 30, (G.ix0 + G.x1) / 2)), y:s.giu });
-    await va(d, { y:s.su }, 420, eOut); d.pollice = true; dici(d, "Pronti a lavorare!", 1800); await aspetta(1700);
+    d.pollice = true; dici(d, "Pronti a lavorare!", 1800); await aspetta(1700);
     d.pollice = false; await va(d, { y:s.giu }, 300); togli(d);
     pronto = true; prossimo = T + 2500;
   }
